@@ -121,13 +121,13 @@ a:focus-visible,video:focus-visible{outline:3px solid #ef9040;outline-offset:3px
 .related{align-items:center;justify-content:space-between;margin:3px 0 20px}
 .related a,#try{padding:6px 0 6px;text-decoration:none;font-weight:bold}
 .related a:hover{text-decoration:underline}
-@media(max-width:850px){.brand span{display:none}}
+@media(max-width:990px){.brand span{display:none}}
 @media(max-width:680px){
  #films a{flex-direction:column;align-items:center;gap:4px;flex:1;font-size:14px;line-height:1.3;padding:8px 6px;white-space:nowrap}
  .switch a{font-size:14px;padding:8px;gap:3px}
  .related{font-size:14px}
 }
-@media(max-width:500px){
+@media(max-width:600px){
  header{justify-content:center;padding:9px 0 12px}
  .switch{width:100%;justify-content:space-between}
  .switch a{padding:8px 5px;justify-content:center;flex:auto}
@@ -135,8 +135,12 @@ a:focus-visible,video:focus-visible{outline:3px solid #ef9040;outline-offset:3px
  #films a{font-size:13px}
  #films time{font-size:12px}
 }
+@media(max-width:390px){
+ .switch{gap:1px}
+ .switch a{font-size:13px;padding-inline:3px}
+}
 @media(max-width:355px){
- .switch a{font-size:12px}
+ .switch a{font-size:12px;padding-inline:2px}
  #films a{font-size:12px;padding:7px 3px}
 }
 
@@ -148,6 +152,7 @@ a:focus-visible,video:focus-visible{outline:3px solid #ef9040;outline-offset:3px
  <a id="filmNav" href="#film">Films</a>
  <a href="graph.html">Graph map</a>
  <a href="smith.pdf" id="paper">Paper <small>PDF</small> ↗</a>
+ <a href="https://github.com/jamesaisenberg/Smith_PPA_hard" id="repository" aria-label="GitHub repository">GitHub ↗</a>
  </div>
 </header>
 <main>
