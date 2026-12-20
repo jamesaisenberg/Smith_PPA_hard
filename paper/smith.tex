@@ -1,0 +1,988 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.02in,letterpaper]{geometry}
+\usepackage{tikz,fancyvrb,xurl}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{ink}{HTML}{163042}
+\definecolor{teal}{HTML}{006D6A}
+\definecolor{rust}{HTML}{9B4023}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={The PPA-completeness of odd-degree SMITH}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Leaf}{\textup{LEAF}}
+\newcommand{\Smith}{\textup{SMITH}}
+\newcommand{\PPA}{\mathrm{PPA}}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{8pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The PPA-completeness of odd-degree \Smith\par}
+\end{center}
+\begin{abstract}
+Given a Hamiltonian cycle in a simple graph of odd degrees, find another
+one. We prove that this problem is PPA-complete even when every vertex
+outside the endpoints of one edge is cubic and the endpoints have equal
+degree. We encode a succinct graph of maximum degree two by a sequence
+of predicates on two records. Each leaf gives a unique change at one
+distinguished step. We realize changes by reconnecting four ends of a
+matching on a cycle. Storage cycles prevent changes at every other step
+from giving Hamiltonian cycles. A two-copy construction removes the
+requirement that the answer traverse a prescribed edge. We formalize
+the hardness reduction in Lean~4. The same predicate sequence also
+gives a construction for Hajiaghayi's colored-cube lemma.
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+Suppose a graph comes with a Hamiltonian cycle. Reversing the cycle
+gives a second way to list its vertices, but how hard is it to find a
+cycle that uses a different edge? In a cubic graph, Smith's theorem,
+published by Tutte~\cite{Tutte1946}, guarantees a second cycle through
+any chosen edge of the first. Thomason~\cite{Thomason1978} proved the
+same assertion when all degrees are odd. His proof pairs up paths by
+rotating a suffix. It gives a search procedure, but the path of
+rotations can be exponentially long.
+
+Papadimitriou~\cite[Theorem~9 and the discussion of
+\textsc{Smith}]{Papadimitriou1994} placed the odd-degree problem in PPA
+and raised it as a candidate for completeness. The class captures
+search problems whose solutions can be found by asking for a second
+odd-degree vertex in a succinctly represented undirected graph.
+In \Smith\ the graph is explicit. The exponentially many objects in
+the parity argument are paths through that graph. Our aim is to
+realize the reverse passage, from a succinct graph to an explicit one.
+
+\begin{theorem}\label{th:hard}
+There is a uniform polynomial-time search reduction from circuit
+\Leaf\ to odd-degree \Smith. Every output graph has adjacent vertices
+$u,v$ of equal odd degree such that every vertex outside $\{u,v\}$
+has degree three. For every input, every Hamiltonian cycle whose
+undirected edge set differs from that of the supplied cycle decodes in
+polynomial time to a solution of the input.
+\end{theorem}
+
+\begin{corollary}\label{th:complete}
+Odd-degree \Smith\ is PPA-complete, also under the degree restriction
+of Theorem~\ref{th:hard}.
+\end{corollary}
+
+The upper bound is recalled in Section~\ref{sec:10}.
+The vertices $u,v$ need not be identified in the input. Their common
+degree grows in our construction. We leave the complexity of cubic
+\Smith\ open.
+
+\subsection{The idea}
+For a moment require that the answer use an edge $hs$. We want one
+such cycle per leaf. If a short circuit could test directly for the
+second leaf, what would keep the graph from encoding an arbitrary
+witness search? The difficulty is that Hamiltonian cycles through $hs$
+must occur in even numbers. A construction that merely tests witnesses
+would have no reason to respect this constraint.
+
+Instead, we arrange tests in a line, with the first and last always
+false. On each fixed assignment their truth values change an even
+number of times. One step, called \emph{public}, loses precisely a
+canonical assignment for each leaf. Each other step is \emph{private}
+and has a designated bit. Whether the step changes truth is independent
+of that bit. This pairs the private changes, even though either adjacent
+test may depend on the bit. We build the tests from two descriptions
+of an incidence in a subdivision of the input graph
+(Sections~\ref{sec:2} and~\ref{sec:3}).
+
+The graph must enforce a stronger condition than parity. Even two
+unwanted cycles could give a solver a way to evade decoding.
+We make a marked tour choose one position on a cycle, called a
+\emph{ring}. At this position it realizes the third of three pairings
+of four ends. The third pairing connects the graph exactly when the
+two consecutive tests disagree (Sections~\ref{sec:4}--\ref{sec:6}).
+At a private position we attach the storage ring of the designated
+bit. We prove that this rules out every unwanted tour, including tours
+that try to leave through the storage device itself
+(Sections~\ref{sec:7} and~\ref{sec:8}). Section~\ref{sec:9} finishes
+the proof by removing the marked edge.
+
+\subsection{Related work}
+Poljak~\cite{Poljak1993} studied the search problem for cubic graphs.
+The distinction between odd and cubic degrees remains important even
+for graphs that contain a supplied cycle. In our reduction one vertex
+in each half can be joined to many potential exits. Replacing that
+vertex by a cubic network would require showing that every tour still
+selects exactly one of those exits. Algorithms for finding a second
+cycle or a long alternative cycle under degree assumptions are studied
+by Deligkas et al.~\cite{DeligkasEtAl2024}.
+
+The duration of a particular parity walk and the difficulty of finding
+\emph{any} answer are different questions. Krawczyk~\cite{Krawczyk1999}
+and Bria\'nski and Szady~\cite{BrianskiSzady2021} give long walks for
+Thomason's algorithm. Even three-connected cubic planar graphs admit
+exponentially long walks. In contrast, Bj\"orklund, Kaski and
+Nederlof~\cite{BjorklundKaskiNederlof2024} show that the walk takes
+linearly many steps on cubic bipartite Pfaffian graphs. Our reduction
+does not prescribe the path taken by a solver.
+
+Several earlier PPA-completeness proofs encode parity by local
+incidences. Examples include Grigni's Sperner problem~\cite{Grigni2001},
+two-dimensional Tucker~\cite{AisenbergBonetBuss2020}, and the
+algebraic problems studied by Belovs et al.~\cite{BelovsEtAl2017}.
+In the present problem a local incidence must have a global realization
+as one connected spanning cycle. This is the reason for the extensive
+connectivity checks below.
+
+The use of gate equations is a definitional extension in the sense
+of Tseitin~\cite[p.~467]{Tseitin1968}. Retaining an input, writing a
+result and undoing intermediate steps also recalls Bennett's
+reversible simulation~\cite{Bennett1973}. Here every intermediate
+matching is visible to the solver. We therefore need to prove that
+the preparation and cleanup steps preserve connectivity, even on
+assignments that fail the test.
+
+We draw on three further ideas. Keeping one endpoint while writing
+the other is familiar from path embeddings for equilibrium
+problems~\cite{Rubinstein2016a,Rubinstein2016b}. We read Hajiaghayi's
+work on quadratic Chevalley~\cite{Hajiaghayi2026} during the development
+of our proof. His undirected colored-cube representation is especially
+close to the first part of the construction. Section~\ref{sec:3}
+gives the precise implication. At the graph level we use the
+four-end relation for perfect matchings~\cite{BrouwerEtAl1994,CyganKratschNederlof2012}
+and a degree-preserving construction of Leder~\cite{Leder2012,KlockerEtAl2020}.
+We explain where each enters the proof.
+
+\subsection{Conventions and formal scope}
+All graphs presented to the solver are finite, simple, undirected and
+given explicitly. A tour lists all vertices exactly once and has length
+at least three. It includes the closing edge. We identify tours by
+their undirected edge sets. A reduction consists of a polynomial-time
+instance map and a polynomial-time decoder that may use the original input.
+For a list encoding, repeated declarations of vertices or edges have
+no effect. Discard loops and restrict edges to declared vertices.
+
+Theorem~\ref{th:hard} is formalized in Lean~4 using CSLib
+Frontier's completeness theorem for circuit \Leaf~\cite{Schlesinger2026}.
+The unrestricted membership argument in Section~\ref{sec:10} is a
+classical proof given here in ordinary mathematics. We distinguish
+the uniform maps proved in Lean from the concrete sizes measured in
+our implementation. The examples and the finite checks below can
+all be reproduced without listing the succinct input graph.
+
+
+
+\subsection{The circuit convention}
+
+An instance of LEAF consists of a width $n$ in unary and two Boolean circuits that each propose an $n$-bit name on receiving an $n$-bit name. A pair of \emph{distinct} names is an edge exactly when each proposes the other. Duplicate proposals count once. Thus odd degree means degree one. An answer is a nonzero leaf, or the zero name if its degree is even. Use zero-based binary wire numbers. Start the value list with the inputs, then append one value per gate (constants, NOT, AND, OR) in list order. Use the arguments up to the gate arity, reading missing arguments and out-of-range wires as false. Read the indicated outputs, padding by false and truncating to width $n$. These conventions allow arbitrary gate and output lists.
+
+We use the definition of PPA by polynomial-time search reductions to this undirected endpoint problem. Testing the zero name requires only a constant number of circuit evaluations. If it has even degree, replace the instance by the fixed edge on the two one-bit names and return the original zero name on decoding. This covers $n=0$. Otherwise keep the instance. In the rest of the construction $0^n$ is a known leaf and we seek another. A second leaf exists by the degree sum formula.
+
+For the PPAD implication, use the directed endpoint problem with at most one confirmed incoming and one confirmed outgoing arc at each vertex, a known source, and any other unbalanced vertex sought. Mutual predecessor and successor proposals give these arcs, excluding loops and arcs into $0^n$. If $0^n$ lacks an outgoing arc it is itself an answer and we can use the fixed instance as above. Forget directions \emph{after subdividing each arc once}. Use a tag and an ordered pair of names for the new vertex, reserving the all-zero encoding for the original start. Isolate unused codes. Every subdivision vertex has degree two and original degrees are the sums of directed degrees. Even a pair of opposite arcs gives degree two at either end. Each neighbor list is computed by a polynomial circuit using the proposals. Thus the undirected reduction suffices for PPAD-hardness as well.
+
+\section{A bipartite description of the source}\label{sec:2}
+
+Order names lexicographically with $0<1$. List distinct confirmed neighbors in proposal order. Give the first rank 0 and the second rank 1. Delete isolated vertices conceptually. On every edge $u<v$ put a path with positions $0,\ldots,8$, with $u$ at 0 and $v$ at 8. Write $r$ for the rank of $v$ at $u$ and $s$ for the rank of $u$ at $v$. Left vertices have even positions and right vertices have odd positions. Give the vertices the following colors in order along the path.
+
+\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+Side & Positions & Colors \\
+\midrule
+Left & $0,2,4,6,8$ & $0,1,0,1,0$ \\
+Right & $1,3,5,7$ & $r,1-r,2,s$ \\
+\bottomrule\end{tabular}\end{center}
+
+The two ends use the shared original vertices. Each right vertex has precisely one neighbor of each left color. At every left vertex its neighbors have distinct right colors. An original of degree two sees colors 0 and 1, and a leaf sees just 0. Add a \emph{formal} color 1 at each leaf, with no neighbor. Every left vertex now has a two-element set $S$ of options. Write
+\[
+ A=[1\in S],\qquad T=[2\in S],\qquad B=A\land T,\qquad
+ D=[\text{original leaf}].
+\]
+
+The sets for the originals and position 2 are $\{0,1\}$. Those for positions 4 and 6 are $\{1-r,2\}$ and $\{2,s\}$. Represent a right color by the pair $(x,y)$, using $00,10,01$ for $0,1,2$, respectively. On the allowed options the veto $V=\neg(D\land x)$ removes precisely the formal options. Consequently there are two descriptions of exactly the same incidences. One gives a left vertex and a surviving right color. The other gives a right vertex and a left color.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.52cm,y=1cm]
+\foreach \i in {0,...,8}{
+  \pgfmathtruncatemacro{\y}{mod(\i,2)}
+  \coordinate (p\i) at (\i,-1.1*\y);
+}
+\draw[ink!55,line width=1.1pt] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8);
+\draw[rust,line width=2.8pt] (p4)--(p5);
+\foreach \i/\c in {0/0,2/1,4/0,6/1,8/0}{
+  \node[circle,fill=teal,text=white,minimum size=6mm,inner sep=1pt] at (p\i) {\strut\small\i};
+  \node[above=3.6mm,teal] at (p\i) {$\c$};
+}
+\foreach \i/\c in {1/0,3/1,5/2,7/0}{
+  \node[fill=ink,text=white,minimum size=6mm,inner sep=1pt] at (p\i) {\strut\small\i};
+  \node[below=3.6mm,ink] at (p\i) {$\c$};
+}
+\end{tikzpicture}
+\caption{The edge from name $0$ to name $1$ when $r=s=0$. Numbers
+inside the vertices are positions. The labels outside are colors.
+The highlighted incidence can be specified from position 4 by asking
+for color 2, or from position 5 by asking for color 0.}
+\label{fig:edge}
+\end{figure}
+
+
+\subsection{Records and lookup circuits}
+
+Use names of length $d=2n+3$. An original has name $uu\,000$. Internal names are $uv$ followed by three bits. On the left the tags for $2,4,6$ are $010,100,110$. On the right the tags for $1,3,5,7$ are $000,010,100,110$. The two sides have separate name spaces. For a bit $b$, let $bU$ mean the bitwise product with a word $U$. The records for left color $c$, right color $(x,y)$ and appropriate name $U$ are
+\[
+ L=(c,(\neg c)U,cU),\qquad
+ R=(x,y,z,zU,xU,yU),\qquad z=\neg x\land\neg y .
+\]
+
+Require exactly the displayed format including zero inactive fields. Check validity by recovering the active name, testing its tag, original nonisolation or ordered confirmed edge as appropriate, and recomputing the color. The left lookup returns validity, $A,T,D$, and the three neighboring right names indexed by color. The right lookup returns validity and the two neighboring left names indexed by color. Lookup entries for unavailable colors never certify an incidence. All lookups take polynomial time by testing ranks and the adjacent path positions. In particular they never list the vertices of the source graph.
+
+Here are explicit formulas, also fixing the defaults on unavailable colors. Write $\tau_0,\ldots,\tau_3$ for the four tags in the order above and use $r(u,v)=[\text{first proposal at }u\text{ is confirmed and differs from }v]$. This agrees with rank on edges. In the formulas let $u,v,\tau$ be the two names and tag of the active slot. Use the first slot on the left if $c=0$, the second otherwise. On the right use the $x$ slot if $x=1$, then the $y$ slot if $y=1$, otherwise the $z$ slot, in that priority order. Invalid records still fail the full validity check.
+
+\begin{itemize}\setlength\itemsep{2pt}
+\item On the left $A$ is $1-r(u,v)$ at $\tau_2$, $r(v,u)$ at $\tau_3$, and 1 otherwise. Set $T=[\tau\in\{\tau_2,\tau_3\}]$ and $D=[\tau=\tau_0\text{ and }u\text{ is a leaf}]$.
+\item For each right color $(x,y)$ in the stated order, at left tag $\tau_0$ take $m$ to be the first proposal at $u$ if it is confirmed and $x=0$, and the second otherwise. Return $um\tau_0$ for $u<m$ and $mu\tau_3$ otherwise. At $\tau_1$ return $uv\tau_0$ if $x=r(u,v)$ and $uv\tau_1$ otherwise. In the remaining cases return $uv\tau_2$ if $y=1$. For $y=0$ return $uv\tau_1$ at $\tau_2$, and $uv\tau_3$ otherwise.
+\item For left color 0 at a right record, return $uu\tau_0$ at $\tau_0$, $vv\tau_0$ at $\tau_3$, and $uv\tau_2$ otherwise. For color 1 return $uv\tau_1$ at either of the first two tags and $uv\tau_3$ otherwise.
+\end{itemize}
+
+\paragraph{A running example.}
+Take one input bit and let the proposals be the constants 1 and 0
+at both names. The only edge is $\{0,1\}$. In \figref{fig:edge},
+positions 4 and 5 have the same five-bit name $01100$ on opposite
+sides. Position 4 has $c=0$ and $(A,T,D)=(1,1,0)$. Asking for its
+neighbor of color 2 sets $(x,y,z)=(0,1,0)$. The records on this edge are
+\[
+ L=(0,01100,00000),\qquad R=(0,1,0,00000,00000,01100).
+\]
+Each endpoint of the original edge also offers color 1, but solely
+as a formal option. These two missing incidences will give exactly
+the two marked tours.
+
+
+The formulas follow by reading the adjacent positions in the color table. For instance right position 3 has left neighbors 2 and 4. Their colors are 1 and 0, so the two answers in increasing color order have tags $\tau_2$ and $\tau_1$.
+
+Implement each lookup as an ordered list of two-input AND gates with signed wires, using wire 0 for false. A signed wire may be complemented. This suffices for constants, copies and OR. A circuit can be obtained directly by expanding the constant number of proposal computations and comparisons. More generally, a fixed polynomial-time lookup algorithm on these bounded input lengths can be unrolled uniformly. For a time bound $p$, keep a state, tape symbols and head indicators on $O(p)$ cells of each of a fixed number of tapes. In each of $p$ layers compute the scanned symbols by OR over marked cells, apply the finite transition rule, update marked symbols and shift head indicators. Freeze on halting. This uses polynomially many gates and can be printed in polynomial time with the instance bits fixed. The particular choice of lookup implementation is immaterial.
+
+A \emph{tape} contains the record and every gate value in order. Append to the left tape copies of $A,T$ by AND with identical operands, then their product $B$. Use $L_C,R_C$ for the conditions that the respective validity output equals one and all respective gate equations hold, including these appended gates. Thus a valid record has exactly one completed tape, even when some outputs will be unused. Allocate one bit per tape position, left then right, starting at 1.
+
+Let $F$ be the ordered list of equations to fill the right tape except $x,y$ from a left tape and a selected color. Write $z$, then the three fields by AND of the appropriate color indicator with the corresponding indexed lookup bits, then every right gate in order. Let $G$ fill the left tape except $c$ from a right tape and $c$ by the analogous two masked fields and all the left gates. In either list each destination is fresh, each operand already available. Both lists produce exactly the two completed tapes of an incidence whenever the starting description specifies one.
+
+\section{A sequence of predicates}\label{sec:3}
+
+All predicates in the sequence are evaluated on the \emph{same assignment} to both tapes. An event has a guard and a main operation with an old and a new condition. Its two predicates are the guard conjoined with the respective conditions. Reversing an event interchanges its predicates. Juxtaposition denotes AND, brackets denote truth indicators, and $\oplus$ denotes exclusive OR.
+
+\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+Operation & Old & New \\
+\midrule
+$\mathrm{test}(a,b,w)$ & $1$ & $\neg(abw)$ \\
+$\mathrm{write}(a,b,w)$ & $\neg w$ & $[w=ab]$ \\
+$\mathrm{stop}$ & $1$ & $0$ \\
+$\mathrm{select}$ & $A\neg y$ & $(A\neg y)\oplus(T\neg x)$ \\
+\bottomrule\end{tabular}\end{center}
+
+Operands may be signed literals. A choice of a bit means a reversed stop, with that bit as target. It goes from false to the guard, leaving the bit free. A write has its destination as target. The selection targets $y$.
+
+Choices, writes and selections are \emph{private}. Their change indicators (exclusive OR of the two predicates) depend only on the guard and on bits other than the target, provided the guard and write inputs avoid the target. For a write this follows by testing $ab=0,1$ separately. A single forward test will be \emph{public}.
+
+A guard is an ordered conjunction of new conditions of ordinary operations. Require a literal $l$ by $\mathrm{test}(\neg l,\neg l,\neg l)$. For zeros on a list, require each negated destination in order. Use the requirement of validity first, then gate equations in tape order for $L_C,R_C$. To write a list with common condition $C$, take one write event per equation. Guard it by $C$, then the equations already written, then zeros on all later destinations. Its old condition requires the current destination zero. Thus successive predicates agree at their shared boundary, starting with all destinations zero and ending with every equation imposed. This is an equality of predicates on all assignments.
+
+Put $U=L_C$ followed by zeros on $F$. Write $J=\neg(\neg A\,x x)$ and use the following filter list $K$ in the indicated order, each entry a test.
+\[
+ J,\qquad \neg(\neg T\,y y),\qquad
+ \neg(x y y),\qquad \neg(B\,\neg x\,\neg y).
+\]
+
+The complete sequence consists of five stages. Commas in a guard concatenate conditions in order.
+
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Choose $x$ under $A,\neg y,U$.
+\item Select under $J,U$.
+\item Test $(D,x,x)$ publicly under $K,L_C,\text{zeros on } F$.
+\item Write $F$ with common condition $V,K,L_C$.
+\item Reverse the following whole sequence, reversing each event too. Choose $c$ under $R_C,\text{zeros on } G$, then write $G$ with common condition $R_C$.
+\end{enumerate}
+
+\begin{lemma}[Boundary]
+Consecutive predicates agree at each join. The two endpoints are identically false. There is exactly one assignment per source leaf on which the public event changes truth, and no other such assignments.
+
+\end{lemma}
+\begin{proof}
+The first join uses $A\Rightarrow J$. On a valid left tape compare two predicates. The first is $J$ conjoined with the new condition of select. The second is the conjunction of $K$. Substitution gives the same pairs $(x,y)$ for both.
+
+\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule
+$A,T$ & Allowed pairs \\
+\midrule
+$1,0$ & $00,10$ \\
+$0,1$ & $00,01$ \\
+$1,1$ & $10,01$ \\
+\bottomrule\end{tabular}\end{center}
+
+For instance when $A=T=1$, select takes the exclusive OR of $\neg y$ and $\neg x$, excluding both equal pairs. Thus the second join holds, with $U$ common. The public test removes just the formal color at a leaf. Its changed assignments have the leaf's unique left tape, $x=1$ and every remaining right bit zero. The next join and all joins within the write sequences follow from the write rule. At their meeting point both forward descriptions give exactly the pairs of completed tapes of incidences, by Section~\ref{sec:2}. Uniqueness of the gate traces matters here. Extra choices in an unused trace could have destroyed this equality. The free choices at the two ends give the false endpoints. \end{proof}
+
+Every tape bit is a private target exactly once. Each private guard omits its target. Among ordinary main operations only a write reads its target, positively in the third position. These syntactic facts follow from fresh destinations, the choice guards, and the displayed select guard.
+
+\subsection{Relation to quadratic Chevalley}
+
+Consider Mohammad Hajiaghayi's quadratic Chevalley preprint~\cite{Hajiaghayi2026}. The closest connection is to Lemma~4.1 of that paper. Both constructions retain a complete record and gate trace while filling another record. If successive predicates are $P_j$, their differences $P_{j-1}\oplus P_j$ have exclusive OR zero. A private change gives an undirected cube edge in its target direction and the public change gives marks at padded leaves. This parity observation alone leaves the direction colors unspecified.
+
+In fact the schedule gives all the conclusions of that lemma. For $m$ events introduce layers $j=1,\ldots,m$ coded by $1^{j-1}0^{m-j}$, with an additional tag bit 1 to isolate the origin. Isolate all other codes. At layer $j$ use backward and forward time edges with indicators $P_{j-1},P_j$. Their exclusive OR activates either the private bit edge or the public mark. Hence there are zero or exactly two incidences, counting a mark. Alternate two of the three nonzero colors in $\mathbb F_2^2$ on successive clock directions. Give data directions and marks the third color. The two incidences at an occupied point then have distinct colors. For precision, a clock edge between layers $j$ and $j+1$ tests
+$P_j$ and all the fixed bits of the two codes, without inspecting
+their differing bit. A data edge tests the layer and the change at
+its event. Substitute zero for the target coordinate in that change.
+Independence proves that this gives the same result and the formula
+now omits the coordinate syntactically. The tag direction is unused.
+All formulas have polynomial size because the gate equations are
+local tests on explicit trace bits. For any one direction one can
+list the contributing events and take a disjunction, using polynomial
+time even with formula trees. The mark and the leaf determine one
+another by completing or reading the public tape. To use a source
+with an arbitrary designated leaf, interchange its name with zero
+on input and output of the proposals, undoing the swap on decoding.
+This also preserves the correspondence for the designated leaf.
+
+The graph construction needs a different consequence of the same
+schedule. Instead of supplying clock directions, we must keep a
+single connected circuit through a network of matchings.
+
+\section{The graph and its possible tours}\label{sec:4}
+
+It is useful to reverse the cycle-to-path correspondence in Cameron and Edmonds~\cite[Theorems~0 and~$0^\prime$]{CameronEdmonds1999}. First build a graph with a marked edge $hs$ and study tours using this edge. Form a core with a vertex $s$, an even \emph{root ring} and one even \emph{child ring} per bit. Number each ring cyclically from 0. Add an entry link from $s$ to root position 0 and, for each bit, from a distinct odd root position (its marker) to position 0 of its child. The child for $y$ also has a chord between positions 19 and 25. All rings have length at least six, and the chorded one has length at least 58.
+
+The free ends are $s$ and all ring vertices other than entry positions 0, markers and chord tips. We will specify a perfect matching of the free ends. Call its pairs wires. For each wire $\{a,b\}$ add a path $a,p_a,p_b,b$ with private new vertices. Add a new hub $h$, the edges $hp_a,hp_b$ for every pair, and $hs$. This graph is simple even for a pair of consecutive ring vertices. Every vertex except $h$ is cubic, including $s$. The hub has degree one plus the even number of free ends.
+
+\begin{lemma}[Hole]
+Tours through $hs$ are described exactly by the following choices.
+
+\begin{itemize}\setlength\itemsep{2pt}
+\item Choose one free end $a$, called the hole.
+\item Omit core edges forming a matching covering every core vertex except $a$.
+\item Keep all other core edges. Add every wire, redirecting the wire end at $a$ to $s$. Require the resulting degree-two multigraph to be connected.
+\end{itemize}
+
+These choices determine the undirected tour uniquely.
+
+\end{lemma}
+\begin{proof}
+The second edge at $h$ must be some $hp_a$. At its partner $p_b$ the two edges other than $hp_b$ are forced. Thus $p_a$ cannot also use $a p_a$. Every other wire path is forced in full. Suppressing the internal vertices in the path $s,h,p_a,p_b,b$ gives exactly the redirection rule. At $a$ both available core incidences must be used if $a\ne s$. Everywhere else one core edge must be omitted, including the entry link at $s$ if $a\ne s$. When $a=s$ the link stays and the redirected wire is unchanged. Conversely the stated rules give a spanning union of cycles upon restoring the forced paths. Connectivity gives exactly one cycle. \end{proof}
+
+We will often trace paths through degree-two vertices and replace each by a single edge. Parallel edges keep their multiplicities. A closed component with no exposed ends must be recorded separately. Such a component rules out connectivity if any other component remains.
+
+\subsection{The omission patterns}
+
+A child without the hole keeps its entry link. Otherwise an odd number of its vertices would have to be paired by internal omissions. The child with the hole must lose its link by the same parity count. At $s$ the link is kept exactly for the hole $s$. This gives three possibilities.
+
+\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+Hole & Root & Children \\
+\midrule
+$s$ & passive & all passive \\
+free root position $j$ & gaps $0,j$ & all passive \\
+position $j$ in a child & gaps 0 and its marker & that child has gaps $0,j$, others passive \\
+\bottomrule\end{tabular}\end{center}
+
+A gap is a vertex requiring no omitted ring edge. With no gaps, omissions alternate. Call the phase 1 when edge $(0,1)$ is \emph{kept} and phase 0 otherwise. These are the two possible stored values of a passive child. With gaps, the open arcs between successive gaps must have even numbers of vertices, hence the gaps alternate in parity. The omissions are unique, pairing consecutive vertices of each open arc starting at its first vertex. In particular with gaps $0,j$, $j$ must be odd.
+
+In the chorded child, keeping the chord uses the same rules. Omitting it adds gaps 19 and 25. This cannot happen passively because both are odd. Actively, it requires $j=20,22$ or $24$. With the chord kept, $j$ may be any odd position other than the tips. This exhausts even the holes far from the chord.
+
+\section{Programming an even ring by matchings}\label{sec:5}
+
+The aim is to specify the wires algorithmically and to decide connectivity without listing many omission patterns. A \emph{terminal} is a labeled end of a path in a wiring diagram. When we join two diagrams at corresponding terminals the joined ends have degree two. A diagram realizes a pairing of its terminals if it consists of paths between exactly the specified pairs, with no additional cycles.
+
+\subsection{The four-end rule}
+
+Figure~\ref{fig:four} illustrates a relation that appears in the matching literature. See Brouwer, Cohen, Hall and Wilbrink~\cite[Section~5]{BrouwerEtAl1994} and Cygan, Kratsch and Nederlof~\cite[p.~16]{CyganKratschNederlof2012}. We use it to locate an actual exit on a ring.
+
+Fix everything in a degree-two circuit test except the pairing of four loose ends. Of the three pairings, either none or exactly two give one connected circuit. Indeed, a preexisting closed component makes all fail. Otherwise the exterior pairs the four ends by two paths. Repeating that pairing gives two circuits, and each of the other two gives one. Thus the third connectivity bit is the exclusive OR of the first two. The rule applies to \emph{occurrences} of ends, even if some paths in the exterior are single joins.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\nm/\val in {0/old/0,1/new/1,2/third/1}{
+\begin{scope}[xshift=\i*4.45cm]
+\coordinate (a) at (0,1.45); \coordinate (b) at (2,1.45);
+\coordinate (c) at (0,0); \coordinate (d) at (2,0);
+\draw[ink!65,line width=1pt] (a) to[bend left=55] (b) (c) to[bend right=55] (d);
+\ifcase\i
+  \draw[teal,very thick] (a)--(b) (c)--(d);
+\or
+  \draw[teal,very thick] (a)--(c) (b)--(d);
+\or
+  \draw[teal,very thick] (a)--(d);
+  \draw[teal,very thick,preaction={draw=white,line width=5pt}] (c)--(b);
+\fi
+\foreach \pt/\name in {a/0,b/d,c/a,d/b}{
+\node[circle,fill=ink,text=white,inner sep=1pt,minimum size=5.4mm] at (\pt) {\small$\name$};}
+\node at (1,-1.05) {\nm\quad$\val$};
+\end{scope}}
+\end{tikzpicture}
+\caption{A fixed exterior (gray arcs) and the three possible
+reconnections (green). The first repeats the exterior pairing.
+Either of the others joins the two circuits. A crossing carries no
+vertex. The numbers below give connectivity.}
+\label{fig:four}
+\end{figure}
+
+
+Take a matching $W$ on terminal labels including a pivot 0. A legal command $(a,b)$ selects a pair of distinct nonzero labels matched to each other. If the pivot is paired to $d$, the change is
+\[
+ (0,d),(a,b)\quad\longmapsto\quad (0,a),(d,b).
+\]
+
+The inverse command is $(d,b)$. In a word of $L\ge2$ commands indexed from 0 write $W_k$ for the matching after $k$ commands. Suppose 0 has the same mate $x_0$ initially and finally. Individual words used below will satisfy this condition.
+
+\subsection{Wiring recipe}
+
+Give the ring $N=2L+2$ positions with sockets $r_i$ and give the word terminals $t_u$. Here $r_i$ denotes an end at position $i$. Connect the following three pairs.
+\[
+ (t_0,r_0),\qquad(t_{x_0},r_{N-1}),\qquad(r_1,r_{N-2}).
+\]
+
+Start a map $b(u)=t_u$, then set $b(x_0)=r_{N-3}$. For $k=L-2,L-3,\ldots,1$, with $a_k$ the first label of command $k$, connect $b(a_k)$ to $r_{2k+2}$ and set $b(a_k)=r_{2k+1}$. Finally set $b(0)=r_2$ and connect the pairs of $W_1$ using $b$ on both ends. These instructions use each socket and terminal once. The pair at $r_0$ represents the entry link. Some other sockets will later be connected to child terminals.
+
+Define the following auxiliary rows, each a pairing of the sockets. In a consecutive interval pair its entries consecutively from the left.
+
+\begin{itemize}\setlength\itemsep{2pt}
+\item $R_0$ pairs $0$ to $N-1$ and pairs $1,\ldots,N-2$ consecutively.
+\item $R_{L+1}$ pairs $0,\ldots,N-1$ consecutively.
+\item For $1\le k\le L$, $R_k$ has $(0,2k),(1,N-1)$ and pairs each of $2,\ldots,2k-1$ and $2k+1,\ldots,N-2$ consecutively.
+\end{itemize}
+
+\begin{lemma}[Ring]
+With row $R_k$ the wiring realizes $W_{\min(k,L)}$. For an active ring with gaps $0,j$, $j=2k+1$, replace the lost entry connection by routing its terminal to the wire formerly at $j$. The connectivity bit in any fixed exterior is then the exclusive OR for $W_k$ and $W_{\min(k+1,L)}$.
+
+\end{lemma}
+\begin{proof}
+Consider first the inner construction starting with $W_1$ and a pivot socket at 2. At step $i=1,\ldots,L-2$ the continuation to terminal $a_i$ is split into an inner end at $2i+1$ and an outer end at $2i+2$. Reading the wiring recipe backwards gives precisely these splits, even for repeated labels. Pairing these two ends passes the old continuation unchanged. Alternatively, joining the current pivot at $2i$ to the inner end joins the old pivot mate to the old mate of $a_i$, and promotes $2i+2$ to pivot, leading to $a_i$. This performs command $i$. The two paths joined are distinct by legality, so no cycle is lost. Inductively, performing the first $k-1$ splits and passing the rest gives $W_k$ for $1\le k\le L-1$, with pivot at $2k$ and the $x_0$ continuation at $N-3$.
+
+In these rows the outer connections run from $t_0$ to $2k$ and from $t_{x_0}$ through $N-1,1,N-2$ to $N-3$. Row 0 pairs the outer $t_0,t_{x_0}$ directly through their sockets, and joins the two inner continuations via $2,1,N-2,N-3$. This undoes command 0 since $x_0$ was the initial pivot mate. Both final rows pair the same two outer terminals and join the final inner pivot at $N-4$ to $N-3$. This performs the last command since it must select $x_0$. These joins again connect distinct paths. The first assertion follows, including $L=2$.
+
+For the second assertion, use the virtual socket pair $(0,j)$ for the redirection. At the two physical gaps both incident ring edges are kept. Suppress the gaps along these kept edges. Away from them use the forced pattern of Section~\ref{sec:4}. The resulting row agrees with $R_k,R_{k+1}$ outside four sockets
+\[
+ 0,\quad j,\quad d_-=\begin{cases}j-1&j>1\\N-1&j=1,\end{cases}
+ \qquad
+ d_+=\begin{cases}j+1&j<N-1\\1&j=N-1.\end{cases}
+\]
+Indeed the two ordinary rows pair 0 to $d_-$ and $d_+$ respectively, with $j$ taking the remaining mate. The gap row pairs $0$ to $j$ and $d_-$ to $d_+$. For an interior gap it also retains the common bypass $(1,N-1)$ around 0. At an end the two adjacent gaps are suppressed together. Apply the four-end rule. \end{proof}
+
+A marker will use a slightly different, \emph{open} version of this calculation. At an interior command $k$ with $W_k$ containing $(0,d),(a,b)$, disconnect $t_0$ and take the wire formerly at $j=2k+1$ out to a new terminal $q$. The physical bypass $j-1$ to $j+1$ joins the old pivot continuation to the outer continuation of $a$, while $q$ receives its inner end. Hence the exposed matching is
+\[
+ (a,d),(q,b)
+ \quad\text{in place of}\quad (0,d),(a,b)
+ \quad\text{in }W_k.
+\]
+
+All other pairs remain, with no extra circuit. This is also the third pairing with the pivot relabeled $q$. When an unchanged nonpivot pair is never split in the recipe and neither endpoint is $x_0$, it is a direct wire throughout. We may remove that wire and leave its endpoints exposed in any of these path calculations.
+
+\paragraph{A ten-position example.}
+Start with consecutive pairs on $0,\ldots,7$ and take the four
+commands $(2,3),(4,5),(6,7),(1,3)$. The recipe joins $r_1$ to $r_8$.
+The sockets attached to $t_0,\ldots,t_7$ in order are
+$0,9,2,7,4,3,6,5$. Try two exterior matchings. Let $E$ consist of
+consecutive pairs and let $E'$ consist of $(0,7),(1,2),(3,4),(5,6)$.
+Tracing gives the following numbers of connected components.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Exterior & Ordinary states $W_0,\ldots,W_4$ & Gaps $j=1,3,5,7,9$\\\midrule
+$E$  & $4,3,2,1,2$ & $3,2,1,1,3$\\
+$E'$ & $1,1,1,1,1$ & $2,2,2,2,2$\\\bottomrule
+\end{tabular}
+\end{center}
+For $E$ only the third state after the start is connected. The two
+changes therefore give precisely the gaps 5 and 7. For $E'$ every
+state passes and no gap does. This second calculation will reappear
+as the Later read in Section~\ref{sec:7}.
+
+\section{The root word}\label{sec:6}
+
+The root compares its programmable matching with a \emph{data matching} supplied by the bits. The following small blocks implement the operations of Section~\ref{sec:3}. We spell out the tables to specify the reduction down to individual commands.
+
+\subsection{Local blocks}
+
+For a read occupying six consecutive data contacts, number them temporarily from 1 through 6. An unsigned bit supplies the matching
+\[
+ S_0=(1,2)(3,4)(5,6),\qquad S_1=(1,4)(3,6)(5,2).
+\]
+Reserve disjoint contacts for every occurrence, even for repeated reads of the same bit. At width $w$, a block has a program matching on $0,\ldots,w-1$ and a data matching on $1,\ldots,w$. It passes if their union is a single spanning path from 0 to $w$. The idle program pairs consecutive labels from 0. It passes on all data below. Indeed each six-contact read with the two internal program pairs $(2,3),(4,5)$ gives a path from 1 to 6 in either phase. Consecutive pads and the remaining idle pairs join these paths in series.
+
+At width 24, start the three reads at $1,7,15$. Insert pads $(13,14)$, $(21,22)$ and $(23,24)$. Stop has three constant-zero operands. For a negative literal permute the \emph{program} labels in its read by interchanging $2,4$ and $3,5$ in the temporary numbering. Apply this to all commands, including the center. The idle matching is invariant and $S_0,S_1$ are interchanged.
+
+At width 38 place the five unsigned reads $T,x,A,y,A$ at $1,7,15,21,29$ and pads $(13,14)$, $(27,28)$, $(35,36)$, $(37,38)$. There is just one such block.
+
+Each block has a route from idle to its old state, a center command taking old to new, and another route from idle to new. Products of command lists below mean concatenation from left to right. Define
+\[
+\begin{aligned}
+ H&=(2,3)(8,9)(3,1),\\
+ I&=H(4,5)(16,17)(5,3)(18,19),\\
+ Q&=(10,11)(9,8)(5,4)(1,11),\\
+ R&=(4,5)(8,9)(5,1)(2,3)(10,11)\\
+  &\quad(3,5)(8,1)(5,10)(2,11),\\
+ P&=(2,3)(10,11)(3,1)(28,29)(15,14)\\
+  &\quad(16,17)(24,25)(17,15)(28,14)(3,29).
+\end{aligned}
+\]
+
+Maps $f,g$ on labels $0,\ldots,13$ are given in increasing argument order. Apply a map to both entries of every command.
+\[
+\begin{aligned}
+ f&=(0,3,4,5,10,11,14,15,16,17,18,19,20,21),\\
+ g&=(0,3,4,5,8,9,14,17,22,23,18,19,28,29).
+\end{aligned}
+\]
+
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
+Block & Old route & Center & New route \\
+\midrule
+test & $I$ & $(11,10)$ & $I(11,10)$ \\
+stop & empty & $(23,22)$ & $(23,22)$ \\
+write & $Hf(Q)$ & $(4,5)$ & $Hf(R)$ \\
+select & $Pg(Q)$ & $(4,5)$ & $Pg(R)$ \\
+\bottomrule\end{tabular}\end{center}
+
+\begin{lemma}[Block]
+These routes and centers are legal and the center has the stated effect on the matching. The old and new pass conditions are exactly the two columns of Section~\ref{sec:3}. Whenever an endpoint passes, every prefix of the corresponding route passes.
+
+\end{lemma}
+\begin{proof}[Finite proof]
+The following loops give the full enumeration. For a union of paths and cycles, the operation \emph{trace} follows each as yet unvisited degree-one end until its mate, records the pair, and marks all vertices traversed. Each remaining unvisited vertex starts a cycle, which is counted and marked similarly. Use individual edge occurrences at degree two. In particular \emph{pass} means that the number of leftover cycles is zero when the only ends are $0,w$.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+for block in test, stop, write, select:
+    for route in old, new:
+        M = consecutive pairs on 0,...,w-1
+        history[route] = [M]
+        for (a,b) in route:
+            check a,b distinct, positive and paired in M
+            d = mate of 0 in M
+            M = replace (0,d),(a,b) by (0,a),(d,b)
+            append a copy of M to history[route]
+    check center legal at last(old) and its step equals last(new)
+    for each triple of input bits (quadruple A,T,x,y for select):
+        D = reads and pads specified above
+        for side in old, new:
+            p = [pass(M,D) for M in history[side]]
+            check last(p) equals the formula in section 3
+            if last(p): check every entry of p
+\end{Verbatim}
+
+For clarity, the counts of passing endpoints in the two columns are $(8,7),(8,0),(4,4),(4,6)$ respectively. The number of passing endpoints with a failing prefix is zero for each column. Signs follow by permutation. The prefix property keeps passing assignments connected during preparation. For failing assignments we will keep a separate failing test in place during that preparation. \end{proof}
+
+\subsection{Placement}
+
+Use a separate group of ordinary blocks for every event. The \emph{boundary list} of a forward event is its guard followed by the test $\mathrm{test}(w,w,w)$ if its main operation is a write to $w$, and just the guard otherwise. For a reversed event append the main operation itself to its guard instead. Imposing the new states of these blocks expresses the event's effective before predicate. In spatial order give each event its boundary list, a second copy of its guard, then its main block. Append one final stop as the last boundary.
+
+For this allocation only, represent the second event by the forward write $(1,1,y)$ with guard $A,J,U$. Its boundary is therefore $A,J,U,\neg y$, the required before predicate. Append the 38-contact select block \emph{after all ordinary blocks}. For execution of event two keep the entire allocated boundary, skip the first $A$ of the second guard copy, and use the appended block in place of the allocated main. Both skipped blocks remain idle, with all reads still present. This places the selector last in space and second in time.
+
+With $b$ ordinary blocks use $n'=4+24b+38$ root terminals $0,\ldots,n'-1$. Block $i$ starts at $a=2+24i$ for $0\le i\le b$, with $e=a+w$ and $w=38$ only for $i=b$. Translate all local labels by $a$ in the resting arrangement. The global program consists of the disjoint local program matchings plus $(0,1),(n'-2,n'-1)$. The global data consist of the translated local data matchings plus $(1,2),(n'-1,0)$. The alternating union is connected exactly when every block passes. Each block supplies one path and possibly detached cycles, and the paths join in order.
+
+\subsection{Visiting one block}
+
+A visit runs any legal local word on a block from its current state. Let $b_0,f_0$ be the current program mates of $a,e$ respectively. Emit
+\[
+ (e,f_0),\quad (b_0,a),\quad
+ \text{local word},\quad (e,a),\quad (1,f_0).
+\]
+
+During the local word, local 0 is global 0, and every positive label $i$ becomes $a+i$. The first two commands change
+\[
+ (0,1),(a,b_0),(e,f_0)
+ \ \longrightarrow\ (0,e),(a,b_0),(1,f_0)
+ \ \longrightarrow\ (0,b_0),(e,a),(1,f_0).
+\]
+The last two reverse these changes with the updated mate of the local pivot. All commands are legal by the disjoint intervals. Every other local matching is restored, including the next block's first pair.
+
+These entry and exit commands preserve connectivity even on failed data. To see this, cut the three displayed pairs. The remaining paths pair $1$ with $a$ through the earlier blocks, $b_0$ with $e$ through the current block and $f_0$ with 0 through the later ones. Any detached circuits remain detached. Each of the three displayed pairings joins these paths into one circuit. The same decomposition works throughout the local word with the current pivot mate. In particular when the pivot is opened at a center, the order starting at its replacement $q$ is the current block to $e$, the join $e$ to $a$, earlier blocks \emph{backwards}, then the join $1$ to $f_0$, later blocks \emph{forwards}, and finally the return to 0. This statement describes the end-to-end path, allowing detached cycles.
+
+\subsection{Order of visits}
+
+To enable a list, visit each block along its new route in list order. To disable, visit in reverse list order using the inverse routes (undo commands in reverse order). Initialize the root matching by enabling the first boundary from idle, using the resulting matching as $W_0$. The initialization commands are excluded from the root word. Emit the following visits for each event.
+
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Enable the second guard copy, and visit the main along its effective before route.
+\item Disable the event's boundary list.
+\item Visit the main with the single center command, inverted for a reversed event.
+\item Enable the next boundary, using the final stop after the last event.
+\item Undo the main's effective after route and disable the second guard copy.
+\end{enumerate}
+
+An empty route still has the four commands of a visit. Before and after routes use the old and new routes respectively for a forward event, with their roles exchanged for a reversed event.
+
+\begin{lemma}[Schedule]
+On every assignment the global connectivity bit is false at both ends. It can change only at the center command in step 3, and there it changes exactly when the event predicates differ.
+
+\end{lemma}
+\begin{proof}
+At each boundary only that list is enabled. During step 1 a failing boundary keeps the whole line failing. If it passes then the guards and effective before predicate all pass, so each prefix passes by the block lemma. In step 2 the guard and main together now protect the same predicate while the boundary is undone. At the center only the guard and main are in use. The center changes the effective before state to the effective after state. Apply the same argument in reverse to steps 4 and 5, using the boundary lemma. Entry and exit commands preserve the test throughout. Both endpoint predicates are false. \end{proof}
+
+Apply Section~\ref{sec:5} to the emitted word. Its initial and final pivot mate is 1. Each center command has zero-based index $k$ equal to the total number of preceding visit commands plus 2 for entry. Its site is $2k+1$. These sites are distinct and interior because there are two exit commands. All sites except the third event's are markers for their target bits. Keep the third event's site free.
+
+In the selector block three pairs of \emph{program} labels, in local coordinates,
+\[
+ (30,31),\quad (32,33),\quad (34,35),
+\]
+are never touched. The local routes avoid these labels, other intervals avoid them, and a neighboring visit could only use the selector's left endpoint and its mate. The left endpoint can never acquire a mate from a pair that has stayed intact. Thus these are direct wires by the ring recipe, including after initialization. We shall delegate them to the $y$ child.
+
+\section{Connecting the children}\label{sec:7}
+
+We now specify the permanent connections before suppressing their internal degree-two vertices. Use disjoint terminal names for all diagrams. Take the root wiring of Section~\ref{sec:5}, with $t_0=s$ and its connection to position 0 realized by the entry link. Join each positive root terminal to the corresponding data terminal. Take data terminal 0 to be $s$. Put in the two data spacers, all pads and the $S_0$ signals for constant reads. A negated constant is handled by the label permutation. All variable reads will come from children.
+
+For each child, the entry terminal 0 goes to its physical marker on the root by the child's entry link. In the fixed root wire that was to use the marker socket, substitute a connection to terminal 1 of the child, called $q$. Thus a passive child realizing $(0,1)$ restores the old socket connection. If the hole is in this child both entry links on the way to it are omitted. The root now has the open matching of Section~\ref{sec:5}, with the old marker wire leading to $q$. The free data terminal 0 at $s$ receives the wire redirected from the hole. Equivalently the active child uses $s$ as its terminal 0 and makes the virtual redirection of Section~\ref{sec:5}. This convention also specifies the active chorded child in Section~\ref{sec:8}.
+
+The only remaining modification to the root is to remove the three reserved program wires of Section~\ref{sec:6} and supply them through the chorded child. Its passive behavior will restore these pairs exactly.
+
+\subsection{Ordinary bit storage}
+
+For each bit other than $y$, list its occurrences in increasing spatial order including the selector reads. Use one word with terminals 0 and 1 and a fresh group of six consecutive terminals per occurrence, starting at 2. Attach each group in order to its six data contacts. There is at least one occurrence per bit. Each written target has its main write, $x$ has the selector, and $c$ occurs in the conditions or equations computing the left fields. In particular both masked left fields have positive length.
+
+Start with $(0,1)$ and $S_0$ on all groups. For each group in turn apply a word on 0, 1 and that group. In the following table temporarily label its contacts $2,\ldots,7$. The type refers to the group's position relative to the main block at \emph{this bit's own private event}.
+
+\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule
+Type & Word \\
+\midrule
+Later & $(2,3)(4,5)(6,7)(1,3)$ \\
+Earlier & $(5,4)(3,2)(7,6)(1,4)$ \\
+Main write & $(5,4)(3,2)(1,4)(6,7)(4,3)(1,7)$ \\
+\bottomrule\end{tabular}\end{center}
+
+Each word restores $(0,1)$ and changes its own read to $S_1$. Apply Section~\ref{sec:5} to the concatenation. A passive ring of phase 0 realizes the initial matching and phase 1 the final matching. Thus terminal 0 reaches $q$, and the stored value is supplied to every occurrence with no extra cycles.
+
+\begin{lemma}[Ordinary child]
+With all other children passive and supplying their specified signals and pairs, no hole in this child gives a tour.
+
+\end{lemma}
+\begin{proof}
+Compare consecutive matching states in its word by the ring lemma. They lie in a single group's word. Groups already processed in this child word supply $S_1$, and those still to come supply $S_0$. This order in the word is separate from the classification relative to the main block. Cut the current group and the pair $(0,1)$, leaving the eight local terminals. The exterior may already have a detached circuit, in which case both tests fail. Otherwise its pairing is as follows, with the same labels as the words.
+
+\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule
+Type & Exterior \\
+\midrule
+Later & $(0,7)(1,2)(3,4)(5,6)$ \\
+Earlier & $(0,2)(1,7)(3,4)(5,6)$ \\
+Main write & $(0,7)(1,2)(3,5)(4,6)$ \\
+\bottomrule\end{tabular}\end{center}
+
+To verify this assertion, recall that only the guard and main are enabled at the center. The enabled guard does not read this bit. In all blocks other than the main that read it, the idle matching is consecutive. Cutting one such read gives the two internal pairs $(3,4),(5,6)$ in group labels, with the left side connected to 2 and the right to 7. This holds with arbitrary other signals since each complete idle read is a path. If all other parts are free of detached circuits, following the return order of Section~\ref{sec:6} from the open pivot $q=1$ to $s=0$ now gives the first two rows, even when the bit occurs more than once in a block. An intact main in this argument has only two free ends, so necessarily gives the required path unless it has a detached circuit.
+
+A choice does not read its target in the main. For a write the only main occurrence is the third operand, unsigned. Use the original unsigned program coordinates, transferring any input permutations to the data. In either direction through the center the open matching is the same third pairing. Explicitly, take the last old write matching in Section~\ref{sec:6} and apply $(5,4)$ instead of $(4,5)$. Its pivot is now paired to 5. Relabel 0 by $q$ and insert the first two signals and the pads, leaving contacts $15,\ldots,20$ unfilled. Tracing for the four input pairs gives a detached cycle on $00,01,10$. For $11$ the paths are
+\[
+ (q,15),(16,18),(17,19),(20,24).
+\]
+Continuing from 24 along the return path gives the third row. This computation is unaffected by the other groups' phases.
+
+Finally the following eight-terminal test verifies both the word assertions and all prefixes. For each row start at consecutive pairs, step through the listed word checking legality by Section~\ref{sec:5}, and compare the final matching with $(0,1)(2,5)(3,6)(4,7)$. At every state including the initial one trace the union with the displayed exterior. The component counts in order are
+\[
+ (1,1,1,1,1),\qquad (1,1,1,1,1),\qquad (1,1,1,1,1,1,1).
+\]
+Thus both tests at every step agree. The last repeated test of Section~\ref{sec:5} also gives no change. This proves the lemma. \end{proof}
+
+\section{The chorded child for the selector}\label{sec:8}
+
+The bit $y$ occurs in the selector and in $k$ ordinary reads. Its child has $58+24k$ ring positions and $14+6k$ terminals. We give a base with the selector read and then add the ordinary reads one at a time. The proof checks both passive phases and excludes all active holes by induction.
+
+\subsection{Base wiring and passive behavior}
+
+Use labels $0,\ldots,13$ for terminals and $14+i$ for ring position $i$, $0\le i<58$. The entry link is $(0,14)$ and the chord is $(33,39)$. Use the following permanent pairs, with line breaks immaterial.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+(35,49) (37,55) (38,51) (40,61) (43,19) (44,31)
+(46,25) (47,29) (27,32) (30,23) (21,26) (24,17)
+(15,20) (18,67) (53,48) (50,57) (59,54) (56,63)
+(65,60) (62,69) (71,66) (2,34)  (8,58)  (9,36)
+(6,64)  (3,52)  (5,70)  (7,41)  (4,42)  (1,68)
+(12,22) (13,45) (10,16) (11,28)
+\end{Verbatim}
+
+Together with entry and chord, every label occurs once. Terminals 0 and 1 are as in Section~\ref{sec:7}. In local selector coordinates attach terminals $2,\ldots,7$ in order to the \emph{data} contacts
+\[
+ 21,24,25,22,23,26 ,
+\]
+and terminals $8,\ldots,13$ in order to the \emph{program} terminals $30,\ldots,35$ freed by deleting the three reserved pairs. Keep the data connections at those latter six indices, including the second $A$ signal.
+
+For passive phase $y$ trace the table with entry, chord and the ring edges starting at indices of parity $1-y$, including wraparound. In both cases there are no detached cycles. The paths are
+\[
+ (0,1)(8,9)(10,11)(12,13)
+ \quad\text{and}\quad S_{1-y}\text{ on }2,\ldots,7 .
+\]
+Indeed the last three pairs are $(2,5)(4,7)(6,3)$ for phase 0 and $(2,3)(4,5)(6,7)$ for phase 1. The data permutation above exchanges the two signals. Thus the selector sees \emph{$S_y$}, where $y=1$ means that ring edge $(0,1)$ in position coordinates is kept. The three program pairs are restored.
+
+\subsection{Exterior at the selector event}
+
+Open the root at the selector center, as required for a hole in this child. Work first with no ordinary $y$ reads outstanding. If a circuit is already detached outside the selector the test fails. Otherwise the path returning from the right of this last block reaches $s$ through the earlier blocks in reverse order. The last pad $(37,38)$ then amounts to $(37,0)$, with 0 now denoting $s$.
+
+We compute the remaining exterior as follows. Form the old selector matching by Section~\ref{sec:6} and apply $(5,4)$ instead of its center. Remove $(0,5)$ and the three reserved pairs. The terminal $q$ takes the place of the loose end 5. Insert $(0,37),(13,14),(27,28),(35,36)$, and the signals for $T,x,A,A$ starting at $1,7,15,29$. In particular no signal is inserted at 21. The terminal map, including the open pivot and the delegated pairs, is now
+\[
+ (0,5,21,24,25,22,23,26,30,31,32,33,34,35).
+\]
+The pads and the program and data terminals of equal positive index are joined as before. The map simply names the exposed ends after these joins.
+
+Trace this matching diagram on $0,\ldots,37$ for each of the eight triples $(A,T,x)$, with the fourteen displayed ends. When $T\neg x=0$ it contains a detached cycle. For $T\neg x=1$ the paths, in child terminal labels, are $(0,13)$, the signal $S_A$ on $7,\ldots,12$, and the following pairs.
+
+\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule
+$A$ & Remaining paths \\
+\midrule
+0 & $(1,5)(2,6)(3,4)$ \\
+1 & $(1,2)(3,5)(4,6)$ \\
+\bottomrule\end{tabular}\end{center}
+
+Denote these full pairings by $E_A$. In particular \emph{both} values of $A$ must be checked in the case $T=1,x=0$.
+
+\subsection{Active base check}
+
+For clarity, the following enumeration also reproduces the passive calculation. A cyclic omission indicator $m_i$ equals one if edge $i$ to $i+1$ is omitted. Set $j=0$ to denote a passive test, use $c=1$ for an omitted chord, and guess the wrap omission $w$.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+for j in 0,...,57 except 19,25:
+    for (c,w) in {0,1}^2:
+        prev = w
+        for i in 0,...,57:
+            need = 1 - [j != 0 and i in {0,j}]
+                     - [c == 1 and i in {19,25}]
+            m[i] = need - prev
+            discard case if m[i] outside {0,1}
+            prev = m[i]
+        discard case unless prev == w
+        take edges (14+i,14+((i+1) mod 58)) with m[i] == 0
+        include (33,39) if c == 0
+        if j == 0:
+            add entry and permanent pairs
+            trace on 0,...,71 with ends 0,...,13
+        else:
+            add permanent pairs replacing label 14+j by 0
+            for A in {0,1}:
+                trace with E_A added and no loose ends
+\end{Verbatim}
+
+The recurrence is forced by the degree equation at every position. In the active branch there is no entry and the replacement implements redirection to $s$. The counts are as follows.
+
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
+Cases & Patterns & Tests with $E_0,E_1$ & Connected \\
+\midrule
+Active, chord kept & 27 & 54 & 0 \\
+Active, chord omitted & 3 & 6 & 0 \\
+\bottomrule\end{tabular}\end{center}
+
+The passive branch gives the two phases already described. This proves exclusion of all active holes for the base.
+
+\subsection{Appending ordinary reads}
+
+List ordinary $y$ occurrences in \emph{decreasing spatial order}, counting each separately, and append one cell for each in that order. At this private event every such occurrence is in an idle block because the actual selector guard omits $y$. This includes the unused placeholder. In the exterior the six contacts of a read are therefore met from right to left, with the two internal idle pairs intact. Any complete portions between reads compress to single paths, unless already detached. More precisely, start with the 38-label exterior before tracing, with a pending return $(\ell,0)$ initially $(37,0)$. For each added occurrence with new contacts called $24,\ldots,29$ locally, replace that return by
+\[
+ (\ell,29),\quad(25,26),\quad(27,28),\quad(24,0)
+\]
+and take 24 as the new $\ell$. These labels are fresh for each cell. This follows by cutting each read out of its idle path in the order of Section~\ref{sec:6}. The later part of the line has no further blocks since the selector is last. We may thus use this exterior for any number of reads, allowing arbitrary settings on all other bits.
+
+Insert 24 new positions just before the wrap of the current ring. Name the positions $0,\ldots,23$ locally. Redirect the old permanent wire incident to terminal 1 to new position 3. Use fresh labels $24,\ldots,29$ for terminals attached to the next six data contacts in \emph{increasing} contact order. Label 30 is the new terminal 1, attached to $q$. Put in these additional permanent pairs.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+(0,5)   (1,26)  (2,9)   (4,19)  (6,11)
+(7,24)  (8,15)  (10,27) (12,17) (13,28)
+(14,21) (16,25) (18,23) (20,30) (22,29)
+\end{Verbatim}
+
+Every new label except 3 occurs once in this list. Label 3 is accounted for by the redirected wire. All positions of the old ring and its chord keep their order.
+
+\begin{lemma}[Extension]
+This operation appends a read of the stored bit in both passive phases. It preserves the exclusion of every active hole in the extended exterior.
+
+\end{lemma}
+\begin{proof}
+Write $u$ for the old last ring position and $v$ for the old position 0. When the old wrap $uv$ is kept, use $u$ to new 0, new 23 to $v$, and the new internal edges starting at odd indices. Otherwise use neither boundary and the internal edges starting at even indices. Trace these edges with just the cell table. With $u,v$ treated as loose ends when present, the results are
+
+\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+Old wrap & Paths & Detached cycles \\
+\midrule
+kept & $(u,v),(3,30)$ and $S_0$ on $24,\ldots,29$ & 0 \\
+omitted & $(3,30)$ and $S_1$ on $24,\ldots,29$ & 0 \\
+\bottomrule\end{tabular}\end{center}
+
+This proves the passive assertion since phase 0 keeps the wrap. For any old active hole the old wrap must be kept by the gap at position 0. The first row therefore restores the old configuration, including the connection through terminal 1, even if the hole redirected the old wire leading to it. The new $S_0$ in the displayed return simply joins $\ell$ through all six contacts to terminal 0. There is no new connection that could unite two old components.
+
+It remains to check a hole at a new position $k$. It must be odd, with the chord kept, by Section~\ref{sec:4}. The old interval has all even-start edges kept and no other internal ring edges. Its last position is disconnected from new 0, while new 23 connects to old position 0. Hence the old interval acts as a passive phase-1 child with new 23 playing its entry terminal. It supplies all old signals and reserved pairs, joining new 23 to position 3 unless the latter is the hole. The rest of the old exterior now has only two loose ends, at new 30 and 29. It either contains a detached component or connects these ends by one path. The reason is simply degree two at every other vertex, with the last return cut open. Thus it suffices to check the following cell alone.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+for k in 1,3,...,23:
+    h(i) = 31 if i == k else i
+    take the cell table with h applied to both ends
+    for i in 0,...,22:
+        add (i,i+1) if (i if i < k else i-k) is even
+    add (23,h(3)), (30,29), (25,26), (27,28), (24,31)
+    trace on 0,...,31 with no loose ends
+\end{Verbatim}
+
+Here 31 is $s$. The formula for the internal edges keeps both edges at the gap and alternates away from it. The component counts for increasing $k$ are
+\[
+ 2,2,2,2,2,2,2,2,2,2,2,2 .
+\]
+This treats $k=3$ as well. It proves the induction step. \end{proof}
+
+Starting from the base proves the required passive behavior and exclusion of active holes for the full $58+24k$ positions and $14+6k$ terminals.
+
+\section{Completing the reduction}\label{sec:9}
+
+\subsection{From diagrams to wires}
+
+We must justify that the fixed connections really give a matching on exactly the free ends. For this step leave out the ring edges, entry links and chord. Each remaining physical socket occurs once. At the root this follows from the recipe in Section~\ref{sec:5} with the marker connections diverted to the children. At the children it follows from the same recipe or the covering lists in Section~\ref{sec:8}. The vertex $s$ has just its one connection as data terminal 0. Each positive root terminal is joined to its data terminal and has exactly one further connection, either a root wire or the delegated replacement. Each positive data terminal has one further connection because pads, constant signals and variable groups partition the contacts. A dummy and its root socket replacement each use their mutual join and one diagram connection. Equivalently one can identify the two sides of any such join, giving a degree-two vertex. The only vertices of degree one are precisely the free ends.
+
+It follows that the fixed connections are paths between free ends and possibly closed components on internal labels. To rule out the latter \emph{before} suppressing any paths, use the known leaf. Put all children in the phases given by its public assignment, and take the public gap on the root with its wire redirected to $s$. Restore all kept ring edges, links and the chord as in Section~\ref{sec:4}. This calculation makes sense with all intermediate labels still present. The passive path realizations of Sections 7 and 8 reduce it to the root gap test with the stated data matching, with no additional circuits. By the ring and schedule lemmas the test succeeds, since the public predicate changes on this assignment. Any closed component consisting only of fixed connections would have survived unchanged and separate from the rings. This contradicts connectivity.
+
+Now replace each fixed path by its endpoint pair. This gives the promised matching, with no loops because every free end has degree one in the path diagram. Redirecting one endpoint before or after suppression has the same effect, even for the path incident to $s$. Thus the diagram calculations apply to the physical graph of Section~\ref{sec:4}.
+
+\subsection{Exact correspondence through the marked edge}
+
+Order the children by the following coordinates, independently of the spatial order of their markers.
+\[
+ \text{left tape in order},\quad x,\quad
+ \text{destinations of } F\text{ in order},\quad y.
+\]
+These are all tape bits once each. For a source leaf $u$, the unique public assignment in this order is the left tape of the color-0 record with name $uu\,000$, then 1, then $|F|$ zeros, then 0. Explicitly the record begins with 0 and $uu\,000$ followed by $d$ zero bits. Compute the gate trace and the three appended controls by evaluation. If a separate circuit supplies this part of the assignment, give it the color and full name, form the two masked slots, and emit the second slot, the gate trace and the three controls. This ensures a unique completion even when the first slot is inactive.
+
+\begin{lemma}[Marked-tour]
+The Hamiltonian cycles using $hs$, counted by undirected edge set, are in bijection with the leaves of the normalized source graph.
+
+\end{lemma}
+\begin{proof}
+For each leaf use the assignment just described, with the free public site as hole. The calculation above works for this leaf as well. The forced core choices and wire paths determine a tour through $hs$ by the hole lemma.
+
+Conversely take any such tour. Its hub neighbor other than $s$ identifies its hole. A hole at $s$ would have all rings passive. The two root phases test the initial and final matchings, both rejecting on every assignment. A hole in any ordinary child is impossible by Section~\ref{sec:7}, since all other children are passive. A hole in the chorded child, with either status of its chord, is impossible by Section~\ref{sec:8}. Thus the hole lies on the root and all children are passive. It is an odd free position. The ring lemma requires a change of the connectivity test there. The repeated final row gives no change, all noncenter commands preserve truth, and all private centers are occupied by markers. This leaves the public center alone. The boundary lemma now forces exactly a leaf assignment.
+
+Reading whether each child's edge from position 0 to 1 is used recovers its bit. The $n$ bits immediately following the first color give $u$. For a fixed $u$ all other bits are forced, the root omissions are unique, every passive child keeps its prescribed edges, and the hole fixes every wire path. Hence there is just one marked tour per leaf. Distinct assignments differ on an actual ring edge. \end{proof}
+
+\subsection{Removing the edge condition and obtaining adjacent hubs}
+
+Figure~\ref{fig:splice} shows the two-copy construction credited to Leder by Klocker, Fleischner and Raidl~\cite[remark following Proposition~2.2]{KlockerEtAl2020}. Take two disjoint copies of the marked graph, delete $hs$ in each, and add
+\[
+ h_0h_1,\qquad s_0s_1 .
+\]
+The subscripts designate copies. The resulting graph is simple. Every degree is preserved, and the two hubs are adjacent with equal odd degree. All other vertices are cubic.
+
+Every Hamiltonian cycle must cross the cut between the copies a positive even number of times, so it uses both cross edges. Its restriction to each copy is a spanning path between that copy's $h$ and $s$. Any separate cycle there would already have been a separate component of the tour. Close both paths by restoring $hs$ within each copy. Conversely two marked tours give one undirected tour by the same splice. The two constructions are inverse on edge sets. Thus if the normalized source has $L$ leaves, there are $L^2$ tours in the doubled graph. The two copies have distinct vertex labels.
+
+Supply the splice of two copies of the tour for $0^n$. There is another tour because there is another leaf. For \emph{any} answer with different edge set, at least one of the two recovered marked tours differs from the known one. Compare the edge sets and choose a differing half. The marked-tour lemma decodes it to a nonzero leaf. In the already-solved normalization branch output the original zero name instead. This argument accepts an arbitrary start and direction, and requires no promise about the returned tour beyond the ordinary SMITH answer condition.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,1}{
+\begin{scope}[xshift=\i*4.4cm]
+\draw[teal,very thick] (0,1.65) .. controls (-2,1.35) and (-2,.3) .. (0,0);
+\draw[rust,densely dashed,thick] (0,0)--(0,1.65);
+\node[above] at (0,1.78) {$h_{\i}$};
+\node[below] at (0,-.13) {$s_{\i}$};
+\node[left] at (-1.6,.825) {$C_{\i}'$};
+\foreach \y in {0,1.65}{\fill[ink] (0,\y) circle (2.8pt);}
+\end{scope}}
+\draw[-{Stealth},thick] (5.35,.825)--(6.6,.825);
+\begin{scope}[xshift=9.15cm]
+\draw[teal,very thick] (0,1.65) .. controls (-2,1.35) and (-2,.3) .. (0,0)
+   (2.1,1.65) .. controls (4.1,1.35) and (4.1,.3) .. (2.1,0);
+\foreach \y in {0,1.65}{\draw[rust,very thick] (0,\y)--(2.1,\y);
+\foreach \x in {0,2.1}{\fill[ink] (\x,\y) circle (2.8pt);}}
+\foreach \x/\i in {0/0,2.1/1}{\node[above] at (\x,1.78) {$h_\i$};
+\node[below] at (\x,-.13) {$s_\i$};}
+\end{scope}
+\end{tikzpicture}
+\caption{Removing the two marked edges (dashed) opens two spanning
+paths $C'_0,C'_1$. The only edges between copies join the two hubs
+and the two starts. Cutting both recovers the paths.}
+\label{fig:splice}
+\end{figure}
+
+
+\subsection{Uniformity and costs}
+
+Let $p$ be the total number of tape bits after building the lookup circuits. It is polynomial in the source encoding length by Section~\ref{sec:2}. Sequential proposal evaluation only inspects actual arguments and wires, comparing binary indices with list lengths. An oversized index therefore incurs no iteration up to its numerical value. The normalized fixed instance and recovery branch also take polynomial time. The number of events is $p+1$, including the public test. Each event has $O(p)$ guard and boundary entries. Consequently there are $O(p^2)$ blocks, data reads, visits and commands altogether, since the routes have bounded length and each list is enabled and disabled a bounded number of times. Block offsets, all marker positions, and the reverse list of ordinary $y$ reads are computable by scanning these lists.
+
+For example, one may store a mate array, simulate each visit to resolve its commands, record inverses when computing routes, then print the ring wiring by the backwards pass of Section~\ref{sec:5}. All ordinary children together have size linear in the number of their reads plus the number of children. The chorded child has size linear in its read count plus one. Thus the diagrams have $O(p^2)$ vertices and edges. Following fixed paths, expanding wires and doubling retain this order of size. Using consecutive integer labels takes $O(\log(p+1))$ bits per label. Even repeated scans of these lists to implement array accesses take polynomial time on tapes.
+
+Produce the known tour by evaluating the known assignment and enumerating its forced edges, then walking its connected degree-two graph once. The decoder may rebuild the layout from the original input, split the given tour, compare edge sets and read the relevant child phases. For invalid answer strings, bounded parsing and testing followed by a default output make the decoder total in polynomial time. Neither algorithm searches for an unknown leaf or follows an exponentially long source path.
+
+For the precise bit-witness convention, let $m$ be the length of the declared vertex list and $r$ its number of distinct names. Use $m^2$ bits in blocks of length $m$. The Hamming weight of each of the first $r$ blocks is a zero-based index in the declared list, with default vertex label 0 for an out-of-range index. Require the decoded list to be a different tour. Any tour is encodable by choosing a position of each vertex and setting that many bits in its block, padding unused blocks by zeros. Both transformations are polynomial, including for repeated declarations. The graph and supplied tour are explicit data, and no proof of the promise consumes input bits. This proves Theorem~\ref{th:hard}.
+
+\subsection{Sizes in the running example}
+In the implementation accompanying this paper, the edge in
+\figref{fig:edge} uses 120 left and 203 right tape bits. This gives
+323 children and 324 events. The third event is public. Its central
+command has zero-based index $42\,070$ among $5\,995\,080$ commands,
+hence the free root site is $84\,141$. The child for $y$ has
+$277\,906=58+24\cdot11\,577$ vertices. The resulting sizes are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Graph & Vertices & Edges & Hub degree\\\midrule
+Marked & $34\,023\,002$ & $59\,540\,090$ & $17\,011\,177$\\
+Doubled & $68\,046\,004$ & $119\,080\,180$ & $17\,011\,177$\\\bottomrule
+\end{tabular}
+\end{center}
+The two marked tours read $0$ and $1$. The four ordered pairs are
+$00,01,10,11$. We supply $00$, so each of the three possible answers
+decodes to $1$. These figures depend on sharing and constant folding
+in our lookup circuits. They illustrate the cost of the construction
+even at width one.
+
+
+\section{Membership in PPA}\label{sec:10}
+
+For completeness we give the classical argument from Thomason's rotation method~\cite{Thomason1978} and Papadimitriou's PPA analysis~\cite{Papadimitriou1994}. This part applies to every promised odd-degree instance.
+
+Choose an ordered initial edge $v_1v_2$ on the supplied tour. Consider spanning paths $P=(v_1,v_2,\ldots,v_m)$ starting with that edge, where now $m$ counts distinct vertices. At $z=v_m$ choose any adjacent $v_i$ with $2\le i\le m-2$. Rotate to the path
+\[
+ (v_1,\ldots,v_i,z,v_{m-1},\ldots,v_{i+1}).
+\]
+Rotating at the same index again restores $P$. Each rotation gives a different path, and the number available is
+\[
+ \deg(z)-1-[z\sim v_1].
+\]
+It is odd exactly when the path closes to a tour. In particular such a path has a positive odd number of rotations. Each undirected tour through the fixed edge corresponds to exactly one closing path because its initial direction has been fixed.
+
+To obtain maximum degree two, make a vertex for each legal incidence $(P,i)$. Join it to the inverse incidence at the rotated path. At each $P$, order the legal indices and pair consecutive indices, leaving just the last unpaired when the count is odd. Add the corresponding local pairs as edges. The two edge types are distinct since rotation changes the path. Leaves now correspond bijectively to closing paths. Both neighbors are computable by polynomial-size uniform circuits using the explicit graph. Use fixed-width vertex indices and isolate noncanonical codes. An absent neighbor can propose the vertex itself. Translate all names by bitwise exclusive OR with the name of the supplied cycle's unpaired incidence to put it at zero.
+
+LEAF therefore returns a different closing path, whose cycle answers SMITH. The verification and witness bounds are polynomial. This proves membership and totality, independently of the image of the reduction. Together with Section~\ref{sec:9} it gives PPA-completeness both for general odd degrees and for the stated two-hub promise.
+
+\subsection{A rotation on four vertices}
+
+Take the complete graph on $1,2,3,4$ with supplied tour $(1,2,3,4)$, closed by $41$. Fix the first directed edge $12$. There are two spanning paths with this start. Each permits only pivot $i=2$. They are
+\[
+(1,2,3,4)\quad\longleftrightarrow\quad(1,2,4,3).
+\]
+
+The path graph has two vertices joined by one rotation. In the incidence construction both vertices stay unpaired locally, so both are leaves. Closing the second path by $31$ gives a different tour. The third undirected Hamiltonian cycle in this graph misses edge $12$. It is an acceptable SMITH answer, even though this reduction to LEAF never needs to find it.
+
+This example illustrates the role of a fixed edge in the two directions. For membership we may choose any edge of the supplied tour and look only for answers containing it. For hardness the solver is free to omit that edge. Section~\ref{sec:9} uses the two-copy graph so that the solver's entire set of possible answers is covered.
+
+\section*{Guide to the formalization}
+The Lean theorem
+\texttt{SmithOdd.TwoHubs.all\_instances\_and\_all\_tours}
+gives the two polynomial-time maps, the output degree restriction,
+the existence of an alternative tour and the conclusion for
+\emph{every} alternative tour in list form.
+The bit-witness formulation is \texttt{SmithOdd.TwoHubs.ppaHard}.
+The companion theorem
+\texttt{SmithOdd.CubeFormula.colored\_cube\_correspondence}
+uses a port of the definitions and the statement from
+Hajiaghayi's Lean sources~\cite{ChevalleyLean}. It proves the
+colored-cube lemma by the schedule in Section~\ref{sec:3}.
+The graph reduction does not use this lemma.
+
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}\toprule
+Sections & Selected modules under \texttt{SmithOdd}\\\midrule
+1--2 & \texttt{Problem, LeafSource, LeafSelection, LeafIncidence, LeafTables}\\
+3 & \texttt{LeafCopy, LeafSteps, LeafScope, LeafPlan, CubeCorrespondence}\\
+4--5 & \texttt{HubGraph, Ring, RingExit, Program}\\
+6 & \texttt{Tile, SelectorBlock, MixedPlan, MixedKeep}\\
+7 & \texttt{Storage, LeafMemory, LeafRegular}\\
+8 & \texttt{SelectorJoint, ChordChild, ReadCell, ReadChain}\\
+9 & \texttt{LeafSchedule, ReadGlobal, DoubleTour, PPAHardness, TwoHubs}\\
+\bottomrule\end{tabular}
+\end{center}
+
+The public event has index 2 in the zero-based program. The bit
+supplied to the alternating omission pattern \texttt{Ring.alt}
+is the complement of the phase used here. The formal hardness theorem
+makes no assertion about exact tour counts, the choice of lookup
+circuits in the Python implementation, or the membership proof in
+Section~\ref{sec:10}.
+
+
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

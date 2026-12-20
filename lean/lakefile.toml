@@ -1,0 +1,14 @@
+name = "smith-odd"
+version = "0.1.0"
+defaultTargets = ["SmithOdd"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "7c25159ebb6c524deab1ccb0128ec99b9b4c1baf"
+
+[[lean_lib]]
+name = "SmithOdd"

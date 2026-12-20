@@ -1,0 +1,27 @@
+def SmithOdd.AllOdd : Graph → Prop :=
+fun G => ∀ (v : { v // v ∈ G.vertices }), Odd (G.induced.degree v)
+@[reducible] def SmithOdd.Instance : Type :=
+{ x // AllOdd x.1 ∧ IsTour x.1 x.2 }
+def SmithOdd.IsTour : Graph → List ℕ → Prop :=
+fun G p => p.Nodup ∧ (∀ (v : ℕ), v ∈ p ↔ v ∈ G.vertices) ∧ 3 ≤ p.length ∧ Cycle.Chain G.toSimpleGraph.Adj ↑p
+def SmithOdd.TwoHubs.Shape : Graph → Prop :=
+fun G =>
+  ∃ u v,
+    G.induced.Adj u v ∧
+      G.induced.degree u = G.induced.degree v ∧ ∀ (x : { x // x ∈ G.vertices }), x ≠ u → x ≠ v → G.induced.degree x = 3
+def SmithOdd.Another : Instance → List ℕ → Prop :=
+fun x p => IsTour (↑x).1 p ∧ tourEdges p ≠ tourEdges (↑x).2
+SmithOdd.TwoHubs.all_instances_and_all_tours :
+  ∃ build decode,
+    ComputableInPolyTime build encLeaf encSMITH ∧
+      ComputableInPolyTime decode (encProd encLeaf (encList encNat)) encBits ∧
+        (∀ (a : Undirected.Input), TwoHubs.Shape (↑(build a)).1) ∧
+          (∀ (a : Undirected.Input), ∃ p, Another (build a) p) ∧
+            ∀ (a : Undirected.Input) (p : List ℕ),
+              IsTour (↑(build a)).1 p → tourEdges p ≠ tourEdges (↑(build a)).2 → Leaf a (decode (a, p))
+'SmithOdd.TwoHubs.all_instances_and_all_tours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithOdd.TwoHubs.list_ppaHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithOdd.TwoHubs.ppaHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithOdd.SMITH_odd_ppaHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithOdd.SMITH_odd_list_ppaHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmithOdd.CubeFormula.colored_cube_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]

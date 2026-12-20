@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f1">
+<title>How a second tour reveals a leaf · SMITH</title>
+<style>:root{--ink:#162e3a;--paper:#faf9f3;--teal:#006963;--accent:#ae441a;--muted:#4b6169;--line:#d5dcd7;--wash:#e6f2ed;--warm:#ffeddb;--serif:Georgia,"Liberation Serif",serif;--mono:"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5%;max-width:1440px;background:var(--paper);color:var(--ink);font:16px/1.5 "Lato",system-ui,sans-serif}
+header,.brand,.pager,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.pager{justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.08em;font-weight:900;font-size:16px}
+.brand span{font-weight:500;letter-spacing:.01em;border-left:1px solid var(--line);padding-left:14px;color:var(--muted)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4vw,62px);margin:34px 0 10px}
+h2{font-size:clamp(29px,2.6vw,37px);margin:12px 0 17px;text-wrap:balance}
+p{margin:0 0 14px}
+.dek{font-size:18px;color:var(--muted);margin-bottom:25px}
+nav{gap:3px;margin:0 0 12px}
+button,summary,select,input{font:inherit;cursor:pointer}
+button,select{background:white;border-radius:7px;color:var(--ink);border:1px solid #bdcbc9;font-weight:700;min-height:40px;padding:8px 15px;line-height:1.25}
+button:hover,select:hover{background:var(--wash);border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],#next{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ef9040;outline-offset:3px}
+nav button,#reset{border-color:transparent;background:none;font-size:15px;color:var(--muted)}
+nav button{flex:1;padding:11px 4px;white-space:nowrap}
+nav button span{font-family:var(--mono);font-weight:400;font-size:12px;margin-right:9px}
+#board{display:grid;grid-template-columns:1.84fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #162e3a06}
+.canvas{background:white;padding:26px clamp(15px,2.15vw,34px);min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+aside{background:#f0f3ed;border-left:1px solid var(--line);padding:clamp(22px,2.2vw,36px);min-width:0}
+aside p{color:#324d57}
+#overline,#where,.small,footer{font-weight:800;letter-spacing:.11em;text-transform:uppercase;font-size:12px;color:var(--teal)}
+#where{color:var(--accent)}
+#diagram{flex-grow:1;display:flex;flex-direction:column;justify-content:center}
+#tools{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+svg{display:block;overflow:visible}
+#diagram svg{width:100%;max-height:385px}
+svg text{font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-size:18px}
+svg .muted{fill:var(--muted);font-weight:500}
+svg .inverse{fill:white}
+svg .hot{fill:var(--accent)}
+svg .cool{fill:var(--teal)}
+svg .big{font-size:24px}
+.mono,code{font-family:var(--mono);font-size:.93em;font-variant-ligatures:none}
+.row{justify-content:center;gap:7px}
+.row+.row{margin-top:13px}
+.row label{display:flex;gap:7px;align-items:center}
+.row button{padding:7px 12px}
+input[type=range]{width:54%;min-width:100px;accent-color:var(--teal);flex:1;margin:0 9px}
+input[type=checkbox]{accent-color:var(--teal);height:20px;width:20px}
+.foot,.pager,details{color:var(--muted);font-size:15px}
+.foot{text-align:center;margin-top:6px}
+.pager{margin:16px 0 27px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;margin:14px 0}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+tr.on{background:#d3e7df;color:var(--teal);font-weight:bold}
+.box{border-left:3px solid var(--teal);padding:10px 13px;background:#fff;border-radius:0 7px 7px 0;margin:13px 0;overflow-wrap:anywhere}
+.box b{color:var(--teal)}
+.box.warm{border-color:var(--accent)}
+.box.warm b{color:var(--accent)}
+.record{padding:10px 0;font-size:15px;display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center}
+.record .mono{display:flex;gap:4px;flex-wrap:wrap}
+.record span span{padding:5px 6px;border-radius:5px;background:#eef1ef;color:#566971}
+.record span .live{color:var(--teal);background:var(--wash);font-weight:bold;outline:1px solid var(--teal)}
+.record span .head{color:var(--accent);background:var(--warm)}
+summary{font-weight:bold}
+details{border-block:1px solid var(--line);padding:14px 0}
+details p{max-width:880px;margin:14px 0}
+footer{margin:26px 0;font-size:10px;color:var(--muted)}
+@media(max-width:950px){body{padding:0 3%}#board{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line)}nav button{font-size:14px}#diagram svg{max-height:340px}#diagram{margin:10px 0 0}}
+@media(max-width:680px){body{padding:0 14px}header{min-height:59px}.brand span{display:none}h1{margin-top:22px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:13px;padding-inline:2px}nav button span{font-size:10px;margin-right:4px}.canvas,aside{padding:18px 13px}#tools .row button{padding:6px 9px}svg text{font-size:22px}.record{grid-template-columns:1fr;gap:3px;padding:5px 0}.record span span{padding:4px 3px}#position{font-size:12px}.row{font-size:14px}.foot{font-size:14px}.pager{gap:5px}.pager button{padding-inline:10px}.dek{font-size:16px}#overline,#where{font-size:11px}}
+</style>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 42" width="40" aria-hidden="true"><path fill="none" stroke="#006963" stroke-width="3" d="M5 9L38 32 5 32 38 9Z"/><circle cx="5" cy="9" r="4.5" fill="#c35725"/><circle cx="38" cy="32" r="4.5" fill="#c35725"/></svg>SMITH <span>Construction explorer</span></div>
+ <button id="reset">Reset example ↻</button>
+</header>
+<main>
+ <h1>How a second tour reveals a leaf</h1>
+ <p class="dek">Start with one edge. Follow its two leaves into a graph with <b id="total"></b> vertices, then decode every possible answer.</p>
+ <nav id="steps" aria-label="Construction stages"></nav>
+ <section id="board">
+  <div class="canvas"><div id="overline"></div><div id="diagram"></div><div id="tools"></div></div>
+  <aside><div id="where"></div><h2 id="headline"></h2><div id="body"></div></aside>
+ </section>
+ <div class="pager"><button id="back">← Back</button><span id="position"></span><button id="next">Next →</button></div>
+ <details><summary>What the result says</summary>
+ <p>A SMITH answer is a Hamiltonian cycle using a different undirected edge set. A rotation of the starting point or a reversal describes the same answer. In odd-degree graphs the problem is PPA-complete even if every vertex outside the ends of one edge is cubic and the ends have equal odd degree. The cubic case remains open.</p>
+ <p>The Lean proof covers hardness for all circuit LEAF instances and all alternative tours. Membership follows from the classical rotation argument. The counts on this page describe one choice of lookup circuits in Python. The page shows selected parts of the proof, with large paths contracted. In the article, see Sections 2–3 for records, 4–6 for the root and 7–9 for storage and decoding.</p></details>
+ <footer>Odd-degree SMITH &nbsp; · &nbsp; One-bit LEAF &nbsp; · &nbsp; Standalone edition</footer>
+</main>
+<script id="data" type="application/json">{"graph":{"root_commands":5995080,"storage_children":323,"chorded_child_vertices":[277906],"hub_degree":17011177,"marked_edge":[11990162,17011825],"marked_vertices":34023002,"marked_edges":59540090,"ordinary_vertices":68046004,"ordinary_edges":119080180},"ring":{"wires":[[0,10],[1,8],[2,12],[3,15],[4,14],[5,17],[6,16],[7,13],[9,11]],"commands":[[2,3],[4,5],[6,7],[1,3]],"results":[{"outside":[[0,1],[2,3],[4,5],[6,7]],"counts":[4,3,2,1,2],"gaps":[3,2,1,1,3]},{"outside":[[0,7],[1,2],[3,4],[5,6]],"counts":[1,1,1,1,1],"gaps":[2,2,2,2,2]}]},"public":84141,"width":323,"left":120,"right":203,"events":324,"coords":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,122],"nodes":[{"position":0,"color":0,"name":"00000","left":true,"record":"00000000000","controls":[1,0,1]},{"position":1,"color":0,"name":"01000","left":false,"record":"001010000000000000","controls":[]},{"position":2,"color":1,"name":"01010","left":true,"record":"10000001010","controls":[1,0,0]},{"position":3,"color":1,"name":"01010","left":false,"record":"100000000101000000","controls":[]},{"position":4,"color":0,"name":"01100","left":true,"record":"00110000000","controls":[1,1,0]},{"position":5,"color":2,"name":"01100","left":false,"record":"010000000000001100","controls":[]},{"position":6,"color":1,"name":"01110","left":true,"record":"10000001110","controls":[0,1,0]},{"position":7,"color":0,"name":"01110","left":false,"record":"001011100000000000","controls":[]},{"position":8,"color":0,"name":"11000","left":true,"record":"01100000000","controls":[1,0,1]}],"tapes":["00000000000001001001001001001001100000001010101111111110000001000100000010100000000000110000010110000000101001000010110010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","01100000000010010001001001010001100000010011001111111110000000100010000100100000000000110000010110000010000000000000010010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],"cases":[{"hole":1,"omit":0,"keep":[0,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":3,"omit":0,"keep":[0,2,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":5,"omit":0,"keep":[0,2,4,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":7,"omit":0,"keep":[0,2,4,6,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":9,"omit":0,"keep":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":11,"omit":0,"keep":[0,2,4,6,8,10,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":13,"omit":0,"keep":[0,2,4,6,8,10,12,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":15,"omit":0,"keep":[0,2,4,6,8,10,12,14,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":17,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":20,"omit":1,"keep":[0,2,4,6,8,10,12,14,16,18,19,20,22,24,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,3]},{"hole":21,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":22,"omit":1,"keep":[0,2,4,6,8,10,12,14,16,18,19,21,22,24,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":23,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":24,"omit":1,"keep":[0,2,4,6,8,10,12,14,16,18,19,21,23,24,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":27,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":29,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":31,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,31,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":33,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,33,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":35,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,35,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":37,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,37,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":39,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,39,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":41,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,41,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":43,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":45,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,45,47,49,51,53,55,57],"loops":[2,2]},{"hole":47,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,47,49,51,53,55,57],"loops":[2,2]},{"hole":49,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,49,51,53,55,57],"loops":[2,2]},{"hole":51,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,51,53,55,57],"loops":[2,2]},{"hole":53,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,53,55,57],"loops":[2,2]},{"hole":55,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,55,57],"loops":[2,2]},{"hole":57,"omit":0,"keep":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,57],"loops":[2,2]}],"chord":[19,25],"bd":[[35,49],[37,55],[38,51],[40,61],[43,19],[44,31],[46,25],[47,29],[27,32],[30,23],[21,26],[24,17],[15,20],[18,67],[53,48],[50,57],[59,54],[56,63],[65,60],[62,69],[71,66],[2,34],[8,58],[9,36],[6,64],[3,52],[5,70],[7,41],[4,42],[1,68],[12,22],[13,45],[10,16],[11,28]],"cell":[[0,5],[1,26],[2,9],[4,19],[6,11],[7,24],[8,15],[10,27],[12,17],[13,28],[14,21],[16,25],[18,23],[20,30],[22,29]],"storage":[[[[0,1],[2,3],[4,5],[6,7]],[[0,2],[1,3],[4,5],[6,7]],[[0,4],[2,5],[1,3],[6,7]],[[0,6],[4,7],[2,5],[1,3]],[[0,1],[6,3],[4,7],[2,5]]],[[[0,1],[2,3],[4,5],[6,7]],[[0,5],[1,4],[2,3],[6,7]],[[0,3],[5,2],[1,4],[6,7]],[[0,7],[3,6],[5,2],[1,4]],[[0,1],[7,4],[3,6],[5,2]]],[[[0,1],[2,3],[4,5],[6,7]],[[0,5],[1,4],[2,3],[6,7]],[[0,3],[5,2],[1,4],[6,7]],[[0,1],[3,4],[5,2],[6,7]],[[0,6],[1,7],[3,4],[5,2]],[[0,4],[6,3],[1,7],[5,2]],[[0,1],[4,7],[6,3],[5,2]]]],"pairs":["00","01","10","11"]}</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('data').textContent);
+const fmt=n=>n.toLocaleString('en-US');
+const ink='#162e3a', teal='#006963', rust='#bc521d', pale='#c6d4d1', gray='#637882';
+const titles=['Incidence','Selector','Four ends','Storage','Decode','Rotation'];
+const initial={step:0,edge:4,left:4,xy:2,ext:0,extra:0,hole:9,A:0,wires:0,pair:1,half:1,rot:1,ring:0,gap:2,outside:0};
+let s={...initial};
+$('total').textContent=fmt(d.graph.ordinary_vertices);
+function button(k,v,label,on=s[k]===v){
+ return `<button data-key="${k}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+}
+function row(html){return `<div class="row">${html}</div>`}
+function range(k,n,name){
+ const i=s[k];
+ return row(`<button data-key="${k}" data-v="${i-1}" aria-label="Previous ${name}" ${!i?'disabled':''}>−</button>
+ <input type="range" min="0" max="${n-1}" value="${i}" id="${k}" aria-label="${name}">
+ <button data-key="${k}" data-v="${i+1}" aria-label="Next ${name}" ${i===n-1?'disabled':''}>+</button>
+ <b>${i+1} / ${n}</b>`)
+}
+function panel(title,head,where,diagram,tools,body){
+ if(!body)throw Error('Missing explanation for '+title);
+ $('overline').textContent=title;
+ $('headline').textContent=head;
+ $('where').textContent=where;
+ $('diagram').innerHTML=diagram;
+ $('tools').innerHTML=tools;
+ $('body').innerHTML=body;
+}
+const svg=(h,descr,x)=>`<svg viewBox="0 0 640 ${h}" role="img" aria-label="${descr}">${x}</svg>`;
+const line=([x,y],[u,v],c=ink,w=3,dash='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+const dot=([x,y],r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const label=(x,y,a,cl='')=>`<text x="${x}" y="${y}" class="${cl}">${a}</text>`;
+const box=(txt,hot=false)=>`<div class="box ${hot?'warm':''}">${txt}</div>`;
+const foot=txt=>`<div class="foot">${txt}</div>`;
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const polar=(x,y,r,i,n)=>[x+r*Math.sin(i*2*Math.PI/n),y-r*Math.cos(i*2*Math.PI/n)];
+const table=(headers,rows,sel=-1)=>`<table><thead><tr>${headers.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${sel===i?'on':''}">${r.map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function path(selected){
+ const xy=i=>[40+70*i, i%2?155:66];
+ return svg(218,'Positions 0 to 8 along the subdivision. Numbers outside the nodes are colors.',
+ seq(8,i=>line(xy(i),xy(i+1),selected.includes(i)&&selected.includes(i+1)?rust:pale,6))+
+ seq(9,i=>{
+   const [x,y]=xy(i),on=selected.includes(i),c=i%2?ink:teal;
+   return (on?dot([x,y],29,'#fae0cc'):'')+
+     (i%2?`<rect x="${x-21}" y="${y-21}" width="42" height="42" fill="${c}" rx="5"/>`:dot([x,y],22,c))+
+     label(x,y,i,'inverse big')+label(x,y+(i%2?45:-45),d.nodes[i].color,on?'hot big':'muted');
+ }));
+}
+function record(n){
+ const bits=n.record, size=n.left?1:3;
+ return `<div class="record"><b>${n.left?'Left L':'Right R'} · ${n.position}</b><span class="mono"><span class="head">${bits.slice(0,size)}</span>${seq(n.left?2:3,i=>`<span class="${n.color===i?'live':''}">${bits.slice(size+5*i,size+5*i+5)}</span>`)}</span></div>`;
+}
+function incidence(){
+ const i=s.edge,L=d.nodes[i+i%2],R=d.nodes[i+1-i%2];
+ panel(`Incidence ${i+1} of 8  ·  positions ${i}–${i+1}`,'One edge, two descriptions','Sections 2–3  /  Film 05–07',
+ path([i,i+1])+foot('Inside · position &nbsp; / &nbsp; Outside · color &nbsp; / &nbsp; Orange · chosen edge')+record(L)+record(R),
+ range('edge',8,'incidence'),
+ `<p>Both names receive the proposals 1 and 0. Ignoring loops leaves the single edge {0, 1}. Insert seven internal vertices between the two names.</p>`+
+ box(`From position <b>${L.position}</b> ask for right color <b>${R.color}</b>.<br>From position <b>${R.position}</b> ask for left color <b>${L.color}</b>.`)+
+ `<p>In each record, the orange header selects a five-bit field. Only the outlined field carries a name. All other fields are zero.</p><p>${L.name===R.name?'Here the names agree, but the left and right name spaces are separate.':'The two lookups recover the same incidence from opposite sides.'}</p>`);
+}
+function selector(){
+ const n=d.nodes[s.left],[A,T,D]=n.controls;
+ function test(i){
+   const x=i%2,y=i>>1,J=A||!x;
+   const old=+(J&&A&&!y), selected=+(J&&((A&&!y)^(T&&!x)));
+   const after=+(selected&&!(D&&x));
+   return [old,selected,after];
+ }
+ const [o,b,a]=test(s.xy);
+ const txt=['00','10','01','11'];
+ const to=d.nodes.find(v=>Math.abs(v.position-s.left)===1&&v.color===s.xy);
+ const change=b!==a;
+ panel('Public event 3  ·  all other right bits zero','Where the leaves appear','Sections 2–3  /  Film 06–10',
+ path([s.left,...(to?[to.position]:[])])+
+ box(`<b>Position ${s.left}</b> &nbsp; A = ${A} &nbsp; T = ${T} &nbsp; D = ${D}<br>${change?'Formal option removed. This is a public change.':a?'Real incidence with position '+to.position+'. Both sides pass.':'This option fails the selection filter.'}`,change),
+ row('Left position '+[0,2,4,6,8].map(i=>button('left',i,i)).join(''))+row('Code <i>xy</i> '+txt.map((v,i)=>button('xy',i,v)).join(''))+row(button('left',0,'Try a leaf',false).replace('data-v','data-leaf="yes" data-v')),
+ `<p>Use a valid left tape. The flags A and T allow colors 1 and 2. D marks an original leaf. Every left position has two options after we add color 1 at each leaf.</p>`+
+ table(['xy','Choose','Select','Veto'],txt.map((v,i)=>[v,...test(i)]),s.xy)+
+ `<p>The columns are truth values after each event. The public test removes a selected pair exactly when <b>D and x</b> hold.</p>`+
+ box(`Public change &nbsp; <b>${b} ⊕ ${a} = ${b^a}</b>`,change));
+}
+function four(){
+ if(s.ring)return ringExample();
+ const ends=[[56,85],[154,85],[56,200],[154,200]],pairs=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+ const vals=[0,1,2].map(i=>+(i!==s.ext&&!s.extra));
+ const names=['Old','New','Third'];
+ const drawing=seq(3,i=>{
+  function connect(idx,out){
+   return pairs[idx].map(([a,b],j)=>{
+     const u=ends[a],v=ends[b],c=out?gray:teal;
+     if(!out)return (j&&idx===2?line(u,v,'white',12):'')+line(u,v,c,5);
+     const bend=[[[105,6],[105,279]],[[-22,143],[232,143]],[[-80,324],[286,324]]][idx][j];
+     const p=idx===2?(j?'M154,85 C230,35 200,320 56,200':'M56,85 C0,70 8,283 154,200'):`M${u} Q${bend} ${v}`;
+     return `<path d="${p}" stroke="${c}" fill="none" stroke-width="3.5" stroke-dasharray="8 5"/>`;
+   }).join('');
+  }
+  return `<g transform="translate(${i*214},0)">${label(105,20,names[i],'big')}${connect(s.ext,true)}${connect(i,false)}${ends.map(([x,y],j)=>dot([x,y],18,ink)+label(x,y,['0','d','a','b'][j],'inverse')).join('')}${s.extra?`<circle cx="105" cy="270" r="13" stroke="${rust}" stroke-width="4" fill="none"/>`:''}${label(105,315,vals[i]?'1 circuit':(1+(s.ext===i)+s.extra)+' circuits',vals[i]?'cool':'hot')}</g>`;
+ });
+ panel('A connectivity test  ·  four loose ends','The third pairing reads a change','Section 5  /  Film 12–15',
+ svg(350,'Three reconnections compared against the same exterior pairing',drawing)+foot('Dashed · exterior paths &nbsp; / &nbsp; Green · local pairs'),
+ row('Exterior '+names.map((n,i)=>button('ext',i,n)).join(''))+row(`<label><input type="checkbox" data-flag="extra" ${s.extra?'checked':''}> Add a detached circuit</label>`)+row(button("ring",1,"Try the ten-position ring →",false)),
+ `<p>A command replaces the old pairing by the new one. The ring can also leave a gap. It realizes the third pairing there.</p>`+
+ table(['Matching','Pairs','Pass'],['0d · ab','0a · db','0b · da'].map((v,i)=>[names[i],v,vals[i]]),s.ext)+
+ box(`Old ⊕ New = Third<br><b>${vals[0]} ⊕ ${vals[1]} = ${vals[2]}</b>`)+
+ `<p>${s.extra?'The detached circuit prevents all three choices from being connected.':'Repeating the exterior pairing gives two circuits. Each other pairing joins them. Crossings are not vertices.'}</p>`);
+}
+// Rebuild the 72-vertex circuit test from Section 8, retaining parallel edges.
+function circuits(c,A){
+ const pairs=A?[[1,2],[3,5],[4,6]]:[[1,5],[2,6],[3,4]];
+ const list=[];
+ function add(a,b,kind){list.push([a,b,kind])}
+ for(const k of c.keep)add(k+14,(k+1)%58+14,'ring');
+ if(!c.omit)add(33,39,'chord');
+ const redirect=i=>i===c.hole+14?0:i;
+ for(const [a,b] of d.bd)add(redirect(a),redirect(b),'wire');
+ for(const [a,b] of [[0,13],...pairs])add(a,b,'ext');
+ for(let k=0;k<6;k+=2)add(7+k,7+(k+1+2*A)%6,'ext');
+ const adj=Array.from({length:72},()=>[]);
+ for(const [a,b] of list){adj[a].push(b);adj[b].push(a)}
+ if(adj.some(l=>l.length!==2))throw Error('Bad degree');
+ const group=[],sizes=[];
+ for(let i=0;i<72;i++){
+   if(group[i]!==undefined)continue;
+   const todo=[i],g=sizes.length;
+   sizes.push(0);
+   while(todo.length){
+     const v=todo.pop();
+     if(group[v]!==undefined)continue;
+     sizes[g]++; group[v]=g; todo.push(...adj[v]);
+   }
+ }
+ if(sizes.length!==c.loops[A])throw Error('Trace disagrees with Python');
+ return {list,group,sizes};
+}
+function storage(){
+ const c=d.cases[s.hole],v=circuits(c,s.A),colors=[teal,rust,'#4c5fb8','#803765','#a87108','#617400'];
+ const point=k=>k<14?polar(281,218,78,k,14):polar(281,218,171,k-14,58);
+ const color=k=>colors[v.group[k]%colors.length];
+ const draw=v.list.map(([a,b,kind])=>{
+  const core=kind==='ring'||kind==='chord';
+  if(!core&&!s.wires)return '';
+  return line(point(a),point(b),color(a),core?6:2.2,kind==='ext'?'5 4':'');
+ }).join('');
+ const marked=[0,19,25,c.hole];
+ const names=marked.map(k=>{
+  const xy=polar(281,218,202,k,58);
+  if(k===c.hole && (k===1||k===57))xy[0]+=k===1?24:-24;
+  if(k===c.hole && (k===20||k===24)){
+    xy[0]+=k===20?36:-36; xy[1]+=k===20?29:-8;
+  }
+  return line(point(14+k),xy,ink,1.3)+dot(xy,16,k===c.hole?rust:ink)+label(...xy,k,'inverse');
+ }).join('');
+ const omitted=c.omit?line(point(33),point(39),gray,2,'6 6'):'';
+ const plot=svg(442,'Kept ring edges and optional exterior, colored by component',omitted+draw+
+ seq(58,i=>dot(point(14+i),5,color(14+i)))+names+
+ (s.wires?seq(14,i=>dot(point(i),6,color(i))):label(281,196,'Hole '+c.hole,'big')+label(281,237,'Chord '+(c.omit?'omitted':'kept'),'muted'))+
+ label(548,126,'Sizes','muted')+v.sizes.map((n,i)=>dot([524,169+i*34],8,colors[i])+label(565,169+i*34,n)).join(''));
+ panel('Selector y  ·  58 ring positions + 14 terminals','Why the selector cannot be an exit','Section 8  /  Film 20–21',
+ plot+foot('One color per circuit. Labels mark the entry, chord tips and hole.'),
+ range('hole',30,'hole pattern')+row('Exterior '+[0,1].map(i=>button('A',i,'A = '+i)).join('')+button('wires',1-s.wires,s.wires?'Hide wires':'Show wires',!!s.wires)),
+ `<p>A hole in the storage ring for <i>y</i> would have to produce a single circuit. Move through every possible pattern of kept edges. The exterior changes with A.</p>`+
+ box(`Hole <b>${c.hole}</b> &nbsp; · &nbsp; A = ${s.A}<br><b>${v.sizes.length} circuits</b> on 72 vertices. Disconnected.`,true)+
+ table(['Chord','Patterns','Tests','Pass'],[['Kept',27,54,0],['Omitted',3,6,0]],c.omit)+
+ `<p>The chord joins 19 and 25. Omitting it permits the extra holes 20, 22 and 24. Each additional read appends 24 positions. The extension lemma rules out new exits.</p>`+
+ `<p>${s.wires?'The inner dots are terminals. Dashed inner lines belong to the exterior. Line crossings are not vertices.':'Only the retained ring edges are colored here. Show the wires to see the full test.'}</p>`);
+}
+function decode(){
+ const pair=d.pairs[s.pair],bit=+pair[s.half],t=d.tapes[bit];
+ const pos=(i,h)=>[i?442:198,h?196:54];
+ const colors=[teal,rust];
+ const parts=seq(2,i=>{
+  const sign=i?1:-1,x=pos(i,0)[0],color=colors[+pair[i]];
+  return `<path d="M${x} 54 c ${sign*177} 0 ${sign*177} 142 0 142" fill="none" stroke="${color}" stroke-width="${i===s.half?10:5}"/>`+
+   label(x+sign*56,125,'C'+(pair[i]==='1'?'₁':'₀'),'big')+
+   seq(2,h=>dot(pos(i,h),22,ink)+label(...pos(i,h),(h?'s':'h')+(i?'₁':'₀'),'inverse'));
+ });
+ const diagram=svg(375,'Two paths joined at hubs and starts. Physical storage tape below.',
+ seq(2,h=>line(pos(0,h),pos(1,h),ink,5))+parts+label(320,125,'Two-edge cut','muted')+
+ label(320,253,`Half ${s.half}  ·  ${t.length} child phases`)+
+ seq(t.length,i=>`<rect x="${28+(i%65)*9}" y="${281+16*Math.floor(i/65)}" width="7" height="13" rx="1" fill="${t[i]==='1'?teal:pale}" stroke="${i===1?rust:'none'}" stroke-width="3"/>`));
+ panel('Ordinary SMITH  ·  splice at the two hubs and starts','Decode an arbitrary tour','Section 9  /  Film 22–24',diagram+
+ foot('Child order · left, x, F, y &nbsp; / &nbsp; Teal · edge (0, 1) kept &nbsp; / &nbsp; Outline · name bit'),
+ row('Tour '+d.pairs.map((p,i)=>button('pair',i,p)).join(''))+row('Inspect '+[0,1].map(i=>button('half',i,'Half '+i)).join('')),
+ `<p>Delete the marked edge in two copies. Join the hubs and join the starts. Every tour crosses the cut twice, leaving a spanning path in each half.</p>`+
+ box(`<b>${pair=== '00'?'Supplied tour. Choose a different pair.':'Answer '+pair+' decodes to leaf 1.'}</b><br>Half ${s.half} has first two phases <span class="mono">${t.slice(0,2)}</span>. The second gives the name ${t[1]}.`,pair==='00')+
+ table(['Python example','Count'],[['Root commands',fmt(d.graph.root_commands)],['Public site',fmt(d.public)],['Hub degree',fmt(d.graph.hub_degree)],['Vertices',fmt(d.graph.ordinary_vertices)],['Edges',fmt(d.graph.ordinary_edges)]])+
+ `<p>${pair!=='00'&&!bit?'The inspected half is unchanged. Read the other half to get the new leaf.':'Each curved path stands for an entire marked tour with its marked edge removed.'}</p>`);
+}
+function rotation(){
+ const order=[[1,2,3,4],[1,2,4,3],[2,3,4,1],[1,4,3,2],[1,3,2,4]][s.rot];
+ const key=(a,b)=>[a,b].sort().join('');
+ const edges=order.map((v,i)=>key(v,order[(i+1)%4]));
+ const diff=edges.filter(e=>!['12','23','34','14'].includes(e));
+ const pts=[null,[167,59],[473,59],[473,307],[167,307]];
+ const all=['12','13','14','23','24','34'];
+ const plot=svg(370,'Complete graph on four vertices with selected cycle',
+ all.map(e=>line(pts[e[0]],pts[e[1]],pale,3)).join('')+
+ edges.map(e=>line(pts[e[0]],pts[e[1]],'white',14)+line(pts[e[0]],pts[e[1]],diff.includes(e)?rust:teal,8)).join('')+
+ seq(4,i=>dot(pts[i+1],29,ink)+label(...pts[i+1],i+1,'big inverse')));
+ panel('Membership in PPA  ·  the complete graph on four vertices','A second cycle through a chosen edge','Section 10  /  Film 01–02',
+ plot+foot('Teal · original edges in use &nbsp; / &nbsp; Orange · new edges'),
+ row(['Given','Pivot at 2','Shift start','Reverse','Miss 12'].map((n,i)=>button('rot',i,n)).join('')),
+ `<p>Fix the initial directed edge 12. The path 1, 2, 3, 4 can rotate at 2 by connecting 2 to 4 and reversing the suffix. Close the new path by 31.</p>`+
+ box(`${order.join(' → ')} → ${order[0]}<br><b>${diff.length?'Different undirected edge set':'Same undirected edge set'}</b>`,!diff.length)+
+ `<p>In general the number of rotations at an endpoint z is its degree minus 1, minus one more if z is adjacent to the start. For odd degree the count is odd exactly when the path closes.</p><p>For membership we may seek a tour containing 12. For hardness even a tour missing 12 must be handled.</p>`);
+}
+const pages=[incidence,selector,four,storage,decode,rotation];
+function paint(){
+ $('steps').innerHTML=titles.map((t,i)=>button('step',i,`<span>0${i+1}</span>${t}`)).join('');
+ $('back').disabled=!s.step;
+ $('position').textContent=`${s.step+1} of ${pages.length}`;
+ $('next').textContent=s.step===5?'Start again ↺':'Next →';
+ pages[s.step]();
+}
+function stage(n){
+ s.step=n;
+ if(n===1){s.left=s.edge+s.edge%2;s.xy=d.nodes[s.edge+1-s.edge%2].color}
+ paint();
+ if($('steps').getBoundingClientRect().top<0)$('steps').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button'); if(!t)return;
+ if(t.id==='reset'){s={...initial};stage(0);return}
+ if(t.id==='next'||t.id==='back'){stage((s.step+(t.id==='next'?1:5))%6);t.focus({preventScroll:true});return}
+ const {key,v,leaf}=t.dataset;
+ if(key==='step')stage(+v);
+ else {s[key]=+v;if(leaf)s.xy=1;if(key==='pair'&&+v)s.half=d.pairs[+v].indexOf('1');paint()}
+ const ref=document.querySelector(`[data-key="${key}"][data-v="${v}"]`);
+ if(ref&&e.detail===0)ref.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.type==='range'){
+    // Preserve the active slider while redrawing so drag and keyboard repeat work.
+    const key=t.id;
+    s[key]=Number(t.value);
+    const tools=$('tools');
+    const row=t.parentElement;
+    const old=tools.id;tools.id='active-tools';
+    const detached=document.createElement('div');
+    detached.id=old;tools.after(detached);
+    pages[s.step]();
+    const changed=detached.firstElementChild;
+    row.firstElementChild.replaceWith(changed.firstElementChild);
+    row.lastElementChild.replaceWith(changed.lastElementChild);
+    row.querySelector('button:last-of-type').replaceWith(changed.querySelector('button'));
+    detached.remove();tools.id=old;
+ }else if(t.dataset.flag){const k=t.dataset.flag;s[k]=+t.checked;paint();document.querySelector('[data-flag]').focus({preventScroll:true})}
+});
+// Section 5. The gap at 2k+1 compares rows k and min(k+1,4).
+function ringExample(){
+ const k=s.gap,j=2*k+1,after=Math.min(4,k+1);
+ const {wires,commands,results}=d.ring,r=results[s.outside];
+ const pos=i=>i<10?polar(221,204,150,i,10):polar(221,204,77,i-10,8);
+ const kept=i=>((i<j?i:i-j)%2===0);
+ const gapCount=r.gaps[k],beforeBit=+(r.counts[k]===1),afterBit=+(r.counts[after]===1);
+ let art=seq(10,i=>line(pos(i),pos((i+1)%10),kept(i)?teal:pale,kept(i)?7:3,kept(i)?'':'6 6'));
+ for(const [a,b] of wires){
+   if(a===0)continue;
+   const subst=x=>x===j?10:x;
+   art+=line(pos(subst(a)),pos(subst(b)),a===j||b===j?rust:ink,a===j||b===j?5:3);
+ }
+ for(const [a,b] of r.outside)art+=line(pos(a+10),pos(b+10),'#6351ad',4,'5 6');
+ art+=seq(18,i=>dot(pos(i),i<10?17:14,i===j||i===0?rust:i<10?teal:ink)+label(...pos(i),i<10?i:i-10,'inverse'));
+ art+=label(519,81,'Gap at '+j,'big')+label(519,145,'Before  '+beforeBit)+label(519,182,'After  '+afterBit)+label(519,233,'XOR  '+(beforeBit^afterBit),'cool big')+label(519,311,gapCount===1?'1 circuit':gapCount+' circuits',gapCount===1?'cool big':'hot big');
+ panel('Ten positions  ·  four commands','A gap tests two consecutive rows','Sections 5 & 7  /  Film 15–19',
+ svg(401,'Outer ring with gaps at zero and the chosen odd position. Inner dots are terminals.',art)+foot('Teal · kept edges &nbsp; / &nbsp; Orange · redirection &nbsp; / &nbsp; Purple · exterior'),
+ row('Gap '+[1,3,5,7,9].map((g,i)=>button('gap',i,g)).join(''))+
+ row(button('outside',0,'Consecutive exterior')+button('outside',1,'Later read'))+row(button('ring',0,'← Four ends',false)),
+ `<p>The outer labels are sockets. Inner labels are terminals. Omit the entry at 0, then redirect the wire from socket ${j} to terminal 0. Both gaps keep their two ring edges.</p>`+
+ table(['Row','Command','Circuits'],r.counts.map((v,i)=>[i,i===4?'Repeat':commands[i].join(', '),v]),k)+
+ box(`<b>Rows ${k} and ${after}</b> give ${beforeBit} ⊕ ${afterBit} = ${beforeBit^afterBit}. ${gapCount===1?'This gap connects.':'No tour here.'}`)+
+ `<p>${s.outside?'The Later read uses a different exterior. Every ordinary row passes, so each gap fails.':'The consecutive exterior passes only at row 3. Exactly its two neighboring gaps connect.'}</p>`);
+}
+paint();
+</script>
+</html>

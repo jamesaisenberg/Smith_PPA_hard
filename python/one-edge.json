@@ -1,0 +1,8 @@
+{
+  "width": 1,
+  "format": "circuit-code",
+  "neighbors": [
+    { "gates": [["true", []]], "outputs": [1] },
+    { "gates": [], "outputs": [] }
+  ]
+}

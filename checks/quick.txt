@@ -1,0 +1,8 @@
+Clock: both direction orders, three option pairs and leaf mark OK
+Ordinary blocks: all 8 inputs, protected prefixes, open writes, dormant inputs OK
+Storage: all three words and their prefixes OK
+Selector: all 16 inputs, protected prefixes and 8 open exteriors OK
+Chord: 2 passive patterns, 27 + 3 active holes, both exteriors disconnected OK
+Read cells: both orders, both phases and every odd hole OK
+Both circuit formats, zero branch, 8 incidences in both directions and all joins OK
+K4 rotation, reversal and answer missing the fixed edge OK
