@@ -1,0 +1,1270 @@
+WEBVTT
+
+00:00.520 --> 00:03.204
+Take four vertices and connect every pair.
+
+00:03.204 --> 00:07.271
+The gold route visits every vertex exactly
+once and returns home.
+
+00:07.271 --> 00:10.836
+We call this a Hamiltonian cycle, or
+simply a tour.
+
+00:11.807 --> 00:14.306
+Now start somewhere else and travel
+backwards.
+
+00:14.306 --> 00:17.872
+The list looks different, but we used the
+very same edges.
+
+00:17.872 --> 00:21.676
+In the search problem called SMITH, that
+answer would be rejected.
+
+00:22.807 --> 00:24.495
+Hold the first edge fixed.
+
+00:24.495 --> 00:27.814
+Exchange the last two vertices and close
+the cycle again.
+
+00:27.814 --> 00:29.206
+Two new edges appear.
+
+00:29.206 --> 00:33.101
+That's a genuine solution, and we found it
+almost without thinking.
+
+00:34.207 --> 00:38.362
+Suppose every vertex has odd degree. A
+second tour always exists.
+
+00:38.362 --> 00:43.017
+Could finding it be as hard as any search
+problem whose existence follows from
+
+00:43.017 --> 00:44.671
+the same parity principle?
+
+00:46.653 --> 00:48.241
+Start with the supplied tour.
+
+00:48.241 --> 00:50.823
+Remove its closing edge to make a spanning
+path,
+
+00:50.823 --> 00:53.072
+and fix its first two vertices in order.
+
+00:53.072 --> 00:55.330
+We'll change the other end of that path.
+
+00:56.273 --> 00:59.888
+If the last vertex can reach an earlier
+interior vertex,
+
+00:59.888 --> 01:02.902
+use that edge and reverse the remaining
+suffix.
+
+01:02.902 --> 01:04.648
+This rotation is reversible.
+
+01:04.648 --> 01:07.886
+In our four vertex example there's just
+one move.
+
+01:09.007 --> 01:12.893
+Exclude the previous vertex, and also the
+starting vertex if adjacent.
+
+01:12.893 --> 01:16.832
+From an odd degree, that leaves an odd
+count precisely when the path
+
+01:16.832 --> 01:17.834
+can be closed.
+
+01:18.940 --> 01:23.120
+Pair rotations locally, leaving one
+unpaired when the count is odd.
+
+01:23.120 --> 01:25.349
+Unpaired ends come in even numbers.
+
+01:25.349 --> 01:29.069
+This classical argument puts SMITH in the
+complexity class PPA.
+
+01:29.069 --> 01:30.765
+We'll go the other way.
+
+01:32.720 --> 01:35.416
+Imagine all binary names of a fixed
+length.
+
+01:35.416 --> 01:37.706
+Two circuits each suggest one neighbor.
+
+01:37.706 --> 01:41.285
+Their descriptions can be short even if
+drawing the whole graph
+
+01:41.285 --> 01:42.972
+would take exponential space.
+
+01:43.940 --> 01:47.066
+Keep distinct neighbors only if the
+proposal is mutual.
+
+01:47.066 --> 01:50.184
+Each name now has degree zero, one, or
+two.
+
+01:50.184 --> 01:53.192
+A name with just one neighbor is called a
+leaf.
+
+01:54.340 --> 01:56.569
+The all zero name is our starting point.
+
+01:56.569 --> 02:00.778
+If it is a leaf, find any other leaf. It
+may be on a different path.
+
+02:00.778 --> 02:03.677
+Following the starting path could take a
+very long time.
+
+02:04.807 --> 02:08.487
+If zero has even degree, zero itself is a
+valid answer.
+
+02:08.487 --> 02:13.142
+We can build a fixed example instead and
+return the original zero on decoding.
+
+02:13.142 --> 02:15.762
+From now on, assume zero is a leaf.
+
+02:17.720 --> 02:19.426
+LEAF is complete for PPA.
+
+02:19.426 --> 02:24.195
+So our task is to turn the two circuits
+into an explicit odd degree graph with
+
+02:24.195 --> 02:27.185
+a tour, in time polynomial in their
+description.
+
+02:28.140 --> 02:30.469
+Someone can hand us any different tour.
+
+02:30.469 --> 02:33.477
+From that tour and the original input we
+must recover
+
+02:33.477 --> 02:34.824
+another leaf efficiently.
+
+02:34.824 --> 02:37.628
+Even two spurious tours would break the
+reduction.
+
+02:38.740 --> 02:41.048
+We'll first arrange one tour per leaf,
+
+02:41.048 --> 02:43.883
+provided the tour contains a particular
+marked edge.
+
+02:43.883 --> 02:48.205
+Later we'll remove that requirement with
+two copies and a cut of size two.
+
+02:49.340 --> 02:51.361
+Here is the extra degree guarantee.
+
+02:51.361 --> 02:54.432
+The two hubs are adjacent and have equal
+odd degree.
+
+02:54.432 --> 02:56.503
+Every other vertex has degree three.
+
+02:56.503 --> 02:59.443
+We make no fixed upper bound on the hub
+degrees.
+
+03:01.387 --> 03:05.859
+Let's keep a single example throughout.
+The names are zero and one.
+
+03:05.859 --> 03:09.091
+The circuits always propose one and zero
+respectively.
+
+03:09.091 --> 03:11.894
+Removing self proposals leaves just one
+edge.
+
+03:12.873 --> 03:15.503
+Replace the edge by a path with eight
+edges.
+
+03:15.503 --> 03:20.029
+Give the even positions to the left side,
+and the odd positions to the right.
+
+03:20.029 --> 03:21.977
+Each little edge is one incidence.
+
+03:23.073 --> 03:26.200
+Color the five left positions alternately
+zero and one.
+
+03:26.200 --> 03:29.800
+Every right position now has one neighbor
+of each left color.
+
+03:29.800 --> 03:32.900
+A single bit can tell us which neighbor to
+choose.
+
+03:34.073 --> 03:37.644
+On the right, our example uses zero, one,
+two, zero.
+
+03:37.644 --> 03:42.066
+In general, use the edge's rank at the
+lower endpoint, its complement, two,
+
+03:42.066 --> 03:44.134
+and its rank at the upper endpoint.
+
+03:46.053 --> 03:50.388
+Look from the left side. At position two
+we can choose zero or one.
+
+03:50.388 --> 03:54.335
+Position four sees one and two. Position
+six sees two and zero.
+
+03:54.335 --> 03:56.433
+These are all three possible pairs.
+
+03:57.407 --> 04:00.862
+An original vertex with two neighbors sees
+two different ranks.
+
+04:00.862 --> 04:04.020
+But either leaf of our example has only
+one neighbor.
+
+04:04.020 --> 04:05.915
+Its sole real option is zero.
+
+04:07.007 --> 04:11.008
+Supply a formal second option, with color
+one, to every leaf.
+
+04:11.008 --> 04:12.788
+It has no corresponding edge.
+
+04:12.788 --> 04:16.110
+For a moment every left record has exactly
+two choices.
+
+04:17.273 --> 04:20.938
+Delete the formal option at one specific
+step of a computation.
+
+04:20.938 --> 04:25.336
+If a tour can report exactly where that
+test changes from true to false,
+
+04:25.336 --> 04:27.078
+we can read off a leaf.
+
+04:29.053 --> 04:32.283
+Focus on the incidence between positions
+four and five.
+
+04:32.283 --> 04:36.290
+We can describe it as left position four
+choosing right color two.
+
+04:36.290 --> 04:39.092
+Encode that color by the pair zero, one.
+
+04:40.007 --> 04:43.522
+Or take right position five, and choose
+left color zero.
+
+04:43.522 --> 04:45.262
+You get back position four.
+
+04:45.262 --> 04:48.277
+Both descriptions specify exactly the same
+little edge.
+
+04:48.277 --> 04:50.343
+We'll need to check this locally.
+
+04:51.473 --> 04:55.732
+Store a name in the field for its color.
+Inactive fields must be zero.
+
+04:55.732 --> 04:59.634
+The left record has two name fields and
+the right record has three.
+
+04:59.634 --> 05:02.259
+A third enable bit recognizes right color
+zero.
+
+05:03.407 --> 05:07.191
+The lookup circuits check the format and
+compute neighboring names.
+
+05:07.191 --> 05:09.121
+Store their entire gate traces.
+
+05:09.121 --> 05:13.619
+Checking each gate is cheap, and fixing
+the input fixes all the intermediate
+
+05:13.619 --> 05:15.657
+values, even the unused ones.
+
+05:17.587 --> 05:20.098
+We have two right color bits, x and y.
+
+05:20.098 --> 05:23.191
+The codes for zero, one, and two are shown
+here.
+
+05:23.191 --> 05:25.457
+The pair one, one is always forbidden.
+
+05:26.407 --> 05:30.303
+Let A say that option one is present,
+including a formal option.
+
+05:30.303 --> 05:32.689
+Let T say that option two is present.
+
+05:32.689 --> 05:36.956
+The first choice admits both values of x
+when A holds, with y zero.
+
+05:38.140 --> 05:40.592
+At position four, we want one or two.
+
+05:40.592 --> 05:44.291
+We keep the code for one, remove zero, and
+bring in two.
+
+05:44.291 --> 05:48.583
+The selection changes exactly when T holds
+and x is zero, under its guard.
+
+05:49.673 --> 05:52.786
+At a leaf, selection leaves zero and one
+available.
+
+05:52.786 --> 05:55.528
+The third step rejects the pair one, zero.
+
+05:55.528 --> 05:57.971
+Only a leaf can lose that option here,
+
+05:57.971 --> 06:00.350
+and its left tape is uniquely determined.
+
+06:02.320 --> 06:04.931
+After the public test come the surviving
+incidences.
+
+06:04.931 --> 06:07.437
+Starting with a left tape and a right
+color,
+
+06:07.437 --> 06:11.019
+fill in the right name and its gate trace
+one bit at a time.
+
+06:12.007 --> 06:14.644
+Each write checks what has already been
+written.
+
+06:14.644 --> 06:17.189
+Positions that come later must still be
+zero.
+
+06:17.189 --> 06:20.714
+Keeping these checks makes the end of one
+write agree exactly with
+
+06:20.714 --> 06:22.195
+the start of the next.
+
+06:23.273 --> 06:27.381
+Do the same construction starting from the
+right, and play it backwards.
+
+06:27.381 --> 06:30.440
+Both halves meet on exactly the completed
+pairs of tapes
+
+06:30.440 --> 06:34.123
+describing one incidence. That is why we
+kept the gate traces.
+
+06:35.273 --> 06:38.893
+Here's a shift of viewpoint. Freeze one
+assignment to every bit.
+
+06:38.893 --> 06:42.076
+We're watching a sequence of tests on that
+same assignment.
+
+06:42.076 --> 06:44.228
+Both ends of the sequence are false.
+
+06:46.187 --> 06:50.881
+Suppose the next destination is w. Before
+a write, w must be zero.
+
+06:50.881 --> 06:54.497
+Afterwards it must equal the product of
+two earlier bits.
+
+06:54.497 --> 06:57.353
+When the product is zero, nothing changes.
+
+06:58.273 --> 07:03.258
+When the product is one, acceptance
+switches from one value of w to the other.
+
+07:03.258 --> 07:05.960
+For either fixed value, the answer flips.
+
+07:05.960 --> 07:08.674
+Whether a change occurs is independent of
+w.
+
+07:09.807 --> 07:12.878
+The choices and selection have this
+property too.
+
+07:12.878 --> 07:15.825
+Assign one private event to every stored
+bit.
+
+07:15.825 --> 07:19.202
+Our public test is the only event with no
+target.
+
+07:19.202 --> 07:22.227
+Its changed assignments correspond exactly
+to leaves.
+
+07:23.407 --> 07:26.333
+We must prevent private changes from
+producing tours.
+
+07:26.333 --> 07:28.935
+Each target will get its own storage ring,
+
+07:28.935 --> 07:31.309
+connected to the location of its change.
+
+07:31.309 --> 07:34.617
+Understanding that protection is the heart
+of the construction.
+
+07:36.587 --> 07:40.369
+There's a useful connection to
+Hajiaghayi's work on quadratic Chevalley.
+
+07:40.369 --> 07:44.269
+His colored cube lemma asks for a special
+cube with a marked point
+
+07:44.269 --> 07:47.654
+for each leaf. Our predicates also give
+such a cube.
+
+07:48.540 --> 07:52.494
+Add a tag set to one and a clock with an
+initial run of ones.
+
+07:52.494 --> 07:56.320
+At each layer, the incoming and outgoing
+clock edges indicate the two
+
+07:56.320 --> 07:58.111
+predicates of the current event.
+
+07:59.273 --> 08:01.688
+If exactly one clock edge is present,
+
+08:01.688 --> 08:06.542
+add a data edge in the private direction,
+or a mark for the public test.
+
+08:06.542 --> 08:09.546
+So every occupied point has exactly two
+incidences.
+
+08:10.673 --> 08:13.440
+Give consecutive clock directions
+alternating colors,
+
+08:13.440 --> 08:16.467
+and give data edges and marks the third
+color.
+
+08:16.467 --> 08:18.620
+This correspondence is also formalized.
+
+08:18.620 --> 08:23.351
+For the graph, we'll return to the ordered
+predicates and use them directly.
+
+08:25.320 --> 08:28.701
+Imagine two parts of a circuit meeting at
+four loose ends.
+
+08:28.701 --> 08:32.431
+Outside the box there are two paths
+connecting the ends in pairs.
+
+08:32.431 --> 08:34.806
+Inside the box we must put a matching.
+
+08:35.740 --> 08:38.885
+Try the pairing already made by the
+outside paths.
+
+08:38.885 --> 08:40.702
+Each path closes on itself.
+
+08:40.702 --> 08:44.785
+Every vertex can have degree two, yet the
+result is disconnected.
+
+08:44.785 --> 08:47.055
+Connectivity is doing real work here.
+
+08:48.207 --> 08:50.496
+Both remaining matchings give one circuit.
+
+08:50.496 --> 08:55.005
+If a separate cycle was already trapped
+outside, all three choices would fail.
+
+08:55.005 --> 08:58.482
+So the number of successful pairings is
+always zero or two.
+
+08:59.607 --> 09:01.410
+This gives an exclusive or.
+
+09:01.410 --> 09:04.531
+The third pairing succeeds precisely when
+the first two
+
+09:04.531 --> 09:06.058
+connectivity tests disagree.
+
+09:06.058 --> 09:10.369
+We'll encode the before and after
+predicates by those first two pairings.
+
+09:12.320 --> 09:15.371
+A stored bit supplies three pairs on six
+contacts.
+
+09:15.371 --> 09:19.899
+Here is the zero matching. Add the two
+gray connections inside the block.
+
+09:19.899 --> 09:23.401
+There is a single path from contact one to
+contact six.
+
+09:24.340 --> 09:26.190
+Switch the stored bit to one.
+
+09:26.190 --> 09:30.003
+The path now zigzags, but it still uses
+all six contacts and has
+
+09:30.003 --> 09:33.890
+the same ends. This makes an idle read
+harmless for either input.
+
+09:35.007 --> 09:38.423
+A program command selects a matched pair
+away from the pivot.
+
+09:38.423 --> 09:41.348
+Join the pivot to the first member of that
+pair,
+
+09:41.348 --> 09:45.338
+then join the two remaining loose ends.
+This is a reversible operation.
+
+09:46.473 --> 09:50.084
+Three reads and a few spacers fit into one
+ordinary block.
+
+09:50.084 --> 09:53.047
+Fixed lists of commands implement tests
+and writes.
+
+09:53.047 --> 09:57.169
+To check a list, follow the paths for all
+eight input triples and
+
+09:57.169 --> 09:58.743
+count any detached loops.
+
+10:00.720 --> 10:03.575
+Join the blocks in series and close the
+line.
+
+10:03.575 --> 10:06.437
+A pass from each block gives a single
+circuit.
+
+10:06.437 --> 10:10.036
+Even one detached cycle in one block
+spoils the entire test.
+
+10:11.007 --> 10:14.658
+For each event allocate a boundary test, a
+copy of its guard,
+
+10:14.658 --> 10:15.850
+and a main block.
+
+10:15.850 --> 10:19.456
+Prepare the guard and main while the
+boundary is still in place.
+
+10:19.456 --> 10:21.599
+A failing boundary keeps failure visible.
+
+10:22.740 --> 10:24.823
+What about an assignment that passes?
+
+10:24.823 --> 10:27.524
+The command lists have a checked prefix
+property.
+
+10:27.524 --> 10:30.059
+Preparing a passing state never crosses
+failure.
+
+10:30.059 --> 10:33.866
+Now the prepared blocks can protect the
+boundary while we remove it.
+
+10:34.940 --> 10:39.347
+Execute the center, install the next
+boundary, and undo the temporary blocks.
+
+10:39.347 --> 10:42.002
+The argument works backwards on the other
+side.
+
+10:42.002 --> 10:45.745
+So a change anywhere in that long word
+must occur at a center.
+
+10:47.720 --> 10:50.806
+How can a single graph offer all of those
+comparisons?
+
+10:50.806 --> 10:53.698
+Take a word of commands and make an even
+cycle,
+
+10:53.698 --> 10:57.758
+with two positions per command and two
+more. This is the root ring.
+
+10:58.740 --> 11:01.985
+At each interior command, split the
+selected terminal's
+
+11:01.985 --> 11:03.853
+continuation across two sockets.
+
+11:03.853 --> 11:06.743
+Pairing the sockets continues the old
+connection.
+
+11:06.743 --> 11:10.225
+Passing the pivot through the split
+performs the command.
+
+11:11.340 --> 11:15.262
+The wiring is fixed. Only the pairing
+along the ring changes.
+
+11:15.262 --> 11:18.994
+A moving boundary determines how many
+commands have been executed.
+
+11:18.994 --> 11:23.720
+On the two sides of that boundary, the
+alternating edges have opposite phases.
+
+11:24.873 --> 11:28.783
+Put gaps at zero and the odd position
+belonging to a command.
+
+11:28.783 --> 11:31.221
+Keep both incident edges at each gap.
+
+11:31.221 --> 11:35.341
+After tracing the paths, four socket ends
+have the third pairing,
+
+11:35.341 --> 11:37.485
+exactly the exclusive or we need.
+
+11:39.387 --> 11:42.141
+Here is the graph mechanism behind those
+gaps.
+
+11:42.141 --> 11:45.438
+Connect a hub to a start vertex by the
+marked edge.
+
+11:45.438 --> 11:49.447
+The start vertex has an entry link to
+position zero of the root.
+
+11:50.407 --> 11:54.574
+Every free end has one wire. Along each
+wire insert two vertices.
+
+11:54.574 --> 11:57.969
+Connect both to the hub. Each new vertex
+is cubic.
+
+11:57.969 --> 12:02.700
+The hub has odd degree, with two neighbors
+per wire plus the start vertex.
+
+12:03.873 --> 12:07.278
+A marked tour has exactly one other edge
+at the hub.
+
+12:07.278 --> 12:10.288
+Suppose it goes to the subdivision vertex
+near a.
+
+12:10.288 --> 12:13.976
+The far subdivision vertex must use both
+of its nonhub edges.
+
+12:15.073 --> 12:18.987
+Now the near vertex already uses two
+edges. It cannot return to a.
+
+12:18.987 --> 12:22.533
+We call a the hole. The tour goes through
+the hub instead,
+
+12:22.533 --> 12:25.644
+effectively redirecting that end of the
+wire to the start.
+
+12:27.587 --> 12:30.178
+Examine which core edges the tour leaves
+out.
+
+12:30.178 --> 12:32.847
+At a regular ring vertex whose wire is
+used,
+
+12:32.847 --> 12:35.462
+one of the two ring edges must be omitted.
+
+12:35.462 --> 12:37.593
+That forces alternation along the ring.
+
+12:38.540 --> 12:41.428
+At a hole, there is no wire attachment
+left.
+
+12:41.428 --> 12:43.589
+Both incident ring edges are required.
+
+12:43.589 --> 12:48.303
+A second gap arises at the entry when the
+link leading to the ring is omitted.
+
+12:49.473 --> 12:52.565
+The remaining vertices must pair off by
+omitted edges.
+
+12:52.565 --> 12:55.869
+Each open interval between the two gaps
+has even length.
+
+12:55.869 --> 12:59.938
+So with the first gap at zero, the second
+must have odd index.
+
+13:01.073 --> 13:03.071
+We leave the public center free.
+
+13:03.071 --> 13:06.976
+For the leaf assignment, the before and
+after tests disagree there.
+
+13:06.976 --> 13:09.010
+A gap gives one connected circuit.
+
+13:09.010 --> 13:12.686
+But private changes also exist, and we
+must deal with them.
+
+13:14.653 --> 13:17.453
+Connect each private center to its own
+child ring.
+
+13:17.453 --> 13:20.080
+This takes away the free wire at the
+center.
+
+13:20.080 --> 13:23.863
+A tour can no longer put its hole directly
+at that private command.
+
+13:24.807 --> 13:29.427
+When the child is passive, the two
+alternating patterns store zero and one.
+
+13:29.427 --> 13:34.087
+Read one exactly when the edge from
+position zero to position one is present.
+
+13:34.087 --> 13:36.804
+This is how the decoder retrieves the
+bits.
+
+13:37.940 --> 13:42.177
+The passive ring connects the marker back
+to its original continuation and
+
+13:42.177 --> 13:45.260
+supplies a six contact matching to every
+occurrence.
+
+13:45.260 --> 13:49.829
+One phase fixes all those reads together,
+however far apart they appear.
+
+13:50.940 --> 13:54.950
+There is still a danger. A hole might
+appear inside the storage ring.
+
+13:54.950 --> 13:56.840
+The entry link would be omitted,
+
+13:56.840 --> 13:59.447
+opening the root exactly at the private
+command.
+
+13:59.447 --> 14:01.789
+We need a reason why this always fails.
+
+14:03.720 --> 14:07.825
+At the private event for a bit, its guard
+never reads that bit.
+
+14:07.825 --> 14:10.364
+Other occurrences are sitting in idle
+blocks,
+
+14:10.364 --> 14:13.674
+except for a possible destination read in
+the main write.
+
+14:14.673 --> 14:18.506
+From the open center, earlier idle groups
+are traversed backwards.
+
+14:18.506 --> 14:20.529
+Later groups are traversed forwards.
+
+14:20.529 --> 14:23.283
+The main write has its own connection
+pattern.
+
+14:23.283 --> 14:26.881
+These give three small cases for the
+exterior of one group.
+
+14:28.007 --> 14:31.580
+For each case choose a short word changing
+the zero matching to
+
+14:31.580 --> 14:34.965
+the one matching. Trace every prefix
+against that exterior.
+
+14:34.965 --> 14:38.423
+The connectivity test stays constant, even
+during the change of
+
+14:38.423 --> 14:39.579
+the stored signal.
+
+14:40.673 --> 14:44.155
+So the exclusive or of successive tests is
+always zero.
+
+14:44.155 --> 14:47.814
+Any detached component already present
+would also force failure.
+
+14:47.814 --> 14:51.586
+This rules out a hole anywhere in an
+ordinary storage ring.
+
+14:53.587 --> 14:58.506
+At position four, selection trades zero
+for two, leaving two nonzero options.
+
+14:58.506 --> 15:01.642
+At position six it admits zero and two
+together.
+
+15:01.642 --> 15:05.306
+When the selector changes, both values of
+A can occur.
+
+15:05.306 --> 15:07.434
+The open exterior depends on A.
+
+15:08.340 --> 15:12.422
+The child for y uses a special base ring
+with fifty eight positions
+
+15:12.422 --> 15:13.819
+and a single chord.
+
+15:13.819 --> 15:17.603
+Its fixed wires restore the reserved pairs
+and provide the correct
+
+15:17.603 --> 15:19.549
+signal in either passive phase.
+
+15:20.673 --> 15:24.318
+Keep the chord and there are twenty seven
+possible odd holes,
+
+15:24.318 --> 15:28.234
+avoiding the two tips. Omit it and the
+tips become gaps too.
+
+15:28.234 --> 15:32.052
+Only positions twenty, twenty two and
+twenty four remain possible.
+
+15:33.207 --> 15:36.565
+For each pattern, follow the permanent
+wires and kept edges
+
+15:36.565 --> 15:40.482
+against both exteriors. Every time, at
+least two components remain.
+
+15:40.482 --> 15:44.949
+That's a finite check, including the cases
+where the chord itself is missing.
+
+15:46.920 --> 15:51.337
+The base handles the selector itself. What
+about all the other reads of y?
+
+15:51.337 --> 15:54.251
+Append a cell just before the wrap of the
+ring,
+
+15:54.251 --> 15:57.469
+one cell for each ordinary read in reverse
+spatial order.
+
+15:58.407 --> 16:02.518
+In either passive phase, trace the cell
+between its exposed terminals.
+
+16:02.518 --> 16:06.407
+It provides the next six contact signal,
+with no extra circuit,
+
+16:06.407 --> 16:09.254
+and preserves the connections the old ring
+needs.
+
+16:10.407 --> 16:14.759
+When the hole stays in the old ring, the
+appended paths restore the old test.
+
+16:14.759 --> 16:19.255
+If the hole moves into the new cell, the
+old part behaves like a passive ring.
+
+16:20.340 --> 16:23.769
+There are twelve possible odd positions
+for the new hole.
+
+16:23.769 --> 16:26.017
+All twelve fail the connectivity test.
+
+16:26.017 --> 16:29.317
+This induction covers arbitrarily many
+reads while keeping just
+
+16:29.317 --> 16:30.549
+the original chord.
+
+16:32.520 --> 16:34.019
+Where can the hole be?
+
+16:34.019 --> 16:37.822
+At the start, the initial or final
+predicate would have to pass.
+
+16:37.822 --> 16:40.200
+Neither does. No child permits a hole.
+
+16:40.200 --> 16:42.708
+On the root only the public center
+remains.
+
+16:43.673 --> 16:45.136
+Read each child's phase.
+
+16:45.136 --> 16:49.406
+At a public change the left record is a
+leaf, with its unique trace.
+
+16:49.406 --> 16:51.997
+The right tape contains just a one at x.
+
+16:51.997 --> 16:54.606
+The first name field begins with the
+answer.
+
+16:55.740 --> 17:00.348
+Conversely, supply a leaf. That fixes
+every phase and the public gap.
+
+17:00.348 --> 17:02.908
+The kept edges are forced and connected.
+
+17:02.908 --> 17:05.957
+Each leaf therefore gives exactly one
+marked tour,
+
+17:05.957 --> 17:07.948
+counted by its undirected edges.
+
+17:09.073 --> 17:12.590
+In our example, call those marked tours C
+zero and C one.
+
+17:12.590 --> 17:15.168
+We can build C zero from the starting
+name.
+
+17:15.168 --> 17:19.538
+The reduction doesn't have to know the
+other leaf in order to build the graph.
+
+17:21.520 --> 17:25.771
+Make two copies of the marked graph.
+Remove the marked edge in each copy.
+
+17:25.771 --> 17:27.780
+Join the two hubs to each other,
+
+17:27.780 --> 17:30.447
+and join the two start vertices to each
+other.
+
+17:30.447 --> 17:32.091
+Every degree stays the same.
+
+17:33.007 --> 17:35.592
+Exactly two edges cross between the
+copies.
+
+17:35.592 --> 17:40.243
+Any spanning cycle must cross, and must
+cross evenly. So it uses both.
+
+17:40.243 --> 17:44.066
+Inside each copy there is a spanning path
+from hub to start.
+
+17:45.207 --> 17:47.145
+Restore each marked edge separately.
+
+17:47.145 --> 17:49.697
+We recover an ordered pair of marked
+tours.
+
+17:49.697 --> 17:54.341
+Conversely, cut any two marked tours at
+the marks and use the two new edges.
+
+17:54.341 --> 17:57.140
+This is the doubling construction credited
+to Leder.
+
+17:58.273 --> 18:02.130
+We supply zero, zero. The second half can
+change alone.
+
+18:02.130 --> 18:06.017
+The first half can change alone. Or they
+can both change.
+
+18:06.017 --> 18:09.505
+In every case, a changed half decodes to
+leaf one.
+
+18:09.505 --> 18:12.629
+Rotation or reversal changes neither
+half's edge set.
+
+18:14.587 --> 18:18.674
+The number of names can be exponential. We
+only compute local lookups.
+
+18:18.674 --> 18:23.382
+Let p be the combined length of the two
+tapes, including all the gate values.
+
+18:23.382 --> 18:25.819
+It is polynomial in the circuit
+description.
+
+18:26.740 --> 18:30.388
+There is one private event per bit, and
+one public test.
+
+18:30.388 --> 18:33.693
+Each event checks at most a linear number
+of conditions.
+
+18:33.693 --> 18:37.226
+Constant size command lists give a
+quadratic bound on the number
+
+18:37.226 --> 18:38.395
+of graph vertices.
+
+18:39.540 --> 18:43.634
+Our Python implementation uses three
+hundred and twenty three storage rings
+
+18:43.634 --> 18:45.095
+for the single edge.
+
+18:45.095 --> 18:48.851
+One marked graph already has over thirty
+four million vertices.
+
+18:48.851 --> 18:51.899
+A different lookup circuit can change
+these counts.
+
+18:53.073 --> 18:56.200
+Doubling gives just over sixty eight
+million vertices.
+
+18:56.200 --> 19:00.545
+The program streams the edges, checks
+vertex degrees and tour membership,
+
+19:00.545 --> 19:02.019
+and reads the phases.
+
+19:02.019 --> 19:06.411
+For this demonstration we supplied both
+leaves to test all four combinations.
+
+19:08.320 --> 19:12.219
+The Lean theorem gives a polynomial time
+graph builder and decoder.
+
+19:12.219 --> 19:15.587
+For every input, the supplied tour has an
+alternative.
+
+19:15.587 --> 19:19.488
+Every returned tour with different edges
+decodes to a valid answer.
+
+19:20.473 --> 19:23.645
+Our numerical example checks a particular
+implementation.
+
+19:23.645 --> 19:27.972
+The general theorem quantifies over all
+circuits and all valid answers.
+
+19:27.972 --> 19:31.735
+The proof of hardness needs no assumption
+about which alternative
+
+19:31.735 --> 19:32.981
+a solver chooses.
+
+19:34.073 --> 19:37.601
+Together with the classical rotation
+argument from the beginning,
+
+19:37.601 --> 19:40.864
+this proves PPA completeness for odd
+degree SMITH,
+
+19:40.864 --> 19:42.908
+even under the two hub promise.
+
+19:42.908 --> 19:46.047
+The hardness direction is the one
+formalized in Lean.
+
+19:47.207 --> 19:49.110
+Notice where the degree grows.
+
+19:49.110 --> 19:52.407
+The hub offers all the possible locations
+of a hole.
+
+19:52.407 --> 19:55.872
+Can a cubic graph offer the same choice
+without creating a
+
+19:55.872 --> 19:58.564
+single extra solution? That question
+remains.
