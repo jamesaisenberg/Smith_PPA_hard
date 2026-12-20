@@ -19,6 +19,8 @@ const films = [
     const start=await page.goto(base,{waitUntil:'domcontentloaded'});
     assert.equal(start.status(),200);
     assert.equal(await page.locator('#paper').getAttribute('href'),'smith.pdf');
+    const repository=page.getByRole('link',{name:'GitHub repository'});
+    assert.equal(await repository.getAttribute('href'),'https://github.com/jamesaisenberg/Smith_PPA_hard');
     assert((await page.innerText('footer')).includes('ODD-DEGREE SMITH IS PPA-COMPLETE'));
     const pdf=await page.request.get(new URL('smith.pdf',base).href);
     assert.equal(pdf.status(),200);
@@ -26,6 +28,8 @@ const films = [
     for (const width of [1360,390,320]){
       await page.setViewportSize({width,height:width>800?920:830});
       await page.click('#exploreNav');
+      assert(await repository.isVisible());
+      assert(await repository.evaluate(a=>a.getBoundingClientRect().right<=innerWidth));
       for (const [i,n] of [9,12,6,25,27,2].entries()){
         await page.click('[data-key="step"][data-v="'+i+'"]');
         assert.equal(await page.locator('#where a').getAttribute('href'),'#film-'+n);

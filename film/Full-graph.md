@@ -2,7 +2,7 @@
 
 The full graph and the two tour files come from the [same one-bit instance](../python/one-edge.json). See the [reproduction guide](atlas/README.md).
 
-[Explore the construction](../explorer/index.html) · [Film source and rendering instructions](README.md)
+[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Film source and rendering instructions](README.md)
 
 ## 00:00  ·  One edge becomes 68 million vertices
 

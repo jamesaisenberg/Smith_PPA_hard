@@ -1,6 +1,6 @@
 # Construction explorer
 
-Open [index.html](index.html) as a local file in a modern browser. It contains the CSS, JavaScript and example data. It has no external dependencies or network requests. The buttons and sliders are keyboard accessible.
+[Open the interactive explorer](https://jamesaisenberg.github.io/Smith_PPA_hard/). The standalone build includes the CSS, JavaScript and example data so it also works offline. The buttons and sliders are keyboard accessible.
 
 The incidence and selector controls use the records from [example.json](../checks/example.json). The ten-position ring uses socket pairs and explicitly traced counts. The storage panel rebuilds each degree-two graph from its retained edges, redirected permanent wires and chosen exterior. It checks degrees and recomputes connected components in JavaScript. The splice paths are schematic. The child phases shown below them are the 323 bits in physical child order.
 

@@ -6,7 +6,7 @@ Pages 16–22 form the **CSLib Frontier appendix**. Each underlined indigo name 
 
 The excerpts come from [CSLib Frontier at 7c25159](https://github.com/cslib-community/cslib-frontier/tree/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf). Copyright © 2026 Samuel Schlesinger. The TFNP file also credits Christian Reitwiessner. See the upstream [Apache 2.0 license](CSLib-Frontier-LICENSE.txt) and [notices](CSLib-Frontier-NOTICE.txt). [Frontier.lean](Frontier.lean) checks the same declarations and prints the generated projection. Its [Lean output](frontier-types.txt) is included.
 
-The guide follows [Smith_PPA_hard at 0293672](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/02936726604a4c24525a723d0c7a179fa1299449/lean). The project links require access to the private repository. All five theorem headers and all 16 definition bodies are included locally. The headers omit the proof assignment. Short names are interpreted in their original namespaces and imports. The snippets are for reading. Run the companion files below to check them in context.
+The guide follows [Smith_PPA_hard at 0293672](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/02936726604a4c24525a723d0c7a179fa1299449/lean). All five theorem headers and all 16 definition bodies are included locally. The headers omit the proof assignment. Short names are interpreted in their original namespaces and imports. The snippets are for reading. Run the companion files below to check them in context.
 
 ## Review the coverage
 

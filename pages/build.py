@@ -174,6 +174,7 @@ def build(out, atlas):
  <a id="filmNav" href="#film">Films</a>
  <a href="graph.html">Graph map</a>
  <a href="smith.pdf" id="paper">Paper <small>PDF</small> ↗</a>
+ <a href="https://github.com/jamesaisenberg/Smith_PPA_hard" id="repository" aria-label="GitHub repository">GitHub ↗</a>
  </div>""",
     )
     edit(

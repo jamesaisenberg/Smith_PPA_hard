@@ -2,7 +2,7 @@
 
 First we solve a one-bit case directly on eight vertices. Then we follow the same input through the general construction.
 
-[Explore the construction](../explorer/index.html) · [Film source and rendering instructions](README.md)
+[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Film source and rendering instructions](README.md)
 
 ## 00:00  ·  One edge, two leaves
 

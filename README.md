@@ -4,15 +4,15 @@ Given an explicit finite simple graph with odd degrees and a Hamiltonian cycle, 
 
 The reduction from circuit LEAF outputs two adjacent vertices of equal odd degree. Every other vertex is cubic. The solver gets the graph and the supplied tour, with no marked edge and no specified hubs. **Every valid alternative tour decodes to a LEAF answer.** The hub degrees can grow. This leaves cubic SMITH open.
 
-[Read the article](paper/smith.pdf) · [Browse the Lean statement](lean/SmithOdd/TwoHubs.lean) · [Explore the construction](explorer/index.html) · [Read the narrated walkthrough](film/Transcript.md)
+[Project website](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Read the paper](https://jamesaisenberg.github.io/Smith_PPA_hard/smith.pdf) · [Browse the Lean statement](lean/SmithOdd/TwoHubs.lean) · [Read the narrated walkthrough](film/Transcript.md)
 
-[Public explorer](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Proof film](https://jamesaisenberg.github.io/Smith_PPA_hard/#film) · [Worked example](https://jamesaisenberg.github.io/Smith_PPA_hard/#worked-example) · [Full graph film](https://jamesaisenberg.github.io/Smith_PPA_hard/#full-graph) · [Graph map](https://jamesaisenberg.github.io/Smith_PPA_hard/graph.html)
+[Proof film](https://jamesaisenberg.github.io/Smith_PPA_hard/#film) · [Worked example](https://jamesaisenberg.github.io/Smith_PPA_hard/#worked-example) · [Full graph film](https://jamesaisenberg.github.io/Smith_PPA_hard/#full-graph) · [Graph map](https://jamesaisenberg.github.io/Smith_PPA_hard/graph.html)
 
 ## Start with one edge
 
-Download [index.html](explorer/index.html) and open it locally. It works offline. GitHub's file viewer displays its source. Start at positions 4 and 5, then try a leaf in **Selector**. Under **Four ends**, compare the exteriors in the ten-position ring. In **Storage**, display the wires and move through all 30 holes. **Decode** lets you inspect both halves of all four tours. **Rotation** explains membership on four vertices.
+Open the [interactive construction explorer](https://jamesaisenberg.github.io/Smith_PPA_hard/) and start at positions 4 and 5. Then try a leaf in **Selector**. Under **Four ends**, compare the exteriors in the ten-position ring. In **Storage**, display the wires and move through all 30 holes. **Decode** lets you inspect both halves of all four tours. **Rotation** explains membership on four vertices.
 
-Two short companion films follow [a worked example](film/Worked-example.md) and [the entire output graph](film/Full-graph.md). The [full graph guide](film/atlas/README.md) explains how to generate the edge list, tours, zoomable maps and size estimates.
+Two short companion films follow [a worked example](https://jamesaisenberg.github.io/Smith_PPA_hard/#worked-example) and [the entire output graph](https://jamesaisenberg.github.io/Smith_PPA_hard/#full-graph). The [full graph guide](film/atlas/README.md) explains how to generate the edge list, tours, zoomable maps and size estimates.
 
 The one-bit circuits always propose 1 and 0, so the only edge joins 0 to 1. Seven internal vertices make eight incidences. On the completed tapes there is one public change per leaf. A marked tour chooses a gap realizing this change. The final two-edge cut gives ordered pairs of marked tours. We supply `00`. All three possible answers `01`, `10` and `11` reveal leaf 1.
 

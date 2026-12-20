@@ -2,7 +2,7 @@
 
 The one-edge example and all notation follow the [article](../paper/smith.pdf). The film explains the hardness construction. The upper bound uses the classical rotation argument.
 
-[Explore the construction](../explorer/index.html) · [Film source and rendering instructions](README.md)
+[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Film source and rendering instructions](README.md)
 
 ## 00:00  ·  A second Hamiltonian cycle
 
