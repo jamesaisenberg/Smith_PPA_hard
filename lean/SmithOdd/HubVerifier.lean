@@ -125,7 +125,4 @@ theorem reduces_list :
     rw [D.decode_enc]
     exact certificate_ok hp
 
-theorem hardness_iff_list : HardnessGoal ↔ SearchHard @PPAD encSMITH ListAnswer :=
-  ⟨fun h => h.trans reduces_list,fun h => h.trans list_reduces⟩
-
 end SmithOdd

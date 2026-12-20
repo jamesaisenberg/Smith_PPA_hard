@@ -1,0 +1,410 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Inside the full SMITH graph · Reading score</title>
+<style>
+body{font:18px/1.5 system-ui,sans-serif;color:#172a41;margin:auto;max-width:64rem;padding:1rem 5vw 8rem;background:#fbfcff}
+h1,h2{font-family:Georgia,serif;line-height:1.1} h1{font-size:clamp(2rem,6vw,3.6rem);margin:.4em 0}
+h2{border-top:2px solid #365673;padding-top:1em;margin-top:2.4em}h3{font-size:1rem;margin-top:2em;color:#536075}
+strong{color:#006456;background:#c9f5e9;border-radius:.25rem;padding:.08rem .15rem}
+em{font-style:normal;color:#514389;border-bottom:2px solid #bea3e4}
+p{max-width:46em}time,b{color:#546983;font:14px monospace;white-space:nowrap}
+article{padding:.6em 0;border-bottom:1px solid #dae4ee} .groups{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35em .6em}
+span{border-top:2px solid #99b1cb;border-radius:6px;padding:.3em .45em;background:white}
+.player{position:sticky;top:0;z-index:2;background:#fbfcfff5;display:flex;align-items:center;gap:1em;border-bottom:1px solid #99b1cb;padding:.5em 0;font-size:.85em}
+audio{flex:1 1 auto;width:0;min-width:130px;height:38px}
+h2,article{scroll-margin-top:6rem}
+button,.browse{font:inherit;cursor:pointer;color:#105751;background:#e0f2ec;border:none;border-radius:6px;padding:.25rem .65rem}
+button:hover,.browse:hover,article.playing button{color:white;background:#136452}
+article.playing{background:#eff7ff}
+#hint{font-size:.9em;color:#805000}
+summary{cursor:pointer;color:#42587c;font-size:.78em;margin-left:5.5rem}
+code{overflow-wrap:anywhere;font-size:1rem}a{color:#136452}nav{columns:2;font-size:1rem}nav a{display:block;break-inside:avoid;margin-bottom:.5rem}
+@media(max-width:640px){nav{columns:1}time{width:100%}summary{margin:0}}
+</style><header id=top><b>SMITH &nbsp; / &nbsp; NARRATION</b><h1>Inside the full SMITH graph</h1>
+<p>Each row is one spoken sentence. A top rule groups words read together.
+<strong>Highlights</strong> mark intended emphasis and <em>underlines</em> attach a detail to the phrase containing it. A diamond marks a breath added to the spoken text. Ordinary commas keep their usual role.</p>
+<p>Open a row’s phonemes to see the input to the voice model. The phrase groups guide pronunciation. They are editorial choices and do not specify exact pitch or timing.</p></header>
+<section class=player><audio id=track controls preload=none src="SMITH-full-graph.mp4"></audio>
+<label class=browse>Choose local MP4<input id=picker type=file hidden accept="video/mp4"></label></section>
+<p id=hint role=status>Use a timestamp to hear one sentence. Keep this file beside SMITH-full-graph.mp4 or choose the film on your computer.</p><nav>
+<a href="#c1">01 &nbsp; One edge becomes 68 million vertices</a>
+<a href="#c2">02 &nbsp; Where the vertices go</a>
+<a href="#c3">03 &nbsp; Find the public change</a>
+<a href="#c4">04 &nbsp; Read the answer inside ring 2</a>
+<a href="#c5">05 &nbsp; How does the size grow?</a>
+</nav>
+<h2 id=c1>01 &nbsp; One edge becomes 68 million vertices</h2><a href="#top">Contents ↑</a>
+<h3>The entire output of the general construction</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:00" data-t="0.52000" data-stop="2.62333">▶ 00:00</button></time>
+<span>Remember the input <em>with just one edge</em>?</span>
+</div><details><summary>Phonemes · 2.10 s</summary><code>ɹᵻmˈɛmbɚ ðɪ ˈɪnpʊt wɪð dʒˈʌst wˈʌn ˈɛdʒ?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:03" data-t="3.36333" data-stop="6.96783">▶ 00:03</button></time>
+<span>This is the <strong>whole</strong> graph <em>that the Python construction produces</em>.</span>
+</div><details><summary>Phonemes · 3.60 s</summary><code>ðɪs ɪz ðə hˈoʊl ɡɹˈæf ðætðə pˈaɪθən kənstɹˈʌkʃən pɹədˈuːsᵻz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:07" data-t="7.28783" data-stop="8.43637">▶ 00:07</button></time>
+<span>We drew every edge.</span>
+</div><details><summary>Phonemes · 1.15 s</summary><code>wiː dɹˈuː ˈɛvɹi ˈɛdʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:08" data-t="8.75638" data-stop="14.16212">▶ 00:08</button></time>
+<span>Where thousands land on the same pixel,</span>
+<span>brightness and color show the overlapping layers.</span>
+</div><details><summary>Phonemes · 5.41 s</summary><code>wˌɛɹ θˈaʊzəndz lˈænd ɔnðə sˈeɪm pˈɪksəl, bɹˈaɪtnəs ænd kˈʌlɚ ʃˈoʊ ðɪ ˌoʊvɚlˈæpɪŋ lˈeɪɚz.</code></details></article>
+<h3>Two crossings join two equal halves</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:15" data-t="15.44000" data-stop="17.43988">▶ 00:15</button></time>
+<span>Find the two gold lines in the middle.</span>
+</div><details><summary>Phonemes · 2.00 s</summary><code>fˈaɪnd ðə tˈuː ɡˈoʊld lˈaɪnz ɪnðə mˈɪdəl.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:17" data-t="17.75988" data-stop="19.44158">▶ 00:17</button></time>
+<span>The upper line joins the hubs.</span>
+</div><details><summary>Phonemes · 1.68 s</summary><code>ðɪ ˌʌpɚ lˈaɪn dʒˈɔɪnz ðə hˈʌbz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:19" data-t="19.76158" data-stop="21.59300">▶ 00:19</button></time>
+<span>The lower line joins the starts.</span>
+</div><details><summary>Phonemes · 1.83 s</summary><code>ðə lˈoʊɚ lˈaɪn dʒˈɔɪnz ðə stˈɑːɹts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:21" data-t="21.91300" data-stop="24.56167">▶ 00:21</button></time>
+<span>Those are the only edges between the two halves.</span>
+</div><details><summary>Phonemes · 2.65 s</summary><code>ðoʊz ɑːɹ ðɪ ˈoʊnli ˈɛdʒᵻz bᵻtwˌiːn ðə tˈuː hˈævz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:24" data-t="24.88167" data-stop="26.26663">▶ 00:24</button></time>
+<span>Any tour must use both.</span>
+</div><details><summary>Phonemes · 1.38 s</summary><code>ˌɛni tˈʊɹ mˈʌst jˈuːz bˈoʊθ.</code></details></article>
+<h3>One hub has 17,011,177 neighbors</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:27" data-t="27.79000" data-stop="30.05492">▶ 00:27</button></time>
+<span>Look at the blue fan <em>spreading out from the hub</em>.</span>
+</div><details><summary>Phonemes · 2.26 s</summary><code>lˈʊk æt ðə blˈuː fˈæn spɹˈɛdɪŋ ˈaʊt fɹʌmðə hˈʌb.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:30" data-t="30.37492" data-stop="34.88292">▶ 00:30</button></time>
+<span>Every blue spoke joins the hub</span>
+<span>to one of the new vertices on a wire.</span>
+</div><details><summary>Phonemes · 4.51 s</summary><code>ˈɛvɹi blˈuː spˈoʊk dʒˈɔɪnz ðə hˈʌb tə wˈʌn ʌvðə nˈuː vˈɜːɹtɪsiːz ˌɔn ɐ wˈaɪɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:35" data-t="35.28292" data-stop="37.60388">▶ 00:35</button></time>
+<span>A tour uses just <strong>one</strong> of those spokes.</span>
+</div><details><summary>Phonemes · 2.32 s</summary><code>ɐ tˈʊɹ jˈuːsᵻz dʒˈʌst wˈʌn ʌv ðoʊz spˈoʊks.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:38" data-t="38.00388" data-stop="40.92392">▶ 00:38</button></time>
+<span>It uses its other place</span>
+<span>to cross to the second hub.</span>
+</div><details><summary>Phonemes · 2.92 s</summary><code>ɪt jˈuːzᵻz ɪts ˈʌðɚ plˈeɪs tə kɹˈɔs tə ðə sˈɛkənd hˈʌb.</code></details></article>
+<h3>The same graph, ordered by vertex number</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:42" data-t="42.39000" data-stop="44.37996">▶ 00:42</button></time>
+<span>Here&#x27;s another way to see every edge.</span>
+</div><details><summary>Phonemes · 1.99 s</summary><code>hˈɪɹz ɐnˈʌðɚ wˈeɪ tə sˈiː ˈɛvɹi ˈɛdʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:44" data-t="44.69996" data-stop="47.82988">▶ 00:44</button></time>
+<span>Both axes list the vertices in numerical order.</span>
+</div><details><summary>Phonemes · 3.13 s</summary><code>bˈoʊθ ˈæksᵻz lˈɪst ðə vˈɜːɹtɪsiːz ɪn nuːmˈɛɹɪkəl ˈɔːɹdɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:48" data-t="48.14988" data-stop="50.32350">▶ 00:48</button></time>
+<span>An edge lights up two mirror positions.</span>
+</div><details><summary>Phonemes · 2.17 s</summary><code>ɐn ˈɛdʒ lˈaɪts ˌʌp tˈuː mˈɪɹɚ pəzˈɪʃənz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:50" data-t="50.64350" data-stop="52.44300">▶ 00:50</button></time>
+<span>Each large square is one half.</span>
+</div><details><summary>Phonemes · 1.80 s</summary><code>ˈiːtʃ lˈɑːɹdʒ skwˈɛɹ ɪz wˈʌn hˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:52" data-t="52.84300" data-stop="54.37396">▶ 00:52</button></time>
+<span>The two crossings are tiny.</span>
+</div><details><summary>Phonemes · 1.53 s</summary><code>ðə tˈuː kɹˈɔsɪŋz ɑːɹ tˈaɪni.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:54" data-t="54.69396" data-stop="56.39838">▶ 00:54</button></time>
+<span>We&#x27;ve circled their locations.</span>
+</div><details><summary>Phonemes · 1.70 s</summary><code>wiːv sˈɜːkəld ðɛɹ loʊkˈeɪʃənz.</code></details></article>
+<h2 id=c2>02 &nbsp; Where the vertices go</h2><a href="#top">Contents ↑</a>
+<h3>One half  ·  outer ring, storage rings, and wires</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:58" data-t="58.82000" data-stop="60.80658">▶ 00:58</button></time>
+<span>Let&#x27;s separate the layers of one half.</span>
+</div><details><summary>Phonemes · 1.99 s</summary><code>lˈɛts sˈɛpɹət ðə lˈeɪɚz ʌv wˈʌn hˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:01" data-t="61.20658" data-stop="63.18533">▶ 01:01</button></time>
+<span>The thin gold rim</span>
+<span>is the main ring.</span>
+</div><details><summary>Phonemes · 1.98 s</summary><code>ðə θˈɪn ɡˈoʊld ɹˈɪm ɪz ðə mˈeɪn ɹˈɪŋ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:03" data-t="63.50533" data-stop="65.93063">▶ 01:03</button></time>
+<span>The little green circles</span>
+<span>are storage rings.</span>
+</div><details><summary>Phonemes · 2.43 s</summary><code>ðə lˈɪɾəl ɡɹˈiːn sˈɜːkəlz ɑːɹ stˈɔːɹɪdʒ ɹˈɪŋz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:06" data-t="66.25062" data-stop="70.05421">▶ 01:06</button></time>
+<span>The blue band holds pairs of vertices <em>inserted along wires</em>.</span>
+</div><details><summary>Phonemes · 3.80 s</summary><code>ðə blˈuː bˈænd hˈoʊldz pˈɛɹz ʌv vˈɜːɹtɪsiːz ɪnsˈɜːɾᵻd ɐlˈɔŋ wˈaɪɚz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:10" data-t="70.37421" data-stop="72.47275">▶ 01:10</button></time>
+<span>Their connections to the hub</span>
+<span>make the fan.</span>
+</div><details><summary>Phonemes · 2.10 s</summary><code>ðɛɹ kənˈɛkʃənz tə ðə hˈʌb mˌeɪk ðə fˈæn.</code></details></article>
+<h3>29 record bits + 291 gate values + 3 control bits</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:13" data-t="73.79000" data-stop="76.03579">▶ 01:13</button></time>
+<span>Why so many rings for one input bit?</span>
+</div><details><summary>Phonemes · 2.25 s</summary><code>wˌaɪ sˌoʊ mˈɛni ɹˈɪŋz fɔːɹ wˈʌn ˈɪnpʊt bˈɪt?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:16" data-t="76.77579" data-stop="78.72429">▶ 01:16</button></time>
+<span>We&#x27;re checking descriptions of an edge.</span>
+</div><details><summary>Phonemes · 1.95 s</summary><code>wɪɹ tʃˈɛkɪŋ dᵻskɹˈɪpʃənz əvən ˈɛdʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:19" data-t="79.04429" data-stop="81.09296">▶ 01:19</button></time>
+<span>The two records take twenty nine bits.</span>
+</div><details><summary>Phonemes · 2.05 s</summary><code>ðə tˈuː ɹˈɛkɚdz tˈeɪk twˈɛnti nˈaɪn bˈɪts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:21" data-t="81.41296" data-stop="87.27675">▶ 01:21</button></time>
+<span>We also keep the results <em>of two hundred and ninety one logic gates</em>,</span>
+<span>plus three control bits.</span>
+</div><details><summary>Phonemes · 5.86 s</summary><code>wiː ˈɔːlsoʊ kˈiːp ðə ɹɪzˈʌlts ʌv tˈuː hˈʌndɹɪd ænd nˈaɪnti wˈʌn lˈɑːdʒɪk ɡˈeɪts, plˈʌs θɹˈiː kəntɹˈoʊl bˈɪts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:27" data-t="87.67675" data-stop="90.16396">▶ 01:27</button></time>
+<span>That&#x27;s three hundred and twenty three bits in all.</span>
+</div><details><summary>Phonemes · 2.49 s</summary><code>ðæts θɹˈiː hˈʌndɹɪd ænd twˈɛnti θɹˈiː bˈɪts ɪn ˈɔːl.</code></details></article>
+<h3>Each of 324 steps can check much of the tape</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:31" data-t="91.64000" data-stop="93.57083">▶ 01:31</button></time>
+<span>Every bit has one private step.</span>
+</div><details><summary>Phonemes · 1.93 s</summary><code>ˈɛvɹi bˈɪt hɐz wˈʌn pɹˈaɪvət stˈɛp.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:33" data-t="93.97083" data-stop="95.16100">▶ 01:33</button></time>
+<span>Add the public step.</span>
+</div><details><summary>Phonemes · 1.19 s</summary><code>ˈæd ðə pˈʌblɪk stˈɛp.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:35" data-t="95.48100" data-stop="98.70454">▶ 01:35</button></time>
+<span>At a typical step,</span>
+<span>we check many of the other bits again.</span>
+</div><details><summary>Phonemes · 3.22 s</summary><code>æɾə tˈɪpɪkəl stˈɛp, wiː tʃˈɛk mˈɛnɪəv ðɪ ˈʌðɚ bˈɪts ɐɡˈɛn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:39" data-t="99.02454" data-stop="102.92321">▶ 01:39</button></time>
+<span>Doing that across the whole tape</span>
+<span>gives a roughly quadratic cost.</span>
+</div><details><summary>Phonemes · 3.90 s</summary><code>dˌuːɪŋ ðæt əkɹˌɑːs ðə hˈoʊl tˈeɪp ɡˈɪvz ɐ ɹˈʌfli kwɑːdɹˈæɾɪk kˈɔst.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:43" data-t="103.24321" data-stop="106.99862">▶ 01:43</button></time>
+<span>Here the program uses over two hundred thousand small blocks.</span>
+</div><details><summary>Phonemes · 3.76 s</summary><code>hˈɪɹ ðə pɹˈoʊɡɹæm jˈuːsᵻz ˌoʊvɚ tˈuː hˈʌndɹɪd θˈaʊzənd smˈɔːl blˈɑːks.</code></details></article>
+<h3>5,995,080 commands  ·  11,990,162 main ring positions</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:48" data-t="108.49000" data-stop="110.07408">▶ 01:48</button></time>
+<span>Here&#x27;s where the size comes from.</span>
+</div><details><summary>Phonemes · 1.58 s</summary><code>hˈɪɹz wˌɛɹ ðə sˈaɪz kˈʌmz fɹʌm.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:50" data-t="110.39408" data-stop="115.26079">▶ 01:50</button></time>
+<span>Out of nearly six million commands,</span>
+<span>about ten thousand handle the main condition.</span>
+</div><details><summary>Phonemes · 4.87 s</summary><code>ˌaʊɾəv nˌɪɹli sˈɪks mˈɪliən kəmˈændz, ɐbˌaʊt tˈɛn θˈaʊzənd hˈændəl ðə mˈeɪn kəndˈɪʃən.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:55" data-t="115.58079" data-stop="119.94271">▶ 01:55</button></time>
+<span>Almost all the work</span>
+<span>checks the surrounding conditions and changes them safely.</span>
+</div><details><summary>Phonemes · 4.36 s</summary><code>ˈɔːlmoʊst ˈɔːl ðə wˈɜːk tʃˈɛks ðə sɚɹˈaʊndɪŋ kəndˈɪʃənz ænd tʃˈeɪndʒᵻz ðˌɛm sˈeɪfli.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:00" data-t="120.26271" data-stop="123.40467">▶ 02:00</button></time>
+<span>The main ring needs two positions per command,</span>
+<span>plus two.</span>
+</div><details><summary>Phonemes · 3.14 s</summary><code>ðə mˈeɪn ɹˈɪŋ nˈiːdz tˈuː pəzˈɪʃənz pɜː kəmˈænd, plˈʌs tˈuː.</code></details></article>
+<h2 id=c3>03 &nbsp; Find the public change</h2><a href="#top">Contents ↑</a>
+<h3>Zoom toward the free position on the main ring</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:05" data-t="125.82000" data-stop="127.64933">▶ 02:05</button></time>
+<span>Let&#x27;s locate the public change.</span>
+</div><details><summary>Phonemes · 1.83 s</summary><code>lˈɛts loʊkˈeɪt ðə pˈʌblɪk tʃˈeɪndʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:07" data-t="127.96933" data-stop="132.79971">▶ 02:07</button></time>
+<span>We&#x27;re moving toward position eighty four thousand,</span>
+<span>one hundred and forty one.</span>
+</div><details><summary>Phonemes · 4.83 s</summary><code>wɪɹ mˈuːvɪŋ təwˈɔːɹd pəzˈɪʃən ˈeɪɾi fˈɔːɹ θˈaʊzənd, wˈʌn hˈʌndɹɪd ænd fˈɔːɹɾi wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:13" data-t="133.19971" data-stop="135.50867">▶ 02:13</button></time>
+<span>The marker follows that exact location.</span>
+</div><details><summary>Phonemes · 2.31 s</summary><code>ðə mˈɑːɹkɚ fˈɑːloʊz ðæt ɛɡzˈækt loʊkˈeɪʃən.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:15" data-t="135.82867" data-stop="142.35337">▶ 02:15</button></time>
+<span>The surrounding ring has almost twelve million vertices,</span>
+<span>so even here we&#x27;re seeing many positions together.</span>
+</div><details><summary>Phonemes · 6.52 s</summary><code>ðə sɚɹˈaʊndɪŋ ɹˈɪŋ hɐz ˈɔːlmoʊst twˈɛlv mˈɪliən vˈɜːɹtɪsiːz, sˌoʊ ˈiːvən hˈɪɹ wɪɹ sˈiːɪŋ mˈɛni pəzˈɪʃənz təɡˈɛðɚ.</code></details></article>
+<h3>Unroll a short arc  ·  actual vertex numbers</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:23" data-t="143.64000" data-stop="146.70492">▶ 02:23</button></time>
+<span>Straighten a few positions <em>on either side of the marker</em>.</span>
+</div><details><summary>Phonemes · 3.06 s</summary><code>stɹˈeɪtən ɐ fjˈuː pəzˈɪʃənz ˌɔn ˈiːðɚ sˈaɪd ʌvðə mˈɑːɹkɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:27" data-t="147.02492" data-stop="149.60492">▶ 02:27</button></time>
+<span>Now each box is an individual vertex.</span>
+</div><details><summary>Phonemes · 2.58 s</summary><code>nˈaʊ ˈiːtʃ bˈɑːks ɪz ɐn ˌɪndᵻvˈɪdʒuːəl vˈɜːtɛks.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:29" data-t="149.92492" data-stop="151.47725">▶ 02:29</button></time>
+<span>Follow the gold location.</span>
+</div><details><summary>Phonemes · 1.55 s</summary><code>fˈɑːloʊ ðə ɡˈoʊld loʊkˈeɪʃən.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:31" data-t="151.79725" data-stop="154.00563">▶ 02:31</button></time>
+<span>A tour uses both ring edges here.</span>
+</div><details><summary>Phonemes · 2.21 s</summary><code>ɐ tˈʊɹ jˈuːsᵻz bˈoʊθ ɹˈɪŋ ˈɛdʒᵻz hˈɪɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:34" data-t="154.40563" data-stop="157.66833">▶ 02:34</button></time>
+<span>That leaves no room</span>
+<span>for the wire attachment <em>shown in red</em>.</span>
+</div><details><summary>Phonemes · 3.26 s</summary><code>ðæt lˈiːvz nˈoʊ ɹˈuːm fɚðə wˈaɪɚɹ ɐtˈætʃmənt ʃˈoʊn ɪn ɹˈɛd.</code></details></article>
+<h3>Follow the wire back to the hub</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:39" data-t="159.14000" data-stop="160.88850">▶ 02:39</button></time>
+<span>Where does the rest of that wire go?</span>
+</div><details><summary>Phonemes · 1.75 s</summary><code>wˌɛɹ dˈʌz ðə ɹˈɛst ʌv ðæt wˈaɪɚ ɡˈoʊ?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:41" data-t="161.62850" data-stop="164.24113">▶ 02:41</button></time>
+<span>The two blue vertices are its inserted pair.</span>
+</div><details><summary>Phonemes · 2.61 s</summary><code>ðə tˈuː blˈuː vˈɜːɹtɪsiːz ɑːɹ ɪts ɪnsˈɜːɾᵻd pˈɛɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:44" data-t="164.56113" data-stop="169.31321">▶ 02:44</button></time>
+<span>Instead of going back to the gold location,</span>
+<span>the first one connects to the hub.</span>
+</div><details><summary>Phonemes · 4.75 s</summary><code>ɪnstˈɛd ʌv ɡˌoʊɪŋ bˈæk tə ðə ɡˈoʊld loʊkˈeɪʃən, ðə fˈɜːst wˈʌn kənˈɛkts tə ðə hˈʌb.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:49" data-t="169.71321" data-stop="172.94996">▶ 02:49</button></time>
+<span>The other one continues</span>
+<span>all the way to a storage ring.</span>
+</div><details><summary>Phonemes · 3.24 s</summary><code>ðɪ ˈʌðɚ wˈʌn kəntˈɪnjuːz ˈɔːl ðə wˈeɪ tʊ ɐ stˈɔːɹɪdʒ ɹˈɪŋ.</code></details></article>
+<h3>The marked tour and the final tour differ here</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:54" data-t="174.44000" data-stop="177.24013">▶ 02:54</button></time>
+<span>In the intermediate graph,</span>
+<span>the hub goes to the start.</span>
+</div><details><summary>Phonemes · 2.80 s</summary><code>ɪnðɪ ˌɪntɚmˈiːdiət ɡɹˈæf, ðə hˈʌb ɡoʊz tə ðə stˈɑːɹt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:57" data-t="177.56012" data-stop="179.63367">▶ 02:57</button></time>
+<span>In the final graph,</span>
+<span>that edge is gone.</span>
+</div><details><summary>Phonemes · 2.07 s</summary><code>ɪnðə fˈaɪnəl ɡɹˈæf, ðæt ˈɛdʒ ɪz ɡˈɔn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:59" data-t="179.95367" data-stop="182.07367">▶ 02:59</button></time>
+<span>Follow the hub across to the other hub.</span>
+</div><details><summary>Phonemes · 2.12 s</summary><code>fˈɑːloʊ ðə hˈʌb əkɹˌɑːs tə ðɪ ˈʌðɚ hˈʌb.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:02" data-t="182.39367" data-stop="186.15329">▶ 03:02</button></time>
+<span>This is how the same local choice</span>
+<span>survives when we join the halves.</span>
+</div><details><summary>Phonemes · 3.76 s</summary><code>ðɪs ɪz hˌaʊ ðə sˈeɪm lˈoʊkəl tʃˈɔɪs sɚvˈaɪvz wɛn wiː dʒˈɔɪn ðə hˈævz.</code></details></article>
+<h2 id=c4>04 &nbsp; Read the answer inside ring 2</h2><a href="#top">Contents ↑</a>
+<h3>Follow the second storage ring in the right half</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:08" data-t="188.57000" data-stop="190.95992">▶ 03:08</button></time>
+<span>Now find the answer <em>inside a second tour</em>.</span>
+</div><details><summary>Phonemes · 2.39 s</summary><code>nˈaʊ fˈaɪnd ðɪ ˈænsɚɹ ɪnsˈaɪd ɐ sˈɛkənd tˈʊɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:11" data-t="191.27992" data-stop="192.60358">▶ 03:11</button></time>
+<span>Zoom into the right half.</span>
+</div><details><summary>Phonemes · 1.32 s</summary><code>zˈuːm ˌɪntʊ ðə ɹˈaɪt hˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:12" data-t="192.92358" data-stop="196.12217">▶ 03:12</button></time>
+<span>Near the center,</span>
+<span>we&#x27;ve outlined storage ring number two.</span>
+</div><details><summary>Phonemes · 3.20 s</summary><code>nˌɪɹ ðə sˈɛntɚ, wiːv ˈaʊtlaɪnd stˈɔːɹɪdʒ ɹˈɪŋ nˈʌmbɚ tˈuː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:16" data-t="196.44217" data-stop="198.38667">▶ 03:16</button></time>
+<span>Each green circle is a whole ring.</span>
+</div><details><summary>Phonemes · 1.94 s</summary><code>ˈiːtʃ ɡɹˈiːn sˈɜːkəl ɪz ɐ hˈoʊl ɹˈɪŋ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:18" data-t="198.70667" data-stop="202.14317">▶ 03:18</button></time>
+<span>This particular one</span>
+<span>has over twenty thousand vertices.</span>
+</div><details><summary>Phonemes · 3.44 s</summary><code>ðɪs pɚtˈɪkjʊlɚ wˈʌn hɐz ˌoʊvɚ twˈɛnti θˈaʊzənd vˈɜːɹtɪsiːz.</code></details></article>
+<h3>A circular picture becomes an exact local view</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:23" data-t="203.44000" data-stop="206.81350">▶ 03:23</button></time>
+<span>Find the first vertex</span>
+<span>and straighten the beginning of the ring.</span>
+</div><details><summary>Phonemes · 3.37 s</summary><code>fˈaɪnd ðə fˈɜːst vˈɜːtɛks ænd stɹˈeɪtən ðə bɪɡˈɪnɪŋ ʌvðə ɹˈɪŋ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:27" data-t="207.13350" data-stop="209.45617">▶ 03:27</button></time>
+<span>We&#x27;re using the labels <em>in the final graph</em>.</span>
+</div><details><summary>Phonemes · 2.32 s</summary><code>wɪɹ jˈuːzɪŋ ðə lˈeɪbəlz ɪnðə fˈaɪnəl ɡɹˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:29" data-t="209.77617" data-stop="215.47929">▶ 03:29</button></time>
+<span>Compared with the left half,</span>
+<span>each label has increased by exactly the size of one half.</span>
+</div><details><summary>Phonemes · 5.70 s</summary><code>kəmpˈɛɹd wɪððə lˈɛft hˈæf, ˈiːtʃ lˈeɪbəl hɐz ɪŋkɹˈiːst baɪ ɛɡzˈæktli ðə sˈaɪz ʌv wˈʌn hˈæf.</code></details></article>
+<h3>Supplied tour 00  ·  first edge absent</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:36" data-t="216.99000" data-stop="219.54392">▶ 03:36</button></time>
+<span>Here are the edges used by the supplied tour.</span>
+</div><details><summary>Phonemes · 2.55 s</summary><code>hˈɪɹ ɑːɹ ðɪ ˈɛdʒᵻz jˈuːzd baɪ ðə səplˈaɪd tˈʊɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:39" data-t="219.86392" data-stop="221.86829">▶ 03:39</button></time>
+<span>Look between the first two vertices.</span>
+</div><details><summary>Phonemes · 2.00 s</summary><code>lˈʊk bᵻtwˌiːn ðə fˈɜːst tˈuː vˈɜːɹtɪsiːz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:42" data-t="222.18829" data-stop="225.05213">▶ 03:42</button></time>
+<span>There&#x27;s an edge in the graph,</span>
+<span>but our tour doesn&#x27;t take it.</span>
+</div><details><summary>Phonemes · 2.86 s</summary><code>ðɛɹz ɐn ˈɛdʒ ɪnðə ɡɹˈæf, bˌʌt ˌaʊɚ tˈʊɹ dˈʌzənt tˈeɪk ɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:45" data-t="225.37213" data-stop="228.73700">▶ 03:45</button></time>
+<span>The alternating pattern tells us</span>
+<span>the second bit is zero.</span>
+</div><details><summary>Phonemes · 3.36 s</summary><code>ðɪ ˈɔːltɚnˌeɪɾɪŋ pˈætɚn tˈɛlz ˌʌs ðə sˈɛkənd bˈɪt ɪz zˈiəɹoʊ.</code></details></article>
+<h3>Returned tour 01  ·  first edge present</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:50" data-t="230.19000" data-stop="231.59671">▶ 03:50</button></time>
+<span>Now switch to the other tour.</span>
+</div><details><summary>Phonemes · 1.41 s</summary><code>nˈaʊ swˈɪtʃ tə ðɪ ˈʌðɚ tˈʊɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:51" data-t="231.91671" data-stop="233.51521">▶ 03:51</button></time>
+<span>Watch the first edge light up.</span>
+</div><details><summary>Phonemes · 1.60 s</summary><code>wˈɑːtʃ ðə fˈɜːst ˈɛdʒ lˈaɪt ˈʌp.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:53" data-t="233.83521" data-stop="235.50012">▶ 03:53</button></time>
+<span>The second bit has become one.</span>
+</div><details><summary>Phonemes · 1.66 s</summary><code>ðə sˈɛkənd bˈɪt hɐz bɪkˌʌm wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:55" data-t="235.82012" data-stop="240.71596">▶ 03:55</button></time>
+<span>That&#x27;s the first bit of the original name,</span>
+<span>and the only one we need for this input.</span>
+</div><details><summary>Phonemes · 4.90 s</summary><code>ðæts ðə fˈɜːst bˈɪt ʌvðɪ ɚɹˈɪdʒɪnəl nˈeɪm, ænd ðɪ ˈoʊnli wˈʌn wiː nˈiːd fɔːɹ ðɪs ˈɪnpʊt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:01" data-t="241.11596" data-stop="242.53942">▶ 04:01</button></time>
+<span>We&#x27;ve recovered leaf one.</span>
+</div><details><summary>Phonemes · 1.42 s</summary><code>wiːv ɹᵻkˈʌvɚd lˈiːf wˈʌn.</code></details></article>
+<h2 id=c5>05 &nbsp; How does the size grow?</h2><a href="#top">Contents ↑</a>
+<h3>24 rings change phase in the right half</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:04" data-t="244.97000" data-stop="246.14083">▶ 04:04</button></time>
+<span>Let&#x27;s zoom out again.</span>
+</div><details><summary>Phonemes · 1.17 s</summary><code>lˈɛts zˈuːm ˈaʊt ɐɡˈɛn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:06" data-t="246.46083" data-stop="248.37075">▶ 04:06</button></time>
+<span>We compared the two actual tours.</span>
+</div><details><summary>Phonemes · 1.91 s</summary><code>wiː kəmpˈɛɹd ðə tˈuː ˈæktʃuːəl tˈʊɹz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:08" data-t="248.69075" data-stop="252.36800">▶ 04:08</button></time>
+<span>Only twenty four storage rings change phase,</span>
+<span>all on the right.</span>
+</div><details><summary>Phonemes · 3.68 s</summary><code>ˈoʊnli twˈɛnti fˈɔːɹ stˈɔːɹɪdʒ ɹˈɪŋz tʃˈeɪndʒ fˈeɪz, ˈɔːl ɔnðə ɹˈaɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:12" data-t="252.68800" data-stop="257.02500">▶ 04:12</button></time>
+<span>The name changes,</span>
+<span>and the results of several logic gates change with it.</span>
+</div><details><summary>Phonemes · 4.34 s</summary><code>ðə nˈeɪm tʃˈeɪndʒᵻz, ænd ðə ɹɪzˈʌlts ʌv sˈɛvɹəl lˈɑːdʒɪk ɡˈeɪts tʃˈeɪndʒ wɪð ɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:17" data-t="257.34500" data-stop="259.32050">▶ 04:17</button></time>
+<span>One ring was enough to read the answer.</span>
+</div><details><summary>Phonemes · 1.98 s</summary><code>wˈʌn ɹˈɪŋ wʌz ɪnˈʌf tə ɹˈiːd ðɪ ˈænsɚ.</code></details></article>
+<h3>Vary the name width  ·  keep the same single edge</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:20" data-t="260.64000" data-stop="263.45383">▶ 04:20</button></time>
+<span>To measure growth,</span>
+<span>keep the two constant proposals.</span>
+</div><details><summary>Phonemes · 2.81 s</summary><code>tə mˈɛʒɚ ɡɹˈoʊθ, kˈiːp ðə tˈuː kˈɑːnstənt pɹəpˈoʊzəlz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:23" data-t="263.77383" data-stop="265.47346">▶ 04:23</button></time>
+<span>Add leading zeros to the names.</span>
+</div><details><summary>Phonemes · 1.70 s</summary><code>ˈæd lˈiːdɪŋ zˈiəɹoʊz tə ðə nˈeɪmz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:25" data-t="265.79346" data-stop="269.79204">▶ 04:25</button></time>
+<span>That gives more possible names,</span>
+<span>but all the new ones are isolated.</span>
+</div><details><summary>Phonemes · 4.00 s</summary><code>ðæt ɡˈɪvz mˈɔːɹ pˈɑːsᵻbəl nˈeɪmz, bˌʌt ˈɔːl ðə nˈuː wˈʌnz ɑːɹ ˈaɪsəlˌeɪɾᵻd.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:30" data-t="270.11204" data-stop="272.31142">▶ 04:30</button></time>
+<span>These counts come from the program layout.</span>
+</div><details><summary>Phonemes · 2.20 s</summary><code>ðiːz kˈaʊnts kˈʌm fɹʌmðə pɹˈoʊɡɹæm lˈeɪaʊt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:32" data-t="272.63142" data-stop="275.05583">▶ 04:32</button></time>
+<span>We only drew the full graph</span>
+<span>for the first row.</span>
+</div><details><summary>Phonemes · 2.42 s</summary><code>wiː ˈoʊnli dɹˈuː ðə fˈʊl ɡɹˈæf fɚðə fˈɜːst ɹˈoʊ.</code></details></article>
+<h3>The graph grows quadratically in the tape length</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:36" data-t="276.54000" data-stop="279.37917">▶ 04:36</button></time>
+<span>Compare the graph size</span>
+<span>with the square of the tape length.</span>
+</div><details><summary>Phonemes · 2.84 s</summary><code>kəmpˈɛɹ ðə ɡɹˈæf sˈaɪz wɪððə skwˈɛɹ ʌvðə tˈeɪp lˈɛŋθ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:39" data-t="279.69917" data-stop="283.44779">▶ 04:39</button></time>
+<span>Their ratio stays close to six hundred and fifty</span>
+<span>in this family.</span>
+</div><details><summary>Phonemes · 3.75 s</summary><code>ðɛɹ ɹˈeɪʃɪˌoʊ stˈeɪz klˈoʊs tə sˈɪks hˈʌndɹɪd ænd fˈɪfti ɪn ðɪs fˈæmɪli.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:43" data-t="283.76779" data-stop="287.06892">▶ 04:43</button></time>
+<span>Doubling the tape length</span>
+<span>would roughly quadruple the output.</span>
+</div><details><summary>Phonemes · 3.30 s</summary><code>dˈʌblɪŋ ðə tˈeɪp lˈɛŋθ wʊd ɹˈʌfli kwˈɑːdɹuːpəl ðɪ ˈaʊtpʊt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:47" data-t="287.38892" data-stop="289.66463">▶ 04:47</button></time>
+<span>The exact factor depends on the circuits.</span>
+</div><details><summary>Phonemes · 2.28 s</summary><code>ðɪ ɛɡzˈækt fˈæktɚ dᵻpˈɛndz ɔnðə sˈɜːkɪts.</code></details></article>
+<h3>A cost of this construction  ·  no lower bound on graph size</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:51" data-t="291.14000" data-stop="293.85154">▶ 04:51</button></time>
+<span>These numbers measure our way of building the graph.</span>
+</div><details><summary>Phonemes · 2.71 s</summary><code>ðiːz nˈʌmbɚz mˈɛʒɚɹ ˌaʊɚ wˈeɪ ʌv bˈɪldɪŋ ðə ɡɹˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:54" data-t="294.17154" data-stop="297.19250">▶ 04:54</button></time>
+<span>They don&#x27;t say that every reduction needs this much space.</span>
+</div><details><summary>Phonemes · 3.02 s</summary><code>ðeɪ dˈoʊnt sˈeɪ ðæt ˈɛvɹi ɹᵻdˈʌkʃən nˈiːdz ðɪs mˈʌtʃ spˈeɪs.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:57" data-t="297.51250" data-stop="299.41104">▶ 04:57</button></time>
+<span>Remember the eight vertex shortcut?</span>
+</div><details><summary>Phonemes · 1.90 s</summary><code>ɹᵻmˈɛmbɚ ðɪ ˈeɪt vˈɜːtɛks ʃˈɔːɹtkʌt?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:00" data-t="300.15104" data-stop="303.83183">▶ 05:00</button></time>
+<span>For a particular input,</span>
+<span>knowing both leaves makes things easy.</span>
+</div><details><summary>Phonemes · 3.68 s</summary><code>fɚɹə pɚtˈɪkjʊlɚɹ ˈɪnpʊt, nˈoʊɪŋ bˈoʊθ lˈiːvz mˌeɪks θˈɪŋz ˈiːzi.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:04" data-t="304.15183" data-stop="307.32275">▶ 05:04</button></time>
+<span>The general construction works</span>
+<span>before we know the other leaf.</span>
+</div><details><summary>Phonemes · 3.17 s</summary><code>ðə dʒˈɛnɚɹəl kənstɹˈʌkʃən wˈɜːks bᵻfˌɔːɹ wiː nˈoʊ ðɪ ˈʌðɚ lˈiːf.</code></details></article>
+<script>
+const audio=document.getElementById('track'), hint=document.getElementById('hint');
+let current, url, stop=Infinity, tick;
+function reset(){
+  cancelAnimationFrame(tick);
+  current?.classList.remove('playing');
+  current=undefined;
+  stop=Infinity;
+}
+function monitor(){
+  if(audio.currentTime>=stop){ audio.pause(); reset(); }
+  else if(current) tick=requestAnimationFrame(monitor);
+}
+audio.onpause=reset;
+document.getElementById('picker').onchange=event=>{
+  const f=event.target.files[0];
+  if(!f) return;
+  reset();
+  if(url) URL.revokeObjectURL(url);
+  audio.src=url=URL.createObjectURL(f);
+  hint.textContent='Using '+f.name+'. Select any timestamp.';
+};
+document.addEventListener('click',async event=>{
+  const b=event.target.closest('button[data-t]');
+  if(!b) return;
+  reset();
+  current=b.closest('article');
+  current.classList.add('playing');
+  stop=Number(b.dataset.stop);
+  try{
+    audio.currentTime=Number(b.dataset.t);
+    await audio.play();
+    monitor();
+  }catch(e){
+    reset();
+    hint.textContent='Select the matching local MP4 above, then play the sentence again.';
+  }
+});
+</script>
+</html>

@@ -6,7 +6,7 @@ os.environ.update(
     MKL_NUM_THREADS="1",
     NUMEXPR_NUM_THREADS="1",
 )
-import re
+import json
 import sys
 import time
 import wave
@@ -14,7 +14,8 @@ import wave
 import numpy as np
 import onnxruntime as rt
 from kokoro_onnx import Kokoro
-from timing import D, F
+from pronounce import check_pronunciation, performance
+from script import D, scenes, phrases, plain
 
 opt = rt.SessionOptions()
 opt.intra_op_num_threads = 2
@@ -27,64 +28,56 @@ sess = rt.InferenceSession(
     providers=["CPUExecutionProvider"],
 )
 k = Kokoro.from_session(sess, str(D / "models/voices-v1.0.bin"))
-print("Voices", list(k.voices.keys())[:26], flush=True)
-voice = "af_heart"
+voice = "40% af_heart, 60% af_kore"
+style = 0.4 * k.get_voice_style("af_heart") + 0.6 * k.get_voice_style("af_kore")
 
 
-def say(text, fn):
+def narrate(text, fn):
     start = time.time()
-    for a, b in [
-        ("PPAD", "P P A D"),
-        ("PPA", "P P A"),
-        ("SMITH", "Smith"),
-        ("XOR", "exclusive or"),
-        ("AND", "and"),
-        ("NOT", "not"),
-        ("CNF", "C N F"),
-        ("K₄", "the complete graph on four vertices"),
-    ]:
-        text = text.replace(a, b)
-    parts = []
-    sentences = re.split(r"(?<=[.!?]) ", text)
-    for line in sentences:
-        if parts and len(parts[-1]) + len(line) < 113:
-            parts[-1] += " " + line
-        else:
-            parts.append(line)
+    groups = list(phrases(text))
+    sentences = [plain(" ".join(x)) for x in groups]
+    sounds = [performance(g, k.tokenizer) for g in groups]
+    cache = fn.with_suffix(".json")
+    spec = dict(text=plain(text), score=text, phrases=sounds, voice=voice, treatment=2)
+    if cache.exists() and fn.exists() and json.loads(cache.read_text())["spec"] == spec:
+        return
     clips = []
-    for line in parts:
-        raw, sr = k.create(line, voice=voice, speed=1.0, lang="en-us")
-        idx = np.flatnonzero(np.abs(raw) > 0.004)
-        clips.append(raw[max(0, idx[0] - 1600) : idx[-1] + 3200])
-        clips.append(np.zeros(2100, dtype="f"))
+    lengths = []
+    for line, phrase in zip(sentences, sounds, strict=True):
+        dense = any(
+            x in line.split() for x in ("zero", "one", "PPA", "x", "y", "A", "T")
+        )
+        rate = 0.87 if dense else 0.92
+        raw, sr = k.create(
+            phrase, voice=style, speed=rate, lang="en-us", is_phonemes=True
+        )
+        assert sr == 24000
+        idx = np.flatnonzero(np.abs(raw) > 0.003)
+        trimmed = raw[max(0, idx[0] - 960) : idx[-1] + 1050]
+        assert len(trimmed) > sr * 0.3
+        # Separate statements, with an extra beat after a question.
+        pause = int(sr * (0.74 if line.endswith("?") else 0.40 if dense else 0.32))
+        clips.extend([trimmed, np.zeros(pause, dtype="f")])
+        lengths.append([len(trimmed), pause])
+    lengths[-1][1] = 0
     x = np.concatenate(clips[:-1])
-    x = np.asarray(x).reshape(-1)
-    ix = np.flatnonzero(np.abs(x) > 0.004)
-    x = x[max(0, ix[0] - 2000) : ix[-1] + 2700]
     level = np.sqrt(np.mean(x * x))
     gain = min(0.11 / max(level, 0.002), 0.95 / max(0.001, np.max(np.abs(x))))
     with wave.open(str(fn), "w") as f:
         f.setparams((1, 2, sr, 0, "NONE", ""))
         f.writeframes((x * gain * 32767).astype("<i2").tobytes())
+    cache.write_text(
+        json.dumps(dict(spec=spec, lengths=lengths), ensure_ascii=False, indent=2)
+    )
     print(fn, round(len(x) / sr, 3), round(time.time() - start, 2), flush=True)
 
 
 if __name__ == "__main__":
-    if "sample" in sys.argv:
-        say(
-            "Imagine a graph with one Hamiltonian cycle already drawn. How hard is it to find a different one?",
-            D / "demo.wav",
-        )
-    else:
-        scenes = (F / "story.txt").read_text().strip().split("\n\n")
-        for i, scene in enumerate(scenes):
-            header, *cues = scene.splitlines()
-            assert len(cues) == 4, (i, header)
-            for j, raw in enumerate(cues):
-                text = raw.strip().split("|")[-1]
-                name = D / "audio" / ("%02d%d.wav" % (i + 1, j))
-                check = name.with_suffix(".txt")
-                if check.exists() and name.exists() and check.read_text() == text:
-                    continue
-                say(text, name)
-                check.write_text(text)
+    check_pronunciation(k.tokenizer)
+    for i, scene in enumerate(scenes, 1):
+        if len(sys.argv) > 1 and str(i) not in sys.argv[1:]:
+            continue
+        header, *cues = scene
+        assert len(cues) == 4, (i, header)
+        for j, raw in enumerate(cues):
+            narrate(raw.strip().split("|")[-1], D / "audio" / ("%02d%d.wav" % (i, j)))

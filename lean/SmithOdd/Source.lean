@@ -91,13 +91,4 @@ theorem normalize_reduction :
     | false => simpa [recover, h] using zero_solves h
     | true => simpa [OtherEndpoint, normalize, h, recover] using hw
 
-/-- Consequently, the known-source formulation is PPAD-hard under Frontier's
-ordinary polynomial-time reductions. -/
-theorem otherEndpoint_hard : SearchHard @PPAD encKnown OtherEndpoint :=
-  EndOfLine_searchComplete.2.trans normalize_reduction
-
-theorem hardness_of_known
-    (h : SearchReducible encKnown encSMITH OtherEndpoint SMITH_odd) : HardnessGoal :=
-  otherEndpoint_hard.trans h
-
 end SmithOdd.Source

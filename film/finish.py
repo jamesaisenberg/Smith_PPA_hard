@@ -1,11 +1,11 @@
 import json
 import subprocess as sp
 
-from timing import FPS, D, F
+from script import FPS, D, F, scenes, captions, stem
 
 out = D / "verified-film.mp4"
 t = json.loads((D / "timing.json").read_text())
-dur = [sum(b - a for n, j, a, b in t if n == i) for i in range(1, 26)]
+dur = [sum(b - a for n, j, a, b in t if n == i) for i in range(1, len(scenes) + 1)]
 
 
 def info(path):
@@ -52,7 +52,7 @@ sp.run(
         "-i",
         str(D / "sound.wav"),
         "-i",
-        str(F / "Captions.srt"),
+        str(F / captions),
         "-f",
         "ffmetadata",
         "-i",
@@ -88,7 +88,7 @@ sp.run(
         "-movflags",
         "+faststart",
         "-video_track_timescale",
-        "15000",
+        "24000",
         str(out),
     ],
     check=True,
@@ -106,9 +106,10 @@ print(
     [(s["codec_name"], s.get("duration"), s.get("nb_frames")) for s in data["streams"]]
 )
 assert (
-    len(data["chapters"]) == 25 and abs(float(data["format"]["duration"]) - 1200) < 0.01
+    len(data["chapters"]) == len(scenes)
+    and abs(float(data["format"]["duration"]) - sum(dur) / FPS) < 0.01
 )
-assert data["streams"][0]["nb_frames"] == "18000"
+assert data["streams"][0]["nb_frames"] == str(sum(dur))
 assert data["streams"][0]["width"] == 1920 and data["streams"][0]["height"] == 1080
 assert data["streams"][2]["codec_name"] == "mov_text"
 assert data["streams"][1]["codec_name"] == "aac"
@@ -135,4 +136,4 @@ sp.run(
 )
 print("Decoded complete file without errors.")
 
-out.replace(F / "SMITH-construction.mp4")
+out.replace(F / (stem + ".mp4"))

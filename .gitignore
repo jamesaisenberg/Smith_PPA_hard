@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .ruff_cache/
 film/build/
+film/build-example/
+film/build-atlas/
 film/*.mp4
 paper/*.aux
 paper/*.bbl

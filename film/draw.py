@@ -5,7 +5,8 @@ from functools import lru_cache
 from math import atan2, cos, hypot, pi, sin, tau
 
 import cairo
-from timing import F, scenes
+from script import F, scenes
+from chapters import chapters
 
 BG = "0A1321"
 PANEL = "111F32"
@@ -269,23 +270,14 @@ def setup():
 
 
 back = setup()
-themes = [
-    "THE SEARCH PROBLEM",
-    "THE REDUCTION",
-    "THE EIGHT-EDGE PATH",
-    "TWO TAPES",
-    "THE MATCHING PROGRAM",
-    "THE RING CONSTRUCTION",
-    "DECODING AND SCOPE",
-]
 
 
 def common(i, j, p):
-    group = sum(i > z for z in [2, 4, 6, 11, 14, 21])
+    group = chapters[i - 1][0]
     text(66, 49, "SMITH", 23, M, align="l", mono=True)
     text(169, 49, "/", 23, LOW)
-    text(200, 49, themes[group], 20, MUT, align="l", mono=True)
-    text(1534, 49, f"{i:02}   /   25", 21, MUT, align="r", mono=True)
+    text(200, 49, group, 20, MUT, align="l", mono=True)
+    text(1534, 49, f"{i:02}   /   {len(scenes)}", 21, MUT, align="r", mono=True)
     text(63, 110, scenes[i - 1][0], 52, INK, align="l", maxw=1210)
     for k in range(4):
         x = 1336 + 53 * k
@@ -294,7 +286,7 @@ def common(i, j, p):
             box(x, 106, 42 if j > k else 3 + 39 * p, 7, M, 3)
     text(69, 791, scenes[i - 1][1 + j].split("|")[0], 33, INK, align="l", maxw=1410)
     box(68, 831, 1464, 3, GRID, 1)
-    box(68, 831, 1464 * (i - 1 + (j + p) / 4) / 25, 3, M, 1)
+    box(68, 831, 1464 * (i - 1 + (j + p) / 4) / len(scenes), 3, M, 1)
     text(68, 863, "LEAF   /   ODD-DEGREE SMITH", 15, MUT, mono=True, align="l")
     text(1531, 863, "PPA   /   THE TWO-HUB THEOREM", 15, G, mono=True, align="r")
 
@@ -364,14 +356,14 @@ def triple(x, y, idx, p, light=True):
         link(pts[u], pts[v], col, 6)
         if light:
             dot(between(pts[u], pts[v], p), col)
-    for a, b in zip(pts, "PXAB"):
-        node(a, b, G if b == "P" and light else INK if light else LOW, 28)
+    for a, b in zip(pts, "0dab"):
+        node(a, b, G if b == "0" and light else INK if light else LOW, 28)
     label(x, 234, ["before", "after", "third"][idx], col, 22)
     if light:
         tag(
             x,
             659,
-            "2 loops   /   0" if not idx else "1 circuit   /   1",
+            "2 loops   /   0" if not idx else "1 loop   /   1",
             col,
             248,
             53,
@@ -473,57 +465,189 @@ def kfour(x, y, seq, p, color, closed=True):
         node(a, k + 1, INK, 29)
 
 
-def intro(i, j, p):
-    if i in (1, 2):
-        t = [1, 2, 3, 4]
-        t2 = (
-            ([3, 2, 1, 4] if j == 1 else t if j == 0 else [1, 2, 4, 3])
-            if i == 1
-            else [1, 2, 4, 3]
+def plan(j, p):
+    """Repeated view of the four stages, with the active step enlarged."""
+    for k, (x, name) in enumerate(
+        zip(
+            [254, 622, 982, 1348],
+            ["leaf", "change", "marked tour", "pair of tours"],
         )
-        label(402, 228, "supplied tour" if i == 1 else "fix the edge 1 to 2", G, 22)
+    ):
+        tag(x, 226, name, M if k == j else MUT, 287, 58, 25, k == j)
+        if k < 3:
+            arrow((x + 155, 226), (x + 205, 226), LOW, 3)
+    if j == 0:
+        pts = [(275, 481), (533, 380), (800, 481), (1067, 380), (1325, 481)]
+        run(pts, p, M, 7)
+        for k, pt in enumerate(pts):
+            node(
+                pt,
+                ["000", "010", "101", "011", "110"][k],
+                G if not k else M if k == 4 else B,
+                45,
+            )
+        label(275, 586, "known leaf", G)
+        label(1325, 586, "another leaf", M)
+        lane(800, 673, "One neighbor at either end", INK, 960)
+    elif j == 1:
+        for k, x in enumerate((395, 1205)):
+            label(
+                x,
+                335,
+                ["before the public test", "after the public test"][k],
+                G if not k else M,
+            )
+            a, b, d = (x - 150, 506), (x + 134, 436), (x + 134, 586)
+            link(a, (b[0] - 103, b[1]), B, 6)
+            link(a, (d[0] - 103, d[1]), R, 4, 1, True)
+            node(a, "u", G, 42)
+            tag(*b, "real edge", B, 205)
+            tag(*d, "extra choice", R if not k else MUT, 205)
+            if k:
+                cross = between(a, (d[0] - 103, d[1]), 0.58)
+                for dy in (-18, 18):
+                    link(
+                        (cross[0] - 18, cross[1] - dy),
+                        (cross[0] + 18, cross[1] + dy),
+                        R,
+                        6,
+                    )
+            else:
+                dot(between(a, (d[0] - 103, d[1]), clip(1.8 * p)), R, 10)
+        arrow((708, 506), (892, 506), M, 5)
+        note(
+            800,
+            669,
+            "The same assignment passes before the test and fails afterwards.",
+            INK,
+            1270,
+        )
+    elif j == 2:
+        for k, x in enumerate((323, 800, 1277)):
+            pts = [(x - 85, 400), (x + 85, 400), (x - 85, 530), (x + 85, 530)]
+            ink = [M, R, G][k]
+            for u, v in ((0, 1), (2, 3)):
+                path(curve(pts[u], pts[v], 54 if u == 0 else -54), MUT, 4)
+            for u, v in [[(0, 2), (1, 3)], [(0, 1), (2, 3)], [(0, 3), (1, 2)]][k]:
+                link(pts[u], pts[v], ink, 6)
+                dot(between(pts[u], pts[v], p), ink)
+            for pt in pts:
+                circ(pt, 11, INK)
+            label(x, 314, ["before", "after", "third pairing"][k], ink)
+            tag(
+                x,
+                663,
+                ["one loop", "two loops", "one loop"][k],
+                ink,
+                242,
+                54,
+                25,
+            )
+    else:
+        for k, x in enumerate((381, 849)):
+            points = [
+                (
+                    x + (-1 if not k else 1) * 135 * sin(a * pi / 10),
+                    471 - 138 * cos(a * pi / 10),
+                )
+                for a in range(11)
+            ]
+            col = M if k and p > 0.44 else G
+            run(points, p, col, 6)
+            for pt in points:
+                circ(pt, 8, col)
+            node((x, 471), "110" if k and p > 0.44 else "000", col, 56)
+        for y in (333, 609):
+            link((381, y), (849, y), B, 6)
+        arrow((1058, 474), (1170, 474), MUT)
+        label(
+            1332,
+            390,
+            "decoded leaf" if p > 0.44 else "known leaf",
+            M if p > 0.44 else G,
+        )
+        node((1332, 505), "110" if p > 0.44 else "000", M if p > 0.44 else G, 59, True)
+        note(
+            615,
+            683,
+            "One changed half suffices"
+            if p > 0.44
+            else "Two copies of the supplied tour",
+            INK,
+            920,
+        )
+
+
+def colors(j, p):
+    pts = [(136 + 166 * k, 425 + (-77 if k % 2 == 0 else 77)) for k in range(9)]
+    colors = [0, 0, 1, 1, 0, 0, 1, 1, 0] if j < 3 else [0, 0, 1, 1, 0, 2, 1, 0, 0]
+    label(533, 224, "left vertices  /  upper row", G, 21)
+    label(1067, 224, "right vertices  /  lower row", B, 21)
+    for k, (a, b) in enumerate(zip(pts, pts[1:])):
+        if j == 2 and p > k / 8:
+            arrow(a, b, M, 6, 42)
+        else:
+            link(a, b, LOW if j else M, 5)
+    for k, v in enumerate(pts):
+        col = B if k % 2 else G
+        if j == 3 and k == 5:
+            col = M
+        if j >= 1 or k in [2, 3]:
+            node(
+                v,
+                colors[k],
+                col,
+                39,
+                k in ([2, 4] if j == 1 else [5] if j == 3 else []),
+            )
+        else:
+            node(v, "", col, 39)
+        if j == 2 and k not in [0, 8]:
+            note(v[0], v[1] + (74 if k % 2 else -74), "one in, one out", INK, 187)
+    if j == 0:
+        a, b = pts[2], pts[3]
+        link(between(a, b, 0.15), between(a, b, 0.85), M, 8)
+        dot(between(a, b, 0.16 + 0.68 * p), M, 10)
+    if j == 1:
+        run([pts[2], pts[3], pts[4]], p, M, 4, False, False)
+    if j == 3:
+        run([pts[3], pts[4], pts[5]], p, M, 4, False, False)
+    lane(
+        800,
+        669,
+        [
+            "Choose a neighbor by its color",
+            "Each internal vertex sees both colors",
+            "One consistent direction along the entire path",
+            "Color 2 separates the endpoint choices",
+        ][j],
+        INK,
+        1200,
+    )
+
+
+def intro(i, j, p):
+    if i == 1:
+        t = [1, 2, 3, 4]
+        t2 = [3, 2, 1, 4] if j == 1 else t if not j else [1, 2, 4, 3]
+        label(402, 228, "supplied tour", G, 22)
         label(
             1190,
             228,
-            (
-                [
-                    "the same tour",
-                    "reverse and rotate",
-                    "exchange two edges",
-                    "a new solution",
-                ]
-                if i == 1
-                else [
-                    "closing edge removed",
-                    "reverse the suffix",
-                    "one pivot here",
-                    "second closing path",
-                ]
-            )[j],
+            [
+                "the same tour",
+                "reverse and rotate",
+                "exchange two edges",
+                "a genuine solution",
+            ][j],
             M,
             22,
         )
-        kfour(
-            402, 450, t, min(1, p * 1.8) if (i, j) == (1, 0) else 1, G, i == 1 or j == 0
-        )
-        kfour(1190, 450, t if i == 2 and j == 0 else t2, p, M, i == 1 or j == 3)
+        kfour(402, 450, t, min(1, p * 1.8) if not j else 1, G)
+        kfour(1190, 450, t2, p, M)
         arrow((672, 450), (920, 450), MUT)
-        if i == 1:
-            lane(402, 665, "1  2  3  4  1", G)
-            lane(1190, 665, "  ".join(map(str, t2 + [t2[0]])), M)
-        else:
-            lane(
-                402,
-                665,
-                ["K₄   ·   all degrees 3", "1  2  3  4", "3 − 1 − 1 = 1", "leaf  1"][j],
-                G,
-            )
-            lane(
-                1190,
-                665,
-                ["1  2  3  4", "1  2  4  3", "odd  ↔  closing", "leaf  2"][j],
-                M,
-            )
+        lane(402, 665, "1  2  3  4  1", G)
+        lane(1190, 665, "  ".join(map(str, t2 + [t2[0]])), M)
     if i == 3:
         label(410, 224, "two proposals per name", MUT)
         label(1175, 224, "confirmed neighbors", M)
@@ -569,43 +693,7 @@ def intro(i, j, p):
         )
         note(1180, 659, "Other names are isolated", MUT)
     if i == 4:
-        for k, (x, title, desc) in enumerate(
-            [
-                (300, "LEAF", "two circuits"),
-                (800, "SMITH", "graph + tour"),
-                (1300, "LEAF", "a new answer"),
-            ]
-        ):
-            label(x, 243, title, M if k != 1 else G, 24)
-            note(x, 649, desc, INK)
-        z = [(183, 461), (265, 372), (353, 465), (426, 388)]
-        run(z, p, M)
-        for k, v in enumerate(z):
-            node(v, k, M if k in (0, 3) else B, 23)
-        left = [
-            (715, 366),
-            (643, 346),
-            (589, 391),
-            (579, 457),
-            (602, 515),
-            (653, 537),
-            (715, 515),
-        ]
-        right = [(1600 - x, y) for x, y in left]
-        tour = left + right[::-1] + left[:1]
-        run(tour, p, G)
-        for v in tour[:-1]:
-            circ(v, 7, G)
-        if j >= 2:
-            for half in [left, right]:
-                node(half[0], "h", G, 22)
-                node(half[-1], "s", G, 22)
-        for x in [460, 1016]:
-            arrow((x, 450), (x + 115, 450), MUT, 4)
-        node((1300, 450), "3", M, 59, True)
-        note(800, 592, "schematic", MUT)
-        if j == 3:
-            note(800, 700, "Only the two hubs may have degree above 3", G, 800)
+        colors(j, p)
 
 
 def subpath(y, p, focus=(), reveal=True):
@@ -745,7 +833,7 @@ def logic(i, j, p):
             G,
         )
     if i == 9:
-        label(800, 236, "one incidence   /   two tapes", MUT)
+        label(800, 236, "one fixed assignment   /   two records", MUT)
         for k, (y, col, s) in enumerate([(373, G, "LEFT"), (498, B, "RIGHT")]):
             text(175, y, s, 27, col, align="l")
             tt = data["nodes"][4 + k]["record"]
@@ -759,14 +847,14 @@ def logic(i, j, p):
                 )
                 x = 392 + 58 * z
                 box(x - 23, y - 31, 46, 62, col, 7, 0.22 if show else 0.045)
-                text(x, y, bit if show else "0", 29, col if show else LOW, mono=True)
+                text(x, y, bit, 29, col if show else MUT, mono=True)
         note(
             800,
             626,
             [
-                "left → right",
-                "check prefix   /   write   /   check zero tail",
-                "right → left",
+                "Keep the bits still. Change which equations we check.",
+                "Check the prefix, the current equation and the remaining zeros.",
+                "Both descriptions specify the same short edge.",
                 "evaluate every test on the same bits",
             ][j],
             M,
@@ -817,34 +905,6 @@ def logic(i, j, p):
             600,
         )
         note(796, 682, "Truth values when the guard holds", MUT, 920)
-    if i == 11:
-        label(800, 232, "a leaf assignment   /   layer 3", MUT)
-        for k, code in enumerate(["0000", "1000", "1100", "1110", "1111"]):
-            x = 236 + k * 284
-            if k < 2:
-                run([(x, 426), (x + 284, 426)], p, [M, B][k], 7)
-            tag(x, 426, code, G if k == 2 else INK if k < 2 else LOW, 144, 71, 28, True)
-            note(x, 343, "layer " + str(k + 1), MUT)
-        if j >= 2:
-            link((804, 465), (804, 571), G, 6)
-            node((804, 585), "M", G, 29, True)
-        note(
-            800,
-            679,
-            [
-                "Tag = 1   ·   first four clock bits shown",
-                "The clock edge into layer 3 is present",
-                "The next clock edge is absent. The mark is present.",
-                "Two clock colors   +   one color for data and marks",
-            ][j],
-            INK,
-            1300,
-        )
-    if i == 12:
-        for k in range(3):
-            triple(300 + 500 * k, 446, k, p, k < j or j >= 2)
-        if j == 0:
-            tag(800, 660, "gray paths fixed outside", G, 480, 54, 26)
 
 
 def frame(i, j, p):
@@ -858,17 +918,9 @@ def frame(i, j, p):
     c.set_line_join(cairo.LINE_JOIN_ROUND)
     common(i, j, p)
     c.save()
-    (
-        intro
-        if i <= 4
-        else records
-        if i <= 7
-        else logic
-        if i <= 12
-        else physical
-        if i <= 19
-        else close
-    )(i, j, smooth(p))
+    from keys import diagram
+
+    diagram(i, j, smooth(clip((p - 0.025) / 0.89)))
     c.restore()
     return surface
 
@@ -913,7 +965,7 @@ def physical(i, j, p):
             lane(800, 650, z, M, 1180)
     if i in (15, 17, 18):
         n = 10
-        k = [1, 3, 5, 7][j]
+        k = 5 if i == 15 else [1, 3, 5, 7][j]
         gap = i == 17 and j > 0 or i == 15 and j == 3 or i == 18 and j == 3
         phase = int(p > 0.5)
         edges = [
@@ -928,39 +980,111 @@ def physical(i, j, p):
             10,
             (0, k) if gap else (),
             edges if i != 15 or j == 3 else (),
-            True,
-            (0, k) if gap else (0,),
+            i != 15,
+            (0, k) if gap else (0,) if i == 18 else (),
         )
-        if gap:
-            link(pts[0], pts[k], G, 3, 1, True)
+        if gap and i != 15:
+            for v in [pts[0], pts[k]]:
+                circ(v, 35, G, 0.45, 3)
         if i == 15:
+            # Use the exact fixed wiring of the ten-position example. The
+            # redirection is between the external ends, not two ring vertices.
+            example = data["ring"]
+            sockets = around(423, 450, 211, 10)
+            tips = around(423, 450, 259, 10)
+            names = around(423, 450, 275, 10)
+            for a, b in example["wires"]:
+                if b < 10:
+                    link(sockets[a], sockets[b], MUT, 4)
+                else:
+                    if not gap or a not in (0, k):
+                        link(sockets[a], tips[a], MUT, 3)
+                    else:
+                        link(sockets[a], tips[a], R, 2, 0.72, True)
+                    text(
+                        *names[a],
+                        "t" + str(b - 10),
+                        22,
+                        G if gap and a in (0, k) else MUT,
+                        mono=True,
+                    )
+            if gap:
+                route = [
+                    (440 + 335 * sin(pi * step / 40), 450 - 275 * cos(pi * step / 40))
+                    for step in range(41)
+                ]
+                path(route, G, 3, 1, True)
+                run(route, p, G, 3, False, False)
+            row = 2 if j == 1 else 1 + min(3, int(p * 4))
             if j in (1, 2):
-                cut = 2 + 2 * min(3, int(p * 4))
-                link(pts[0], pts[cut], M, 5)
-                link(pts[1], pts[9], B, 4)
+                cut = 2 * row
+                link(pts[1], pts[9], M, 5)
+                link(pts[0], pts[cut], BG, 11)
+                link(pts[0], pts[cut], M, 6)
                 for k0 in [*range(2, cut, 2), *range(cut + 1, 9, 2)]:
-                    link(pts[k0], pts[k0 + 1], M, 6)
-            label(1125, 267, "a four-command example", MUT)
+                    link(pts[k0], pts[k0 + 1], M, 7)
+                dot(between(pts[0], pts[cut], p if j == 1 else (p * 4) % 1), G, 8)
+            for m, pt in enumerate(pts):
+                node(pt, m, G if gap and m in (0, k) else INK, 23, gap and m in (0, k))
+            label(1148, 247, "four commands  /  ten positions", MUT)
             lane(
-                1125,
-                393,
-                ["N = 2L + 2", "split at a socket", "move the boundary", "two gaps"][j],
-                G,
-                690,
-            )
-            lane(
-                1125,
-                489,
+                1148,
+                351,
                 [
-                    "4 → 10 positions",
-                    "pass or perform",
-                    "one command at a time",
-                    "j = 2k + 1",
+                    "N = 2L + 2",
+                    "Auxiliary row 2",
+                    "Auxiliary row " + str(row),
+                    "Gaps at 0 and 5",
                 ][j],
-                M,
-                660,
+                G,
+                681,
             )
-            note(1125, 632, "Root schematic   /   wires suppressed", MUT, 700)
+            if j == 0:
+                for m, cmd in enumerate(example["commands"]):
+                    tag(
+                        915 + 156 * m,
+                        480,
+                        "(%d, %d)" % tuple(cmd),
+                        B,
+                        132,
+                        57,
+                        26,
+                        m == min(int(p * 4), 3),
+                    )
+                note(1148, 595, "Fixed wires in gray", MUT, 660)
+            elif j == 1:
+                lane(1148, 475, "(0, 4)    (1, 9)", M, 644)
+                note(1148, 572, "The remaining sockets pair consecutively.", INK, 660)
+            else:
+                counts = example["results"][0]["counts"]
+                for m, nc in enumerate(counts):
+                    note(909 + 118 * m, 447, "W" + str(m), MUT, 72)
+                    tag(
+                        909 + 118 * m,
+                        512,
+                        str(nc),
+                        M if nc == 1 else B,
+                        85,
+                        57,
+                        26,
+                        m == row if j == 2 else m in [2, 3],
+                    )
+                note(
+                    1148,
+                    592,
+                    "Loop counts with consecutive exterior pairs",
+                    MUT,
+                    654,
+                )
+                note(
+                    1148,
+                    658,
+                    "Only W3 gives a single loop."
+                    if j == 2
+                    else "2 loops → 1 loop   ·   The gap passes.",
+                    M,
+                    660,
+                )
         if i == 17:
             label(1120, 241, "ordinary ring", MUT)
             lane(
@@ -976,18 +1100,17 @@ def physical(i, j, p):
                     "read edge (0,1)",
                     "two edges at the hole",
                     "even intervals",
-                    "a public change",
+                    "a possible comparison",
                 ][j],
                 M,
                 695,
             )
             note(1120, 608, "Green edges kept   /   gray edges omitted", MUT, 694)
         if i == 18:
+            line = curve(pts[0], (850, 433), 102)
+            path(line, G if j != 3 else R, 4, 1, j == 3)
+            node(pts[0], 0, G if j == 3 else INK, 23, j == 3)
             node((850, 433), "j", G, 27)
-            if j != 3:
-                link(pts[0], (850, 433), G, 5)
-            else:
-                link(pts[0], (850, 433), R, 3, 1, True)
             if j == 0:
                 lane(1170, 429, "private marker", G)
             if j in (1, 2):
@@ -997,7 +1120,7 @@ def physical(i, j, p):
                     six(1018, 603, 420, phase, p)
             if j == 3:
                 lane(1195, 430, "entry omitted", R)
-            note(420, 708, "child ring   /   schematic", MUT)
+            note(858, 699, "child ring   /   schematic", MUT)
     if i == 16:
         a, b, pa, pb, s, h = (
             (214, 506),
@@ -1013,6 +1136,9 @@ def physical(i, j, p):
                 link(h, v, MUT, 4)
         if j < 1:
             link(a, b, MUT, 3, 1, True)
+            link((266, 269), s, B, 5)
+            node((266, 269), 0, B, 32)
+            label(338, 353, "entry to main ring", B, 19)
         else:
             path([a, pa, pb, b], MUT, 5)
             if j >= 2:
@@ -1030,7 +1156,7 @@ def physical(i, j, p):
             810,
             675,
             [
-                "each wire has two owners",
+                "h is the hub   ·   s is the start",
                 "two new vertices per wire",
                 "h uses precisely two edges",
                 "a is the hole",
@@ -1058,7 +1184,7 @@ def physical(i, j, p):
         note(
             800,
             653,
-            "Connectivity for each prefix, including the initial state",
+            "Number of loops after each command, starting with the initial state",
             MUT,
             970,
         )
@@ -1076,6 +1202,34 @@ def physical(i, j, p):
 
 
 def chord(j, p):
+    if j == 0:
+        label(800, 233, "The ordinary write fails at the selector", G, 23)
+        lane(800, 314, "T = 1,   x = 0", INK, 900)
+        step = min(6, int(p * 7))
+        for value, y in enumerate((439, 545)):
+            lane(288, y, "A = " + str(value), M, 282)
+            for m in range(7):
+                count = 2 if not value and m == 1 else 1
+                tag(
+                    510 + m * 148,
+                    y,
+                    str(count),
+                    R if count > 1 else B,
+                    105,
+                    65,
+                    32,
+                    step == m or count > 1,
+                )
+                if not value:
+                    note(510 + m * 148, y - 59, "start" if not m else str(m), MUT, 113)
+        note(
+            800,
+            665,
+            "Loop counts after each command   ·   A second loop exposes a change",
+            INK,
+            1366,
+        )
+        return
     at = 9 if j == 2 else min(29, int(30 * p))
     d = data["cases"][at]
     k = d["hole"]
@@ -1093,7 +1247,7 @@ def chord(j, p):
         False,
         6,
     )
-    if j == 0 or j == 1 or not d["omit"]:
+    if j == 1 or not d["omit"]:
         link(pts[19], pts[25], G, 6)
     else:
         link(pts[19], pts[25], G, 3, 1, True)
@@ -1105,8 +1259,8 @@ def chord(j, p):
         node(xy, r, G if r != k or not active else R, 18, True)
     label(1150, 237, "58-position base ring", G, 24)
     if not active:
-        lane(1150, 350, ["T = 1,   x = 0", "chord 19 — 25"][j], M, 600)
-        lane(1150, 463, ["A = 0   or   A = 1", "phase " + str(int(p > 0.5))][j], INK)
+        lane(1150, 350, "chord 19 — 25", M, 600)
+        lane(1150, 463, "phase " + str(int(p > 0.5)), INK)
         note(1150, 594, "Permanent pairs omitted for clarity", MUT, 700)
     elif j == 2:
         table(
@@ -1180,7 +1334,35 @@ def close(i, j, p):
                 4,
                 1 if k < 323 * p else 0.23,
             )
-        note(800, 635, "public root position   " + format(data["public"], ","), G, 850)
+        if j in (1, 3):
+            box(243, 268, 29, 32, G, 4, 1, 3)
+            path([(258, 267), (258, 231), (358, 231)], G, 3)
+            text(374, 231, "name bit = " + raw[1], 22, G, align="l")
+            box(
+                212 + 31 * (data["left"] % 38),
+                268 + 36 * (data["left"] // 38),
+                29,
+                32,
+                B,
+                4,
+                1,
+                3,
+            )
+            note(
+                800,
+                635,
+                "Gold frame   /   name bit     ·     Blue frame   /   x",
+                INK,
+                1023,
+            )
+        else:
+            note(
+                800,
+                635,
+                "public root position   " + format(data["public"], ","),
+                G,
+                850,
+            )
         lane(
             800,
             700,
@@ -1222,7 +1404,7 @@ def close(i, j, p):
         label(
             800,
             365,
-            ["two copies", "cut size = 2", "restore the marks", "ordered pair"][j],
+            ["two halves", "cut size = 2", "restore the marks", "ordered pair"][j],
             B,
             23,
         )
@@ -1274,33 +1456,61 @@ def close(i, j, p):
             [0, 1, 0, 2][j],
         )
     if i == 25:
-        labels = ["LEAF", "SMITH", "a LEAF answer"]
+        if j in (1, 2):
+            label(395, 225, "fix the edge 1 to 2", G)
+            label(
+                1190,
+                225,
+                "rotate at vertex 2" if j == 1 else "a second closing path",
+                M,
+            )
+            kfour(395, 450, [1, 2, 3, 4], 1, G, False)
+            kfour(1190, 450, [1, 2, 4, 3], p, M, j == 2)
+            arrow((644, 450), (950, 450), MUT)
+            lane(395, 666, "1  2  3  4" if j == 1 else "3 − 1 − 1 = 1 move", G)
+            lane(1190, 666, "1  2  4  3" if j == 1 else "odd  ↔  closing", M)
+            note(800, 290, "Thomason’s rotations", MUT, 445)
+            if j == 2:
+                text(800, 529, "degree − previous − start", 24, G, maxw=440)
+            note(800, 601, "Papadimitriou’s PPA argument", MUT, 455)
+            return
         for k, x in enumerate([310, 800, 1290]):
-            tag(x, 335, labels[k], (G, M, B)[k], 325, 100, 34, True)
+            tag(
+                x,
+                335,
+                ["LEAF", "SMITH", "a LEAF answer"][k],
+                (G, M, B)[k],
+                325,
+                100,
+                34,
+                True,
+            )
             if k < 2:
                 run([(x + 164, 335), (x + 324, 335)], p, MUT, 5)
         lane(
             800,
             505,
-            [
-                "Every valid alternative must decode",
-                "Lean theorem   /   Python instance",
-                "Odd-degree SMITH is PPA-complete",
-                "What if every degree is three?",
-            ][j],
-            M if j != 3 else G,
+            "Every valid alternative must decode"
+            if not j
+            else "Odd-degree SMITH is PPA-complete",
+            M if not j else G,
             1300,
         )
         note(
             800,
-            603,
-            [
-                "Two adjacent hubs of equal odd degree",
-                "All input circuits   /   two constant circuits",
-                "Lean verifies hardness. The article includes membership.",
-                "This construction leaves cubic SMITH open.",
-            ][j],
+            600,
+            "Two adjacent hubs of equal odd degree"
+            if not j
+            else "Is cubic SMITH PPA-complete?",
             INK,
             1280,
         )
-        note(800, 687, "SmithOdd.TwoHubs.all_instances_and_all_tours", MUT, 1120)
+        note(
+            800,
+            689,
+            "SmithOdd.TwoHubs.all_instances_and_all_tours"
+            if not j
+            else "Membership by rotations    ·    Hardness by the two-hub reduction",
+            MUT,
+            1260,
+        )

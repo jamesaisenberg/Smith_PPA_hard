@@ -85,22 +85,6 @@ theorem hasWitness_iff (x : Instance) :
     rw [he]
     exact hp
 
-/-- The directed analogue of the PPA-hardness statement. -/
-def HardnessGoal : Prop := SearchHard @PPAD encSMITH SMITH_odd
-
-/-- Frontier supplies the PPAD-complete source and hardness transfer.
-The full graph construction and both polynomial-time bounds belong in h. -/
-theorem SMITH_odd_ppadHard_of_reduction
-    (h : SearchReducible encEndOfLine encSMITH EndOfLine SMITH_odd) :
-    SearchHard @PPAD encSMITH SMITH_odd :=
-  EndOfLine_searchComplete.2.trans h
-
-/-- Hardness is equivalent to a reduction from circuit EndOfLine. -/
-theorem hardness_iff_endOfLine_reduces :
-    HardnessGoal ↔ SearchReducible encEndOfLine encSMITH EndOfLine SMITH_odd :=
-  ⟨fun h => h encEndOfLine EndOfLine EndOfLine_searchComplete.1,
-    SMITH_odd_ppadHard_of_reduction⟩
-
 /-- It suffices to prove existence of a second tour on the image of the
 reduction. This avoids using the full parity theorem as a premise. -/
 theorem reduction_of_maps {α : Type} {enc : α ↪ List Bool}

@@ -26,7 +26,7 @@ lake env leanchecker --verbose SmithOdd
 
 * [Problem](SmithOdd/Problem.lean) defines the finite graph promise, `IsTour`, `tourEdges`, `Another` and the bit-witness relation `SMITH_odd`. An instance contains a tour and a proof of odd degrees. The proof carries no input bits.
 * [LeafSource](SmithOdd/LeafSource.lean) uses CSLib Frontier's `Leaf`. An even degree at zero makes zero itself an answer. Otherwise zero is the given leaf and an answer is any other leaf.
-* [PPAHardness](SmithOdd/PPAHardness.lean) supplies `SmithOdd.SMITH_odd_ppaHard` and `SmithOdd.SMITH_odd_list_ppaHard` via Frontier's `Leaf_searchComplete`. The letter sequence `PPAD` in earlier interface lemmas in Problem refers to a separate weaker goal.
+* [PPAHardness](SmithOdd/PPAHardness.lean) supplies `SmithOdd.SMITH_odd_ppaHard` and `SmithOdd.SMITH_odd_list_ppaHard` via Frontier's `Leaf_searchComplete`.
 * [TwoHubs](SmithOdd/TwoHubs.lean) strengthens the output type. `Shape` quantifies over adjacent vertices of equal degree, allowing both to be cubic. The original `Instance` supplies oddness. Both `ppaHard` and `list_ppaHard` retain the unrestricted solution relation.
 * [ColoredCube](ColoredCube.md) documents the port of the upstream definitions and exact proposition, the independent proof of that proposition and the source comparison. For the graph theorem alone, build `SmithOdd.TwoHubs`.
 

@@ -4,9 +4,8 @@ public import SmithOdd.Problem
 public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Plain
 
 /-!
-The source for the undirected construction. The directed variant `HardnessGoal`
-concerns PPAD. Here `PPAHardnessGoal` uses PPA and exactly the same
-encoding and SMITH relation. The normalization is a search reduction on
+Circuit LEAF is the source for the PPA-hardness proof.
+The normalization is a search reduction on
 every Frontier circuit input, including malformed codes and width zero.
 -/
 @[expose] public section

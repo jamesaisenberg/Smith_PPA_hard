@@ -1,0 +1,5 @@
+Matched normalization on 8 inputs and neighbor, odd and recovery values on 25 names.
+Matched 3452 complete lookup outputs (3324 distinct records within their cases and sides).
+Matched 6075 wire pairs across 63 direction lists using both release tables.
+Matched 435 of these pairs with the packed release selector on lengths 0 through 5.
+Matched all 24 K4 presentations, including 16 accepted alternatives and 8 rotations or reversals.

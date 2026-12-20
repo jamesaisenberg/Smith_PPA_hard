@@ -6,26 +6,30 @@ The reduction from circuit LEAF outputs two adjacent vertices of equal odd degre
 
 [Read the article](paper/smith.pdf) · [Browse the Lean statement](lean/SmithOdd/TwoHubs.lean) · [Explore the construction](explorer/index.html) · [Read the narrated walkthrough](film/Transcript.md)
 
+[Public explorer](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Proof film](https://jamesaisenberg.github.io/Smith_PPA_hard/#film) · [Worked example](https://jamesaisenberg.github.io/Smith_PPA_hard/#worked-example) · [Full graph film](https://jamesaisenberg.github.io/Smith_PPA_hard/#full-graph) · [Graph map](https://jamesaisenberg.github.io/Smith_PPA_hard/graph.html)
+
 ## Start with one edge
 
 Download [index.html](explorer/index.html) and open it locally. It works offline. GitHub's file viewer displays its source. Start at positions 4 and 5, then try a leaf in **Selector**. Under **Four ends**, compare the exteriors in the ten-position ring. In **Storage**, display the wires and move through all 30 holes. **Decode** lets you inspect both halves of all four tours. **Rotation** explains membership on four vertices.
 
+Two short companion films follow [a worked example](film/Worked-example.md) and [the entire output graph](film/Full-graph.md). The [full graph guide](film/atlas/README.md) explains how to generate the edge list, tours, zoomable maps and size estimates.
+
 The one-bit circuits always propose 1 and 0, so the only edge joins 0 to 1. Seven internal vertices make eight incidences. On the completed tapes there is one public change per leaf. A marked tour chooses a gap realizing this change. The final two-edge cut gives ordered pairs of marked tours. We supply `00`. All three possible answers `01`, `10` and `11` reveal leaf 1.
 
-| Article | What to compare | Lean entry points in [SmithOdd](lean/SmithOdd) | Explorer | Film chapters |
+| Article | What to compare | Lean entry points in [SmithOdd](lean/SmithOdd) | Explorer | Main film chapters |
 |---|---|---|---|---|
-| 1 | Edge sets, odd degrees, zero as an answer | [Problem](lean/SmithOdd/Problem.lean), [LeafSource](lean/SmithOdd/LeafSource.lean) | Rotation | 1–4 |
-| 2–3 | [Records and predicates](python/records.py) | [LeafTables](lean/SmithOdd/LeafTables.lean), [LeafSteps](lean/SmithOdd/LeafSteps.lean), [Example](lean/Example.lean) | Incidence, Selector | 5–10 |
-| 3.1 | [Colored-cube lemma](lean/ColoredCube.md) | [CubeCorrespondence](lean/SmithOdd/CubeCorrespondence.lean) | Selector gives the marks | 11 |
-| 4–6 | [Wiring and visits](python/construction.py) | [HubGraph](lean/SmithOdd/HubGraph.lean), [RingExit](lean/SmithOdd/RingExit.lean), [MixedPlan](lean/SmithOdd/MixedPlan.lean) | Four ends | 12–17 |
-| 7–8 | [Read and chord checks](python/tables.py) | [LeafRegular](lean/SmithOdd/LeafRegular.lean), [SelectorJoint](lean/SmithOdd/SelectorJoint.lean), [ReadChain](lean/SmithOdd/ReadChain.lean) | Four ends, Storage | 18–21 |
-| 9 | [Tour verification](python/full_check.py) and doubling | [DoubleTour](lean/SmithOdd/DoubleTour.lean), [PPAHardness](lean/SmithOdd/PPAHardness.lean), [TwoHubs](lean/SmithOdd/TwoHubs.lean) | Decode | 22–25 |
-| 10 | Thomason's rotation argument for membership | Mathematical proof in the article | Rotation | 2, 25 |
+| 1 | Edge sets, odd degrees, zero as an answer | [Problem](lean/SmithOdd/Problem.lean), [LeafSource](lean/SmithOdd/LeafSource.lean) | Rotation | 1–3 |
+| 2–3 | [Records and predicates](python/records.py) | [LeafTables](lean/SmithOdd/LeafTables.lean), [LeafSteps](lean/SmithOdd/LeafSteps.lean), [Example](lean/Example.lean) | Incidence, Selector | 9–16 |
+| 3.1 | [Colored-cube lemma](lean/ColoredCube.md) | [CubeCorrespondence](lean/SmithOdd/CubeCorrespondence.lean) | Selector gives the marks | See article |
+| 4–6 | [Wiring and visits](python/construction.py) | [HubGraph](lean/SmithOdd/HubGraph.lean), [RingExit](lean/SmithOdd/RingExit.lean), [MixedPlan](lean/SmithOdd/MixedPlan.lean) | Four ends | 6, 17–21 |
+| 7–8 | [Read and chord checks](python/tables.py) | [LeafRegular](lean/SmithOdd/LeafRegular.lean), [SelectorJoint](lean/SmithOdd/SelectorJoint.lean), [ReadChain](lean/SmithOdd/ReadChain.lean) | Four ends, Storage | 22–26 |
+| 9 | [Tour verification](python/full_check.py) and doubling | [DoubleTour](lean/SmithOdd/DoubleTour.lean), [PPAHardness](lean/SmithOdd/PPAHardness.lean), [TwoHubs](lean/SmithOdd/TwoHubs.lean) | Decode | 4–5, 27–29 |
+| 10 | Thomason's rotation argument for membership | Mathematical proof in the article | Rotation | 2 |
 
 ## What has been verified
 
 * **Lean 4** proves uniform polynomial-time hardness, including normalization for all circuit inputs, the output promise, existence of an alternative in each output graph and decoding for every alternative. It also proves the [colored-cube correspondence](lean/ColoredCube.md) with Hajiaghayi's statement. The graph proof has no dependency on that lemma.
-* **The article** gives a self-contained construction, the marked-tour bijection and the classical membership proof. Membership on arbitrary odd-degree instances and exact tour counts are outside the main Lean statement. PPAD-hardness also follows from the subdivision argument in Section 1.4.
+* **The article** gives a self-contained construction, the marked-tour bijection and the classical membership proof. Membership on arbitrary odd-degree instances and exact tour counts are outside the main Lean statement.
 * **Python** chooses specific lookup circuits. Their measured sizes, the implementation and the illustrations are checked examples. There is no verified code extraction claim. The full example has **68,046,004 vertices and 119,080,180 edges**. Test the local pieces first.
 
 ## Reproduce the results
@@ -34,6 +38,7 @@ From the repository root, with Python 3.10+ and assertions enabled, run the ligh
 
 ```sh
 python3 -B python/check.py
+python3 -B paper/check.py
 python3 -B checks/agreement.py
 ```
 
@@ -43,6 +48,9 @@ python3 -B checks/agreement.py
 | PDF and single-file pdfLaTeX ZIP | [Paper guide](paper/README.md) and `sh paper/build.sh` |
 | Rebuild the shared data and offline page | `python3 -B python/example.py` then `python3 -B explorer/build.py` |
 | Verify the large streamed graph and all six tours | [Python guide](python/README.md) and `python3 -B python/full_check.py` |
-| Narration, diagrams, captions and 20-minute MP4 | [Rendering instructions](film/README.md) |
+| Read the Lean theorem and recursively inspect its definitions | [Statement guide](supplements/smith-statement/smith-statement.pdf) and [companion checks](supplements/smith-statement/README.md) |
+| Compare Lean and Python on shared test inputs | [Comparison scope](supplements/smith-test-audit/README.md) and `python3 -B supplements/smith-test-audit/compare.py` |
+| Reproduce the public site | [Pages build and browser tests](pages/README.md) |
+| Three narrated films, diagrams and captions | [Rendering instructions](film/README.md) |
 
-The [verification notes](checks/README.md) explain the checks, reviews and limitations. The [shared data](checks/example.json) record the concrete circuits' output sizes, records, ring examples, tapes and component counts. Generated graph streams, dependency caches, speech models and the rendered movie are excluded from Git.
+The [verification notes](checks/README.md) explain the checks, reviews and limitations. The [shared data](checks/example.json) record the concrete circuits' output sizes, records, ring examples, tapes and component counts. Generated graph streams, dependency caches and speech models stay local. The rendered movies are on the Pages branch.

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the full SMITH graph</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#07111e;--panel:#101f32;--fg:#f1f6fc;--light:#a6bdd4;--sub:#293e54;--green:#56edcc;--gold:#ffcf6c;--blue:#a1b8ff;--red:#ff9a8d}
+body{margin:auto;max-width:1800px;background:var(--bg);color:var(--fg);font:16px/1.45 Lato,system-ui,sans-serif;padding:clamp(12px,2.6vw,42px)}
+h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(27px,3.4vw,48px);line-height:1.16;letter-spacing:-.035em}h2{font-size:21px}h3{font-size:17px}
+small,.meta{color:var(--light);font-size:14px}.kicker{letter-spacing:.14em;color:var(--green);font:bold 13px monospace;text-transform:uppercase;margin-bottom:12px}
+header,nav,.row,.badges{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:15px}nav{margin:10px 0 16px}small b{color:var(--fg)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,31%);gap:16px}
+section,aside,details{border:1px solid var(--sub);border-radius:15px;min-width:0;background:var(--panel)}
+aside,details{padding:19px}section{overflow:hidden;display:flex;flex-direction:column}.row{padding:12px 14px}button,input,select{font:inherit;color:inherit;cursor:pointer;border-radius:8px;background:#172b42;border:1px solid #3c5671;padding:8px 12px;min-width:0}
+button:hover,button:focus-visible,select:hover{border-color:var(--green)}button[aria-pressed=true],.go{color:var(--bg);background:var(--green);border-color:var(--green);font-weight:700}
+button:disabled{opacity:.55;cursor:wait}input{cursor:text;width:100%;flex:1;font:16px monospace;background:var(--bg)}
+.badges{gap:23px}.big{font:600 clamp(18px,1.9vw,28px) monospace;color:var(--fg);display:block}.small{font-size:14px}#canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block;background:var(--bg)}
+#canvas:active{cursor:grabbing}#stage{position:relative;min-height:390px;flex:1}#box{position:absolute;inset:0}
+#hint{background:var(--bg);padding:13px 19px 19px;color:var(--light);min-height:83px}#hint b{color:var(--gold)}
+#factor{color:var(--light);margin-left:auto;font-variant-numeric:tabular-nums}
+#id{font:600 26px monospace;color:var(--gold);margin:12px 0 3px}#role{font-size:16px;color:var(--light)}
+#links button{display:flex;width:100%;margin:7px 0;justify-content:space-between;align-items:center;gap:6px;text-align:left}
+#links b{font:600 16px monospace}i{font-style:normal}.m{color:var(--green)}.g{color:var(--gold)}.r{color:var(--red)}.b{color:var(--blue)}
+#links i{font-size:13px} form{display:flex;gap:7px} #local{display:block;width:100%;height:auto;margin:14px 0 6px}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:13px;color:var(--light)}.key i:before{content:'● ';font-size:13px}
+#progress{font-size:13px;color:var(--light);min-height:22px;padding:7px 0}summary{font-size:19px;font-weight:700;cursor:pointer}
+details{margin-top:14px}details p{max-width:78ch;margin:.85rem 0;color:#c8d6e9}.scroll{overflow:auto}
+table{border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;width:min(100%,880px);white-space:nowrap}td,th{padding:7px 13px;border-bottom:1px solid var(--sub)}th{color:var(--green)}
+a{color:var(--green)}.ringrow select{flex:1;max-width:100%}.ringrow{display:flex;gap:8px;align-items:center;margin-top:12px}
+@media(max-width:940px){main{grid-template-columns:1fr}#stage{min-height:clamp(242px,54vw,490px)}#local{max-width:410px;margin:auto}#links button{font-size:15px}nav button{padding:7px 9px}aside{padding:14px}.row{gap:6px;padding:9px}.row button{padding:6px 9px}}
+</style></head>
+<body>
+<header><div><div class=kicker>LEAF &nbsp; / &nbsp; One-bit input</div><h1>Inside the full SMITH graph</h1>
+<div class=meta>Two constant proposals. One confirmed edge. Every output edge is plotted.</div></div>
+<div class=badges><small><b class=big>68,046,004</b> vertices</small><small><b class=big>119,080,180</b> edges</small></div></header>
+<nav aria-label="Guided views" id="stops"></nav>
+<main>
+<section><div class=row><button id=map aria-pressed=true>Graph</button><button id=matrix aria-pressed=false>Matrix</button>
+<span id=factor>1×</span><button id=out aria-label="Zoom out">−</button><button id=in aria-label="Zoom in">+</button><button id=fit>Fit</button></div>
+<div id=stage><div id=box><canvas id=canvas aria-label="Pan and zoom the graph. Select a ring or use the vertex inspector."></canvas></div></div>
+<div id=hint></div>
+<div class=row><div class=key id=legend><i class=g>Main ring</i><i class=m>Storage rings</i><i class=b>Hub spokes</i></div><small id=help>Drag to pan · scroll to zoom · click a ring</small></div>
+</section>
+<aside><h2>Inspect a vertex</h2>
+<form id=search><input id=number aria-label="Vertex number from zero to 68046003" inputmode=numeric value="84141"><button class=go>Go</button></form>
+<div id=progress role=status>Loading the local wire index…</div>
+<div id=id></div><div id=role></div>
+<svg id=local viewBox="0 0 360 178" role=img aria-label="Exact incident edges"></svg>
+<div class=key><i class=m>Both tours</i><i class=g>00 only</i><i class=b>01 only</i><i style="color:#a6bdd4">Neither</i></div>
+<div id=links></div><div class=meta id=explain></div>
+<div class=ringrow><select id=ring aria-label="Storage bit"></select><button id=switch>Other half</button></div>
+</aside></main>
+<details><summary>Why does a single input edge grow so large?</summary>
+<p>The two records take 29 bits. Checking which names and colors are valid adds 291 logic gate values and three controls. Each of the resulting 323 bits gets a private step. One public step makes 324 steps. Each step checks much of the tape again. The graph has 202,122 small blocks and 5,995,080 commands. Only 10,342 commands handle the main operations.</p>
+<p>Each half contains 11,990,162 main ring vertices, 5,021,662 storage positions, 17,011,176 inserted wire vertices, one start and one hub. Joining two halves doubles that sum.</p>
+<p><b>Why quadratic?</b> Before a write, the program checks that earlier positions are correct and later ones are still zero. A list of f writes therefore contributes f(f − 1) such checks. The two lists here have lengths 201 and 119, giving 54,242 checks before including the conditions common to every step. In general the lengths sum to p − 3. With bounded work per check, this layout costs Θ(p²) vertices and edges.</p>
+<p>For n-bit names and g gates in the two proposal circuits, the record fields occupy 10n + 19 bits. Each lookup uses a constant number of proposal evaluations plus O(n) extra logic. Including the three controls, p = O(n + g). Thus O((n + g)²) vertices suffice even though there are 2ⁿ possible names.</p>
+<div class=scroll><table><thead><tr><th>Name bits</th><th>Tape bits p</th><th>Commands</th><th>Vertices</th><th>Vertices / p²</th></tr></thead><tbody id=sizes></tbody></table></div>
+<p>These are exact counts from the program layout with both constant suggestions padded on the left by zeros. Only the first row was rendered in full. The factor near 650 describes this family of inputs.</p></details>
+<details><summary>How to read the drawing and check a tour</summary>
+<p>In this layout each half has its own circular main ring. The 323 small circles inside are the storage rings. The blue band between them holds pairs of inserted vertices. Its location is a drawing convention. A line crossing is a vertex only when the graph specifies one. Segments with identical screen endpoints are added together, and brightness is scaled separately for each layer. The matrix counts both directions of every edge in a 4,096 by 4,096 grid.</p>
+<p>Coordinates 0 through 34,023,001 are the left half. The right half adds 34,023,002 to every label. The inspector reconstructs exact neighbors from the compiler's permutation, including the selector chord and the two crossings. The hub is shown by its full neighbor range and the two used edges. The colored edges show which tour uses each connection. Move along an edge by selecting its endpoint below the diagram.</p>
+<p>The supplied tour is 00. The returned tour is 01. Ring 2 starts at 46,089,343 on the right. Its first edge distinguishes those tours. A colored label at an overview scale identifies the region for an exact local view. At high magnification the inspector gives exact adjacency even when many points land on the same pixel.</p></details>
+<script>
+const facts=@@FACTS@@, rings=@@LAYOUT@@, rows=@@SCALE@@;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const [S,H]=facts.marked_edge,N=facts.marked_vertices,P=facts.public,L=facts.hub_degree;
+const full=new Image(),matrix=new Image();
+full.src="@@MAP@@";matrix.src="@@MATRIX@@";
+const points=new Map(rings.map(r=>[r[0],r])),links=new Map(rings.map(r=>[r[1],r[2]]));
+const delta=rings.filter(([k])=>facts.given_bits[k-1]!==facts.alternative_bits[k-1]);
+const stops=[
+['Whole graph',P,[2176,1024],1,'Each half has 34,023,002 vertices. The two gold segments between them are the only crossings.'],
+['Two crossings',H,[2176,1024],2.45,'The hubs are joined above. The start vertices are joined below. A tour must use both crossings.'],
+['Public position',P,[1955,1065],9,'At main ring position 84,141 both tours keep the two ring edges and drop the wire to 17,122,358.'],
+['Wire detour',17122358,[1890,963],4.9,'Follow the edges in green. The hub uses this spoke. Its paired wire vertex leads to storage bit 121.'],
+['Read leaf 1',N+12066341,[4351-points.get(2)[4],points.get(2)[5]],24,'On the right, ring 2 stores the original name. Only the returned tour takes its first edge. Follow the blue neighbor in the inspector.'],
+['Selector chord',points.get(122)[2]+19,[points.get(122)[4],points.get(122)[5]],19,'The extra edge connects positions 19 and 25 in the ring for y. Both tours use the chord.'],
+['24 changed rings',N+12066341,[3327,1024],1.22,'Exactly 24 rings switch phase, all on the right. Gold outlines locate the rings. Together they change membership of 396,408 edges.']
+];
+let ports,back,ready=false,selected=P,pick=0,mode=0,scale=1,cx=2176,cy=1024,anim=0;
+function ringOf(u){return u>S&&u<H?rings.find(r=>u>=r[2]&&u<r[3]):null}
+function role(v){
+ const u=v%N,r=ringOf(u);
+ if(u===H)return 'Hub';
+ if(u===S)return 'Start';
+ if(u>H)return 'Wire vertex '+fmt(u-H);
+ if(r)return 'Storage bit '+r[0]+' · position '+fmt(u-r[2]);
+ return 'Main ring · '+(u===P?'public position':links.has(u)?'private marker':'position '+fmt(u));
+}
+function edges(v){
+ const b=v>=N?N:0,u=v-b,r=ringOf(u),ans=[];
+ const put=(w,a=true,c=a)=>ans.push([w+b,Number(a)+2*Number(c)]);
+ if(u===S||u===H){
+  ans.push([u+(N-b),3]);
+  if(u===S){put(0,false);put(H+back[S])}
+  else put(H+back[P]);
+ }else if(u>H){
+  const k=u-H;
+  put(ports[k],ports[k]!==P);
+  put(u+(k%2?1:-1));
+  put(H,ports[k]===P);
+ }else{
+  const [bit,m,a,e]=r||[0,S,0,S],j=u-a;
+  function side(i,alt){
+    if(!r)return ((i<P?i:i-P)%2)===0;
+    const val=(alt&&b?facts.alternative_bits:facts.given_bits)[bit-1];
+    return (i%2)===1-val;
+  }
+  const prev=u===a?e-1:u-1,next=u===e-1?a:u+1;
+  put(prev,side(prev-a,false),side(prev-a,true));
+  put(next,side(j,false),side(j,true));
+  if(j===0)put(m,!!r);
+  else if(links.has(u))put(links.get(u));
+  else if(bit===122&&(j===19||j===25))put(a+44-j);
+  else put(H+back[u],u!==P);
+ }
+ return ans;
+}
+const colors=["#8497ac","#ffcf6c","#a1b8ff","#56edcc"];
+function inspect(v){
+ selected=v; $("number").setCustomValidity("");
+ const u=v%N,r=ringOf(u);
+ $('number').value=String(v);
+ $('id').textContent=fmt(v);
+ $('role').textContent=(v<N?'Left':'Right')+'  ·  '+role(v);
+ $('ring').value=r?String(r[0]):'';
+ if(!ready)return;
+ const e=edges(v);
+ let svg='',btns='',ys=e.length===2?[50,128]:[27,89,151];
+ e.forEach(([w,t],i)=>{
+   const y=ys[i],col=colors[t];
+   svg+='<path d="M 92 89 L 269 '+y+'" stroke="'+col+'" stroke-width="'+(t?4:2)+'" fill="none"/>';
+   svg+='<rect x="229" y="'+(y-19)+'" width="128" height="38" rx="7" fill="#12243a" stroke="'+col+'"/><text x="293" y="'+(y+5)+'" text-anchor="middle" fill="'+col+'" font-size="15" font-family="monospace">'+fmt(w)+'</text>';
+   btns+='<button type=button data-v="'+w+'"><b style="color:'+col+'">'+fmt(w)+'</b><i>'+['neither','00 only','01 only','both'][t]+' →</i></button>';
+ });
+ svg+='<rect x="3" y="68" width="126" height="42" rx="7" fill="#ffcf6c"/><text x="66" y="94" text-anchor="middle" fill="#07111e" font-size="15" font-family="monospace">'+fmt(v)+'</text>';
+ $('local').innerHTML=svg;
+ $('links').innerHTML=btns;
+ $('explain').textContent=u===H?'Degree 17,011,177. Every vertex from '+fmt(v+1)+' through '+fmt(v+L-1)+' is a neighbor, plus the other hub. Only the two tour edges are drawn.':'Degree 3 · all neighbors shown';
+ if(r){
+   const b=r[0]-1;
+   $('explain').textContent+=' · stored bit '+facts.given_bits[b]+' → '+(v>=N?facts.alternative_bits[b]:facts.given_bits[b]);
+ }
+}
+function position(v){
+ const u=v%N,r=ringOf(u);
+ let x,y,a;
+ if(mode)return [4096*v/(2*N),4096*v/(2*N)];
+ if(u===H||u===S){x=2018;y=u===H?838:1210}
+ else{
+ const [start,count,X,Y,radius]=r?[r[2],r[3]-r[2],r[4],r[5],r[6]]:u>H?[H+1,L-1,1024,1024,751]:[0,S,1024,1024,932];
+ a=Math.PI*2*(u-start)/count;x=X+radius*Math.cos(a);y=Y+radius*Math.sin(a);
+ }
+ return [v<N?x:4351-x,y];
+}
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+const dims=()=>mode?[4096,4096]:[4352,2048];
+const ratio=()=>Math.min(canvas.clientWidth/dims()[0],canvas.clientHeight/dims()[1]);
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+ if(!w||!h)return;
+ const k=ratio()*scale,a=mode?matrix:full;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const tx=x=>w/2+(x-cx)*k,ty=y=>h/2+(y-cy)*k;
+ if(a.naturalWidth){
+   ctx.imageSmoothingEnabled=!mode||k<3;
+   ctx.drawImage(a,tx(0),ty(0),a.naturalWidth*k,a.naturalHeight*k);
+ }
+ function circle(x,y,r,color,stroke=2){
+   ctx.beginPath();ctx.arc(tx(x),ty(y),r,0,2*Math.PI);ctx.lineWidth=stroke;
+   ctx.strokeStyle=color;ctx.stroke();
+ }
+ const [x,y]=position(selected);
+ const gold='#ffcf6c',white='#f7fcff',mint='#56edcc';
+ if(!mode && pick===6)for(const r of delta)circle(4351-r[4],r[5],Math.max(4,(r[6]+4)*k),gold,1.9);
+ if(mode){
+   for(const v of [S,H]){
+     const [p]=position(v),[q]=position(v+N);
+     circle(p,q,6,gold);circle(q,p,6,gold);
+   }
+   if(ready)for(const [v,t] of edges(selected)){
+     const [l]=position(v);
+     circle(x,l,4,colors[t],1.75);circle(l,x,4,colors[t],1.75);
+   }
+ }else if(pick===3 || pick===2){
+   const [px,py]=position(P),[wx,wy]=position(17122358),[hx,hy]=position(H);
+   ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(tx(hx),ty(hy));ctx.lineTo(tx(wx),ty(wy));
+   ctx.strokeStyle=mint;ctx.stroke();
+   ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(tx(wx),ty(wy));ctx.lineTo(tx(px),ty(py));
+   ctx.strokeStyle='#ff9a8d';ctx.stroke();ctx.setLineDash([]);
+ }
+ if((pick!==0&&pick!==6)||mode){
+   const r=ringOf(selected%N);
+   if(!mode && r)circle(selected<N?r[4]:4351-r[4],r[5],(r[6]+1.9)*k,gold,1.5);
+   circle(x,y,8,'#07111e',5);circle(x,y,8,white,2.3);
+   ctx.font='bold 14px monospace';
+   const str=fmt(selected),len=ctx.measureText(str).width+16;
+   if(tx(x)>=0&&ty(y)>=0&&tx(x)<w&&ty(y)<h){
+     const left=Math.max(4,Math.min(w-len-4,tx(x)-len/2)),top=ty(y)<48?ty(y)+15:ty(y)-41;
+     ctx.fillStyle='#07111eea';ctx.fillRect(left,top,len,25);ctx.fillStyle=white;
+     ctx.fillText(str,left+8,top+17);
+   }
+ }
+ $('factor').textContent=scale.toFixed(scale===1?0:1)+'×';
+}
+function move(x,y,z,animate=true){
+ cancelAnimationFrame(anim);
+ const t0=performance.now(),sx=cx,sy=cy,sz=scale;
+ z=Math.max(1,Math.min(96,z));
+ const duration=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?650:0;
+ function step(t){
+   const s=duration?Math.min(1,Math.max(0,(t-t0)/duration)):1,p=s*s*(3-2*s);
+   scale=sz*Math.pow(z/sz,p);
+   const f=sz===z?p:p*z/((1-p)*sz+p*z);
+   cx=sx+(x-sx)*f;cy=sy+(y-sy)*f;draw();
+   if(s<1)anim=requestAnimationFrame(step);
+ }
+ step(t0);
+}
+function setMode(m){
+ mode=m;
+ $('map').setAttribute('aria-pressed',m===0);
+ $('matrix').setAttribute('aria-pressed',m===1);
+ $('legend').innerHTML=m?'<i class=g>Crossing</i><i class=m>Selected neighbors in both tours</i>':'<i class=g>Main ring</i><i class=m>Storage rings</i><i class=b>Hub spokes</i>';
+ $('help').textContent='Drag to pan · scroll to zoom'+(m?'':' · click a ring');
+}
+function highlight(i){
+ pick=i;
+ [...$('stops').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+}
+function guided(i){
+ const [name,v,[x,y],z,text]=stops[i],old=mode;
+ setMode(0);highlight(i);inspect(v);
+ $('hint').innerHTML='<b>'+name+'</b> &nbsp; '+text;
+ move(x,y,z,!old);
+}
+function choose(v,z=scale){
+ if(!Number.isInteger(v)||v<0||v>=2*N)return;
+ highlight(-1);inspect(v);
+ const [x,y]=position(v);
+ $('hint').innerHTML='<b>'+fmt(v)+'</b> &nbsp; '+role(v)+'. '+(mode?'The white circle locates the vertex on the diagonal. The colored circles mark incident edges in both orientations.':'Select a neighbor to follow an edge. The diagram shows the exact connections at this point.');
+ move(x,y,Math.max(z,mode?3:2.5));
+}
+function zoom(step,x=canvas.clientWidth/2,y=canvas.clientHeight/2){
+ const z=Math.min(96,Math.max(1,scale*step));
+ if(z===1){move(dims()[0]/2,dims()[1]/2,1,false);return}
+ const a=(1/scale-1/z)/ratio();
+ move(cx+(x-canvas.clientWidth/2)*a,cy+(y-canvas.clientHeight/2)*a,z,false);
+}
+stops.forEach(([name],i)=>{
+ const btn=document.createElement('button');
+ btn.textContent=name;btn.onclick=()=>guided(i);$('stops').append(btn);
+});
+$('matrix').onclick=()=>{
+ setMode(1);highlight(-1);move(2048,2048,1,false);
+ $('hint').innerHTML='<b>Adjacency matrix</b> &nbsp; Each axis runs from 0 to 68,046,003. Bright cells contain more edges. Gold circles mark both orientations of the only two edges between halves. The white marker locates the selected vertex on the diagonal.';
+};
+$('map').onclick=()=>guided(0);
+$('fit').onclick=()=>mode?$('matrix').click():guided(0);
+$('in').onclick=()=>zoom(1.6);$('out').onclick=()=>zoom(1/1.6);
+$('number').oninput=()=>$('number').setCustomValidity('');
+$('search').onsubmit=e=>{
+ e.preventDefault();const raw=$('number').value.trim().replaceAll(',',''),v=Number(raw);
+ if(!/^[0-9]+$/.test(raw)||v>=N*2){
+   $('number').setCustomValidity('Use a vertex number between 0 and 68,046,003.');
+   $('number').reportValidity();return;
+ }
+ choose(v);
+};
+$('links').onclick=e=>{const b=e.target.closest('[data-v]');if(b)choose(+b.dataset.v)};
+$('switch').onclick=()=>choose((selected+N)%(N*2));
+$('ring').add(new Option('Jump to a storage ring…',''));
+for(const [k,m,a,e] of [...rings].sort((a,b)=>a[0]-b[0])){
+ $('ring').add(new Option('Bit '+k+' · '+fmt(e-a)+' vertices',k));
+}
+$('ring').onchange=()=>{
+ const r=points.get(+$('ring').value);if(!r)return;
+ choose((selected>=N?N:0)+r[2],mode?9:20);
+};
+$('sizes').innerHTML=rows.map(r=>'<tr>'+[r.n,r.p,r.commands,r.vertices,Math.round(r.vertices/r.p**2)].map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('');
+canvas.addEventListener('wheel',ev=>{
+ ev.preventDefault();zoom(Math.exp(-Math.max(-250,Math.min(250,ev.deltaY))*.0025),ev.offsetX,ev.offsetY);
+},{passive:false});
+let drag=null;
+canvas.onpointerdown=e=>{
+ if(drag)return;
+ cancelAnimationFrame(anim);
+ canvas.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,cx,cy,e.pointerId];
+};
+canvas.onpointermove=e=>{
+ if(!drag||drag[4]!==e.pointerId)return;
+ const k=scale*ratio();
+ cx=drag[2]+(drag[0]-e.offsetX)/k;cy=drag[3]+(drag[1]-e.offsetY)/k;
+ cx=Math.max(0,Math.min(dims()[0],cx));cy=Math.max(0,Math.min(dims()[1],cy));draw();
+};
+canvas.onpointercancel=()=>drag=null;
+canvas.onpointerup=e=>{
+ if(!drag||drag[4]!==e.pointerId)return;
+ const tap=Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<5;drag=null;
+ if(!tap)return;
+ const k=scale*ratio();
+ let x=cx+(e.offsetX-canvas.clientWidth/2)/k,y=cy+(e.offsetY-canvas.clientHeight/2)/k;
+ if(mode){
+   if(x>=0&&x<4096&&y>=0&&y<4096)choose(Math.floor(2*N*y/4096));
+   return;
+ }
+ const b=x>2176?N:0;
+ if(b)x=4351-x;
+ for(const u of [H,S]){
+   const [i,j]=position(u);
+   if(Math.hypot(i-x,j-y)<Math.max(15,8/k))return choose(b+u);
+ }
+ const rad=Math.hypot(x-1024,y-1024);
+ for(const [r,start,n] of [[932,0,S],[751,H+1,L-1]]){
+   if(Math.abs(rad-r)<Math.max(2,8/k)){
+     const t=Math.atan2(y-1024,x-1024)/(2*Math.PI);
+     return choose(b+start+(n+Math.round(t*n))%n);
+   }
+ }
+ const dist=r=>Math.hypot(x-r[4],y-r[5]);
+ const near=rings.reduce((a,c)=>dist(a)<dist(c)?a:c);
+ if(dist(near)<=near[6]+Math.max(3,6/k))choose(b+near[2],Math.max(scale,16));
+};
+full.onload=matrix.onload=draw;
+new ResizeObserver(draw).observe(canvas);guided(0);
+const packed=@@PORTS@@;
+async function initialize(){
+ ports=new Uint32Array(L);back=new Uint32Array(H);let base=0;
+ for(const b of packed){
+   const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+   const raw=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+   const n=raw.length/4;
+   for(let i=0;i<n;i++){
+     const j=base+i;
+     ports[j]=(raw[i]|raw[i+n]<<8|raw[i+n*2]<<16|raw[i+n*3]<<24)+(j<2?0:ports[j-2]);
+     if(j)back[ports[j]]=j;
+   }
+   base+=n;
+   $('progress').textContent='Loading the local wire index… '+Math.round(100*base/L)+'%';
+ }
+ if(base!==L||ports[110533]!==P||back[S]!==1||delta.length!==24)throw Error('Wire index check failed');
+ ready=true;inspect(selected);draw();
+ $('progress').textContent='Index ready · choose a neighbor to follow its edge';
+}
+initialize().catch(err=>{$('progress').textContent='Could not unpack the index. Open in a current desktop browser. '+err.message;console.error(err)});
+</script></body></html>

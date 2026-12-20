@@ -4,7 +4,7 @@ The formal result concerns the existence and correctness of uniform polynomial-t
 
 ## Reproduce the checks
 
-From the repository root, run `python3 -B python/check.py` and `python3 -B checks/agreement.py`. The second compares recorded Lean and Python results with sources and generated artifacts. It does not rerun the kernel or generate the large graph. A local MP4, if present, is inspected with ffprobe.
+From the repository root, run `python3 -B python/check.py` and `python3 -B checks/agreement.py`. The second compares recorded Lean and Python results with sources and generated artifacts. It does not rerun the kernel or generate the large graph. A local MP4, if present, is inspected with ffprobe and FFmpeg.
 
 | Evidence | Scope | Reproduction |
 |---|---|---|
@@ -13,9 +13,12 @@ From the repository root, run `python3 -B python/check.py` and `python3 -B check
 | [Example](../lean/Example.lean) | Both directions of each incidence, left flags, width zero | `cd lean && lake env lean -DautoImplicit=false Example.lean` |
 | [Colored-cube source comparison](../lean/ColoredCube.md) | Pinned archive digest, ported declarations, statement of Lemma 4.1 | Run the linked comparison script with the upstream archive |
 | [Local tables and examples](quick.txt) | Finite traces, two input formats, gate updates, decoder and K4 | `python3 -B python/check.py` |
-| [Shared data](example.json) | Concrete example used by the film and explorer | `python3 -B python/example.py` |
+| [Statement checks](../supplements/smith-statement/README.md) | Lean definition tests, dependency inventory and the CSLib Frontier appendix | Run the guide’s commands after building the project |
+| [Lean and Python comparison](../supplements/smith-test-audit/README.md) | Normalization, lookups, wire lists and K₄ on common inputs | `python3 -B supplements/smith-test-audit/compare.py` |
+| [Article checks](../paper/check.py) | Theorem statement, cut certificates, selector trace, eight-terminal obstruction and selector construction | `python3 -B paper/check.py` |
+| [Shared data](example.json) | Concrete example used by the films and explorer | `python3 -B python/example.py` |
 | [Large graph](full.txt) | Two marked tours, four doubled tours, streamed degrees and edges, alternative decoding, cyclic shift on 10 | `python3 -B python/full_check.py` |
-| [Film](film.txt) | Format, duration, chapters, complete audio/video decode, digest of the recorded render | [Film instructions](../film/README.md) |
+| [Film](film.txt) | Format, duration, chapters, complete audio/video decode and digests for all three films | [Film instructions](../film/README.md) |
 | [Browser checks](../explorer/check.cjs) | Offline Chromium at widths 1360 and 390, option table, pairing controls, all ten ring comparisons, both exteriors for 30 holes, four splices and K4 | [Explorer instructions](../explorer/README.md) |
 
 The Lean project was rebuilt from its source modules with cached external dependencies. The six exported results report only `propext`, `Classical.choice` and `Quot.sound`. The kernel replay covers the project's modules. The upstream dependencies are pinned in the manifest. The supplementary archive comparison matched the selected definitions and statement with the edits documented in the Lean guide.

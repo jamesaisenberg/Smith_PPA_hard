@@ -1,19 +1,9 @@
 import json
-import os
 import re
-import subprocess as sp
 import textwrap
 import wave
-from pathlib import Path
-
-F = Path(__file__).resolve().parent
-D = Path(os.getenv("SMITH_BUILD", F / "build")).resolve()
-for sub in ["segments", "audio", "previews"]:
-    (D / sub).mkdir(parents=True, exist_ok=True)
-
-F.mkdir(exist_ok=True)
-FPS = 15
-scenes = [i.splitlines() for i in (F / "story.txt").read_text().strip().split("\n\n")]
+from script import D, F, FPS, captions, example, atlas, plain, scenes, title, transcript
+from speech_map import write_score
 
 
 def stamp(t, sub=False):
@@ -30,7 +20,18 @@ def chunks(text):
         words = sentence.split()
         while words:
             n = len(words)
-            while len(" ".join(words[:n])) > 78:
+            while (
+                len(" ".join(words[:n])) > 78
+                or len(
+                    textwrap.wrap(
+                        " ".join(words[:n]),
+                        42,
+                        break_long_words=False,
+                        break_on_hyphens=False,
+                    )
+                )
+                > 2
+            ):
                 n -= 1
             if n < len(words):
                 good = [
@@ -55,9 +56,38 @@ def chunks(text):
 
 def weight(s):
     return sum(
-        2.3 + len(a) ** 0.78 + 3 * (a[-1] in "?!.,") + 6 * (a in ["PPAD", "PPA"])
+        2.3 + len(a) ** 0.78 + 3 * (a[-1] in "?!.,") + 6 * (a.strip(",.!?") == "PPA")
         for a in s.split()
     )
+
+
+def subtitles(txt, name, n, speed, first):
+    """Use measured sentence boundaries. Estimate breaks within a sentence."""
+    spec = json.loads(name.with_suffix(".json").read_text())
+    assert spec["spec"]["text"] == txt, "Refresh the speech first."
+    groups = re.split(r"(?<=[.!?]) ", txt)
+    offset = 0
+    intervals = []
+    for sentence, (duration, pause) in zip(groups, spec["lengths"], strict=True):
+        parts = chunks(sentence)
+        weights = list(map(weight, parts))
+        t = first + offset / (24000 * speed)
+        for line, units in zip(parts, weights):
+            end = t + duration * units / sum(weights) / (24000 * speed)
+            if (
+                intervals
+                and len(intervals[-1][2]) + 1 + len(line) < 74
+                and (intervals[-1][1] - intervals[-1][0] < 1.3 or end - t < 1.3)
+            ):
+                intervals[-1][1] = end
+                intervals[-1][2] += " " + line
+            else:
+                intervals.append([t, end, line])
+            t = end
+        offset += duration + pause
+    assert offset == round(n * 24000)
+    for start, end, line in intervals:
+        yield start, end, line
 
 
 if __name__ == "__main__":
@@ -67,23 +97,35 @@ if __name__ == "__main__":
             name = D / "audio" / ("%02d%d.wav" % (i, j))
             with wave.open(str(name)) as f:
                 assert f.getframerate() == 24000
-                tracks.append((i, j, f.getnframes() / 24000, name, line.split("|")[-1]))
-    gap = [1.78 if j == 3 else 1.13 for i, j, *_ in tracks]
+                tracks.append(
+                    (i, j, f.getnframes() / 24000, name, plain(line.split("|")[-1]))
+                )
+    gap = [2.25 if j == 3 else 1.48 for i, j, *_ in tracks]
+    if not example and not atlas:
+        from chapters import chapters, holds
+
+        assert len(chapters) == len(scenes)
+        for k, (i, j, *_) in enumerate(tracks):
+            gap[k] += holds.get(chapters[i - 1][1], (0, 0, 0, 0))[j]
     total = sum(t[2] for t in tracks)
-    speed = total / (1200 - sum(gap))
+    speed = 1.0
     print("speech seconds", total, "tempo", speed, flush=True)
     time = frame = 0
     tim = []
     caps = []
     ch = [
         ";FFMETADATA1",
-        "title=How a second tour reveals a leaf",
+        "title=" + title,
         "artist=SMITH research walkthrough",
     ]
     md = [
-        "# How a second tour reveals a leaf",
+        "# " + title,
         "",
-        "The one-edge example and all notation follow the [article](../paper/smith.pdf). The film explains the hardness construction. The upper bound uses the classical rotation argument.",
+        "The full graph and the two tour files come from the [same one-bit instance](../python/one-edge.json). See the [reproduction guide](atlas/README.md)."
+        if atlas
+        else "First we solve a one-bit case directly on eight vertices. Then we follow the same input through the general construction."
+        if example
+        else "The one-edge example and all notation follow the [article](../paper/smith.pdf). The film explains the hardness construction. The upper bound uses the classical rotation argument.",
         "",
         "[Explore the construction](../explorer/index.html) · [Film source and rendering instructions](README.md)",
         "",
@@ -100,12 +142,8 @@ if __name__ == "__main__":
         md.extend([txt, ""])
         tim.append([i, j, frame, end])
         frame = end
-        subtitles = chunks(txt)
-        t = start + (0.52 if j == 0 else 0.34)
-        dur = n / speed
-        w = sum(weight(a) for a in subtitles)
-        for a in subtitles:
-            z = t + dur * weight(a) / w
+        first = start + (0.52 if j == 0 else 0.34)
+        for t, z, a in subtitles(txt, name, n, speed, first):
             caps.extend(
                 [
                     str(len(caps) // 4 + 1),
@@ -116,41 +154,25 @@ if __name__ == "__main__":
                     "",
                 ]
             )
-            t = z
-    assert frame == 1200 * FPS
-    ch.extend(["END=1200000", "title=" + scenes[-1][0]])
+    print(frame, "frames,", frame / FPS, "seconds")
+    ch.extend([f"END={round(frame / FPS * 1000)}", "title=" + scenes[-1][0]])
     md.extend(
         [
             "---",
             "",
-            "Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/construction.py). The [Lean theorem](../lean/SmithOdd/TwoHubs.lean) quantifies over all answers. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice af_heart.",
+            "Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/construction.py). The [Lean theorem](../lean/SmithOdd/TwoHubs.lean) quantifies over all answers. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice blend of af_heart and af_kore.",
         ]
     )
-    (F / "Transcript.md").write_text("\n".join(md) + "\n")
-    (F / "Captions.srt").write_text("\n".join(caps))
+    (F / transcript).write_text("\n".join(md) + "\n")
+    (F / captions).write_text("\n".join(caps))
     (D / "chapters.txt").write_text("\n".join(ch) + "\n")
     (D / "timing.json").write_text(json.dumps(tim))
+    write_score(tim, stamp)
     with wave.open(str(D / "sound.wav"), "wb") as wav:
         wav.setparams((1, 2, 24000, 0, "NONE", ""))
         for (i, j, n, name, txt), (_, _, a, b) in zip(tracks, tim):
-            c = sp.check_output(
-                [
-                    "ffmpeg",
-                    "-v",
-                    "error",
-                    "-threads",
-                    "1",
-                    "-filter_threads",
-                    "1",
-                    "-i",
-                    str(name),
-                    "-af",
-                    f"atempo={speed:.7f}",
-                    "-f",
-                    "s16le",
-                    "-",
-                ]
-            )
+            with wave.open(str(name), "rb") as src:
+                c = src.readframes(src.getnframes())
             offset = round(24000 * (0.52 if j == 0 else 0.34))
             post = (b - a) * (24000 // FPS) - len(c) // 2 - offset
             assert post >= 0

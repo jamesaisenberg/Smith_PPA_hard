@@ -147,7 +147,7 @@ function record(n){
 }
 function incidence(){
  const i=s.edge,L=d.nodes[i+i%2],R=d.nodes[i+1-i%2];
- panel(`Incidence ${i+1} of 8  ·  positions ${i}–${i+1}`,'One edge, two descriptions','Sections 2–3  /  Film 05–07',
+ panel(`Incidence ${i+1} of 8  ·  positions ${i}–${i+1}`,'One edge, two descriptions','Sections 2–3  /  Film 09–11',
  path([i,i+1])+foot('Inside · position &nbsp; / &nbsp; Outside · color &nbsp; / &nbsp; Orange · chosen edge')+record(L)+record(R),
  range('edge',8,'incidence'),
  `<p>Both names receive the proposals 1 and 0. Ignoring loops leaves the single edge {0, 1}. Insert seven internal vertices between the two names.</p>`+
@@ -166,7 +166,7 @@ function selector(){
  const txt=['00','10','01','11'];
  const to=d.nodes.find(v=>Math.abs(v.position-s.left)===1&&v.color===s.xy);
  const change=b!==a;
- panel('Public event 3  ·  all other right bits zero','Where the leaves appear','Sections 2–3  /  Film 06–10',
+ panel('Public event 3  ·  all other right bits zero','Where the leaves appear','Sections 2–3  /  Film 12–16',
  path([s.left,...(to?[to.position]:[])])+
  box(`<b>Position ${s.left}</b> &nbsp; A = ${A} &nbsp; T = ${T} &nbsp; D = ${D}<br>${change?'Formal option removed. This is a public change.':a?'Real incidence with position '+to.position+'. Both sides pass.':'This option fails the selection filter.'}`,change),
  row('Left position '+[0,2,4,6,8].map(i=>button('left',i,i)).join(''))+row('Code <i>xy</i> '+txt.map((v,i)=>button('xy',i,v)).join(''))+row(button('left',0,'Try a leaf',false).replace('data-v','data-leaf="yes" data-v')),
@@ -192,7 +192,7 @@ function four(){
   }
   return `<g transform="translate(${i*214},0)">${label(105,20,names[i],'big')}${connect(s.ext,true)}${connect(i,false)}${ends.map(([x,y],j)=>dot([x,y],18,ink)+label(x,y,['0','d','a','b'][j],'inverse')).join('')}${s.extra?`<circle cx="105" cy="270" r="13" stroke="${rust}" stroke-width="4" fill="none"/>`:''}${label(105,315,vals[i]?'1 circuit':(1+(s.ext===i)+s.extra)+' circuits',vals[i]?'cool':'hot')}</g>`;
  });
- panel('A connectivity test  ·  four loose ends','The third pairing reads a change','Section 5  /  Film 12–15',
+ panel('A connectivity test  ·  four loose ends','The third pairing reads a change','Section 5  /  Film 06',
  svg(350,'Three reconnections compared against the same exterior pairing',drawing)+foot('Dashed · exterior paths &nbsp; / &nbsp; Green · local pairs'),
  row('Exterior '+names.map((n,i)=>button('ext',i,n)).join(''))+row(`<label><input type="checkbox" data-flag="extra" ${s.extra?'checked':''}> Add a detached circuit</label>`)+row(button("ring",1,"Try the ten-position ring →",false)),
  `<p>A command replaces the old pairing by the new one. The ring can also leave a gap. It realizes the third pairing there.</p>`+
@@ -251,7 +251,7 @@ function storage(){
  seq(58,i=>dot(point(14+i),5,color(14+i)))+names+
  (s.wires?seq(14,i=>dot(point(i),6,color(i))):label(281,196,'Hole '+c.hole,'big')+label(281,237,'Chord '+(c.omit?'omitted':'kept'),'muted'))+
  label(548,126,'Sizes','muted')+v.sizes.map((n,i)=>dot([524,169+i*34],8,colors[i])+label(565,169+i*34,n)).join(''));
- panel('Selector y  ·  58 ring positions + 14 terminals','Why the selector cannot be an exit','Section 8  /  Film 20–21',
+ panel('Selector y  ·  58 ring positions + 14 terminals','Why the selector cannot be an exit','Section 8  /  Film 25–26',
  plot+foot('One color per circuit. Labels mark the entry, chord tips and hole.'),
  range('hole',30,'hole pattern')+row('Exterior '+[0,1].map(i=>button('A',i,'A = '+i)).join('')+button('wires',1-s.wires,s.wires?'Hide wires':'Show wires',!!s.wires)),
  `<p>A hole in the storage ring for <i>y</i> would have to produce a single circuit. Move through every possible pattern of kept edges. The exterior changes with A.</p>`+
@@ -274,7 +274,7 @@ function decode(){
  seq(2,h=>line(pos(0,h),pos(1,h),ink,5))+parts+label(320,125,'Two-edge cut','muted')+
  label(320,253,`Half ${s.half}  ·  ${t.length} child phases`)+
  seq(t.length,i=>`<rect x="${28+(i%65)*9}" y="${281+16*Math.floor(i/65)}" width="7" height="13" rx="1" fill="${t[i]==='1'?teal:pale}" stroke="${i===1?rust:'none'}" stroke-width="3"/>`));
- panel('Ordinary SMITH  ·  splice at the two hubs and starts','Decode an arbitrary tour','Section 9  /  Film 22–24',diagram+
+ panel('Ordinary SMITH  ·  splice at the two hubs and starts','Decode an arbitrary tour','Section 9  /  Film 27–29',diagram+
  foot('Child order · left, x, F, y &nbsp; / &nbsp; Teal · edge (0, 1) kept &nbsp; / &nbsp; Outline · name bit'),
  row('Tour '+d.pairs.map((p,i)=>button('pair',i,p)).join(''))+row('Inspect '+[0,1].map(i=>button('half',i,'Half '+i)).join('')),
  `<p>Delete the marked edge in two copies. Join the hubs and join the starts. Every tour crosses the cut twice, leaving a spanning path in each half.</p>`+
@@ -293,7 +293,7 @@ function rotation(){
  all.map(e=>line(pts[e[0]],pts[e[1]],pale,3)).join('')+
  edges.map(e=>line(pts[e[0]],pts[e[1]],'white',14)+line(pts[e[0]],pts[e[1]],diff.includes(e)?rust:teal,8)).join('')+
  seq(4,i=>dot(pts[i+1],29,ink)+label(...pts[i+1],i+1,'big inverse')));
- panel('Membership in PPA  ·  the complete graph on four vertices','A second cycle through a chosen edge','Section 10  /  Film 01–02',
+ panel('Membership in PPA  ·  the complete graph on four vertices','A second cycle through a chosen edge','Section 10  /  Film 02',
  plot+foot('Teal · original edges in use &nbsp; / &nbsp; Orange · new edges'),
  row(['Given','Pivot at 2','Shift start','Reverse','Miss 12'].map((n,i)=>button('rot',i,n)).join('')),
  `<p>Fix the initial directed edge 12. The path 1, 2, 3, 4 can rotate at 2 by connecting 2 to 4 and reversing the suffix. Close the new path by 31.</p>`+
@@ -359,7 +359,7 @@ function ringExample(){
  for(const [a,b] of r.outside)art+=line(pos(a+10),pos(b+10),'#6351ad',4,'5 6');
  art+=seq(18,i=>dot(pos(i),i<10?17:14,i===j||i===0?rust:i<10?teal:ink)+label(...pos(i),i<10?i:i-10,'inverse'));
  art+=label(519,81,'Gap at '+j,'big')+label(519,145,'Before  '+beforeBit)+label(519,182,'After  '+afterBit)+label(519,233,'XOR  '+(beforeBit^afterBit),'cool big')+label(519,311,gapCount===1?'1 circuit':gapCount+' circuits',gapCount===1?'cool big':'hot big');
- panel('Ten positions  ·  four commands','A gap tests two consecutive rows','Sections 5 & 7  /  Film 15–19',
+ panel('Ten positions  ·  four commands','A gap tests two consecutive rows','Sections 5 & 7  /  Film 21',
  svg(401,'Outer ring with gaps at zero and the chosen odd position. Inner dots are terminals.',art)+foot('Teal · kept edges &nbsp; / &nbsp; Orange · redirection &nbsp; / &nbsp; Purple · exterior'),
  row('Gap '+[1,3,5,7,9].map((g,i)=>button('gap',i,g)).join(''))+
  row(button('outside',0,'Consecutive exterior')+button('outside',1,'Later read'))+row(button('ring',0,'← Four ends',false)),

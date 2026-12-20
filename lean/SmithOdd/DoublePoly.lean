@@ -215,7 +215,4 @@ theorem reduction : SearchReducible encInput encSMITH MarkedSmith SMITH_odd := b
     obtain ⟨ht,hm,he⟩ := x.M.certificate_ok x.odd x.route hw
     exact ⟨_,ht,hm,he,rfl⟩
 
-theorem hardness_of_marked (h : SearchHard @PPAD encInput MarkedSmith) : HardnessGoal :=
-  h.trans reduction
-
 end SmithOdd.Double

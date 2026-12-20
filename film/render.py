@@ -5,7 +5,12 @@ import time
 
 from draw import H, W, frame
 from PIL import Image
-from timing import FPS, D
+from script import example, atlas, FPS, D
+
+if example:
+    from worked import frame
+elif atlas:
+    from full_view import frame
 
 
 def preview(lo, hi, suffix=""):

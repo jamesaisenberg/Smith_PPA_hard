@@ -194,7 +194,4 @@ theorem changes_reduction : SearchReducible encKnown encKnown OtherEndpoint Find
     obtain ⟨u, hu⟩ := mem_searchDomain.mp ha
     exact mem_searchDomain.mpr ⟨_, change_witness a hu⟩
 
-theorem changes_hard : SearchHard @PPAD encKnown FindChange :=
-  otherEndpoint_hard.trans changes_reduction
-
 end SmithOdd.Logic

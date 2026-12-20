@@ -12,7 +12,7 @@ if not __debug__:
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "explorer"))
-from build import document
+from build import document  # noqa: E402
 
 
 def read(name):
@@ -118,28 +118,61 @@ def media(d):
     assert (
         json.loads(html.split('type="application/json">')[1].split("</script>")[0]) == d
     )
-    story = read("film/story.txt").strip().split("\n\n")
-    narration = read("film/Transcript.md")
-    subtitles = read("film/Captions.srt")
-    assert len(story) == 25
+    assert "example.json" in read("film/draw.py")
+    print("Offline explorer matches.")
+    for film in [
+        ("story", "Transcript", "Captions", "Speech", "construction", 29, 15),
+        (
+            "example",
+            "Worked-example",
+            "Worked-example",
+            "Worked-example-speech",
+            "worked-example",
+            9,
+            24,
+        ),
+        ("atlas", "Full-graph", "Full-graph", "Full-graph-speech", "full-graph", 5, 20),
+    ]:
+        check_film(*film)
+
+
+def check_film(source, transcript, srt, score, stem, chapters, fps):
+    story = read(f"film/{source}.txt").strip().split("\n\n")
+    narration = read(f"film/{transcript}.md")
+    subtitles = read(f"film/{srt}.srt")
+    guide = read(f"film/{score}.html")
+    assert len(story) == chapters
     texts = []
     for chapter in story:
         title, *cues = chapter.splitlines()
         assert len(cues) == 4 and "·  " + title in narration
         for cue in cues:
-            line = cue.split("|")[-1]
+            line = re.sub(r" [/~] ", " ", cue.split("|")[-1])
+            line = line.translate(str.maketrans("", "", "*[]"))
             assert line in narration
             texts.append(line)
-    captions = [block.splitlines()[2:] for block in subtitles.strip().split("\n\n")]
-    assert (
-        " ".join(" ".join(lines) for lines in captions).split()
-        == " ".join(texts).split()
-    )
-    assert "example.json" in read("film/draw.py")
+    captions = []
+    end = "00:00:00,000"
+    for i, block in enumerate(subtitles.strip().split("\n\n"), 1):
+        num, time, *lines = block.splitlines()
+        start, finish = time.split(" --> ")
+        assert int(num) == i and end <= start < finish and 1 <= len(lines) <= 2
+        end = finish
+        captions.append(" ".join(lines))
+    words = " ".join(texts).split()
+    assert " ".join(captions).split() == words
+    sentences = sum(len(re.split(r"(?<=[.!?]) ", t)) for t in texts)
+    intervals = re.findall(r'data-t="([.0-9]+)" data-stop="([.0-9]+)"', guide)
+    assert len(intervals) == guide.count("<code>") == sentences
+    last = 0.0
+    for start, stop in intervals:
+        assert last <= float(start) < float(stop)
+        last = float(stop)
     print(
-        f"Offline bundle matches. All {len(texts)} scripted cues match the transcript and {len(captions)} captions."
+        f"{stem} has {len(texts)} cues, {sentences} scored sentences and {len(captions)} captions. All words agree."
     )
-    mp4 = ROOT / "film" / "SMITH-construction.mp4"
+    mp4 = ROOT / "film" / f"SMITH-{stem}.mp4"
+    assert mp4.name in guide
     if mp4.exists():
         h = hashlib.sha256()
         with mp4.open("rb") as stream:
@@ -165,23 +198,55 @@ def media(d):
                 ]
             )
         )
-        assert float(info["format"]["duration"]) == 1200
+        duration = float(info["format"]["duration"])
+        assert duration >= last
+        assert abs(float(info["streams"][1]["duration"]) - duration) < 0.01
         assert [a["codec_name"] for a in info["streams"][:3]] == [
             "h264",
             "aac",
             "mov_text",
         ]
-        assert int(info["streams"][0]["nb_frames"]) == 18000
+        assert abs(int(info["streams"][0]["nb_frames"]) / fps - duration) < 0.01
+        assert info["streams"][0]["avg_frame_rate"] == f"{fps}/1"
         assert [a["tags"]["title"] for a in info["chapters"]] == [
             c.splitlines()[0] for c in story
         ]
-        print("Local MP4 duration, streams, frame count and chapters agree.")
+        embedded = subprocess.check_output(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                str(mp4),
+                "-map",
+                "0:s:0",
+                "-f",
+                "srt",
+                "-",
+            ],
+            text=True,
+        )
+        assert embedded.strip() == subtitles.strip(), (
+            "Embedded subtitles differ from SRT"
+        )
+        print(
+            "Local MP4 duration, streams, frame count, embedded captions and chapters agree."
+        )
     else:
         print("Rendered MP4 is absent. Checked film sources only.")
 
 
 def links():
-    for folder in (".", "lean", "python", "checks", "film", "paper", "explorer"):
+    for folder in (
+        ".",
+        "lean",
+        "python",
+        "checks",
+        "film",
+        "film/atlas",
+        "paper",
+        "explorer",
+    ):
         for path in (ROOT / folder).glob("*.md"):
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
                 if "://" not in target:
