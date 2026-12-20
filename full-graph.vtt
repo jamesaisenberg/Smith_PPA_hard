@@ -1,0 +1,335 @@
+WEBVTT
+
+00:00.520 --> 00:02.623
+Remember the input with just one edge?
+
+00:03.363 --> 00:06.968
+This is the whole graph that the Python
+construction produces.
+
+00:07.288 --> 00:11.303
+We drew every edge. Where thousands land
+on the same pixel,
+
+00:11.303 --> 00:14.162
+brightness and color show the overlapping
+layers.
+
+00:15.440 --> 00:17.440
+Find the two gold lines in the middle.
+
+00:17.760 --> 00:19.442
+The upper line joins the hubs.
+
+00:19.762 --> 00:21.593
+The lower line joins the starts.
+
+00:21.913 --> 00:24.562
+Those are the only edges between the two
+halves.
+
+00:24.882 --> 00:26.267
+Any tour must use both.
+
+00:27.790 --> 00:30.055
+Look at the blue fan spreading out from
+the hub.
+
+00:30.375 --> 00:34.883
+Every blue spoke joins the hub to one of
+the new vertices on a wire.
+
+00:35.283 --> 00:37.604
+A tour uses just one of those spokes.
+
+00:38.004 --> 00:40.924
+It uses its other place to cross to the
+second hub.
+
+00:42.390 --> 00:44.380
+Here's another way to see every edge.
+
+00:44.700 --> 00:47.830
+Both axes list the vertices in numerical
+order.
+
+00:48.150 --> 00:50.324
+An edge lights up two mirror positions.
+
+00:50.644 --> 00:52.443
+Each large square is one half.
+
+00:52.843 --> 00:54.374
+The two crossings are tiny.
+
+00:54.694 --> 00:56.398
+We've circled their locations.
+
+00:58.820 --> 01:00.807
+Let's separate the layers of one half.
+
+01:01.207 --> 01:03.185
+The thin gold rim is the main ring.
+
+01:03.505 --> 01:05.931
+The little green circles are storage
+rings.
+
+01:06.251 --> 01:10.054
+The blue band holds pairs of vertices
+inserted along wires.
+
+01:10.374 --> 01:12.473
+Their connections to the hub make the fan.
+
+01:13.790 --> 01:16.036
+Why so many rings for one input bit?
+
+01:16.776 --> 01:18.724
+We're checking descriptions of an edge.
+
+01:19.044 --> 01:21.093
+The two records take twenty nine bits.
+
+01:21.413 --> 01:25.695
+We also keep the results of two hundred
+and ninety one logic gates,
+
+01:25.695 --> 01:27.277
+plus three control bits.
+
+01:27.677 --> 01:30.164
+That's three hundred and twenty three bits
+in all.
+
+01:31.640 --> 01:35.161
+Every bit has one private step. Add the
+public step.
+
+01:35.481 --> 01:38.705
+At a typical step, we check many of the
+other bits again.
+
+01:39.025 --> 01:42.923
+Doing that across the whole tape gives a
+roughly quadratic cost.
+
+01:43.243 --> 01:46.999
+Here the program uses over two hundred
+thousand small blocks.
+
+01:48.490 --> 01:50.074
+Here's where the size comes from.
+
+01:50.394 --> 01:52.592
+Out of nearly six million commands,
+
+01:52.592 --> 01:55.261
+about ten thousand handle the main
+condition.
+
+01:55.581 --> 01:59.943
+Almost all the work checks the surrounding
+conditions and changes them safely.
+
+02:00.263 --> 02:03.405
+The main ring needs two positions per
+command, plus two.
+
+02:05.820 --> 02:07.649
+Let's locate the public change.
+
+02:07.969 --> 02:12.800
+We're moving toward position eighty four
+thousand, one hundred and forty one.
+
+02:13.200 --> 02:15.509
+The marker follows that exact location.
+
+02:15.829 --> 02:19.189
+The surrounding ring has almost twelve
+million vertices,
+
+02:19.189 --> 02:22.353
+so even here we're seeing many positions
+together.
+
+02:23.640 --> 02:26.705
+Straighten a few positions on either side
+of the marker.
+
+02:27.025 --> 02:29.605
+Now each box is an individual vertex.
+
+02:29.925 --> 02:31.477
+Follow the gold location.
+
+02:31.797 --> 02:34.006
+A tour uses both ring edges here.
+
+02:34.406 --> 02:37.668
+That leaves no room for the wire
+attachment shown in red.
+
+02:39.140 --> 02:40.889
+Where does the rest of that wire go?
+
+02:41.628 --> 02:44.241
+The two blue vertices are its inserted
+pair.
+
+02:44.561 --> 02:47.139
+Instead of going back to the gold
+location,
+
+02:47.139 --> 02:49.313
+the first one connects to the hub.
+
+02:49.713 --> 02:52.950
+The other one continues all the way to a
+storage ring.
+
+02:54.440 --> 02:57.240
+In the intermediate graph, the hub goes to
+the start.
+
+02:57.560 --> 02:59.634
+In the final graph, that edge is gone.
+
+02:59.954 --> 03:02.074
+Follow the hub across to the other hub.
+
+03:02.394 --> 03:06.153
+This is how the same local choice survives
+when we join the halves.
+
+03:08.570 --> 03:10.960
+Now find the answer inside a second tour.
+
+03:11.280 --> 03:12.604
+Zoom into the right half.
+
+03:12.924 --> 03:16.122
+Near the center, we've outlined storage
+ring number two.
+
+03:16.442 --> 03:18.387
+Each green circle is a whole ring.
+
+03:18.707 --> 03:22.143
+This particular one has over twenty
+thousand vertices.
+
+03:23.440 --> 03:26.814
+Find the first vertex and straighten the
+beginning of the ring.
+
+03:27.134 --> 03:29.456
+We're using the labels in the final graph.
+
+03:29.776 --> 03:34.088
+Compared with the left half, each label
+has increased by exactly the
+
+03:34.088 --> 03:35.479
+size of one half.
+
+03:36.990 --> 03:39.544
+Here are the edges used by the supplied
+tour.
+
+03:39.864 --> 03:41.868
+Look between the first two vertices.
+
+03:42.188 --> 03:45.052
+There's an edge in the graph, but our tour
+doesn't take it.
+
+03:45.372 --> 03:48.737
+The alternating pattern tells us the
+second bit is zero.
+
+03:50.190 --> 03:51.597
+Now switch to the other tour.
+
+03:51.917 --> 03:53.515
+Watch the first edge light up.
+
+03:53.835 --> 03:55.500
+The second bit has become one.
+
+03:55.820 --> 03:58.231
+That's the first bit of the original name,
+
+03:58.231 --> 04:00.716
+and the only one we need for this input.
+
+04:01.116 --> 04:02.539
+We've recovered leaf one.
+
+04:04.970 --> 04:08.371
+Let's zoom out again. We compared the two
+actual tours.
+
+04:08.691 --> 04:12.368
+Only twenty four storage rings change
+phase, all on the right.
+
+04:12.688 --> 04:17.025
+The name changes, and the results of
+several logic gates change with it.
+
+04:17.345 --> 04:19.321
+One ring was enough to read the answer.
+
+04:20.640 --> 04:23.454
+To measure growth, keep the two constant
+proposals.
+
+04:23.774 --> 04:25.473
+Add leading zeros to the names.
+
+04:25.793 --> 04:29.792
+That gives more possible names, but all
+the new ones are isolated.
+
+04:30.112 --> 04:32.311
+These counts come from the program layout.
+
+04:32.631 --> 04:35.056
+We only drew the full graph for the first
+row.
+
+04:36.540 --> 04:39.379
+Compare the graph size with the square of
+the tape length.
+
+04:39.699 --> 04:43.448
+Their ratio stays close to six hundred and
+fifty in this family.
+
+04:43.768 --> 04:47.069
+Doubling the tape length would roughly
+quadruple the output.
+
+04:47.389 --> 04:49.665
+The exact factor depends on the circuits.
+
+04:51.140 --> 04:53.852
+These numbers measure our way of building
+the graph.
+
+04:54.172 --> 04:57.192
+They don't say that every reduction needs
+this much space.
+
+04:57.512 --> 04:59.411
+Remember the eight vertex shortcut?
+
+05:00.151 --> 05:03.832
+For a particular input, knowing both
+leaves makes things easy.
+
+05:04.152 --> 05:07.323
+The general construction works before we
+know the other leaf.
