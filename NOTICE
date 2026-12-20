@@ -1,0 +1,35 @@
+Odd-degree SMITH is PPA-complete
+James Aisenberg
+https://github.com/jamesaisenberg/Smith_PPA_hard
+
+The project licenses original code under Apache 2.0 (LICENSE) and original
+publications and media under CC BY 4.0 (LICENSE-CC-BY-4.0). See README.md
+for the scope of each license.
+
+Adaptations from Mohammad Hajiaghayi's Lean sources
+---------------------------------------------------
+The project grants no license under Apache 2.0 or CC BY 4.0 for the
+following two files or for excerpts from them reproduced elsewhere.
+
+  lean/SmithOdd/ChevalleyDefs.lean
+      Definitions and encoding proofs adapted from UL/Def/def_3_0.lean
+      and UL/Def/def_4_0.lean.
+
+  lean/SmithOdd/ChevalleyStatement.lean
+      Statement of Lemma 4.1 (UL.S_lem_4_1) adapted from
+      UL/Stmt/lem_4_1.lean.
+
+Source archive
+https://github.com/hajiaghayi/Chevalley/blob/2274d68e74eb26163e12b303d91985d1b653106c/QuadraticChevalley-explorer.zip
+
+The changes are documented in lean/ColoredCube.md. The project supplies
+its own proof in lean/SmithOdd/CubeCorrespondence.lean.
+
+CSLib Frontier
+---------------
+The statement guide includes excerpts from CSLib Frontier at revision
+7c25159ebb6c524deab1ccb0128ec99b9b4c1baf.
+Copyright (c) 2026 Samuel Schlesinger. The TFNP file also credits
+Christian Reitwiessner. The upstream Apache 2.0 license and notices are
+included in supplements/smith-statement/CSLib-Frontier-LICENSE.txt and
+supplements/smith-statement/CSLib-Frontier-NOTICE.txt.

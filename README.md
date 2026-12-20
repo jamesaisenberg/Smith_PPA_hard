@@ -54,3 +54,14 @@ python3 -B checks/agreement.py
 | Three narrated films, diagrams and captions | [Rendering instructions](film/README.md) |
 
 The [verification notes](checks/README.md) explain the checks, reviews and limitations. The [shared data](checks/example.json) record the concrete circuits' output sizes, records, ring examples, tapes and component counts. Generated graph streams, dependency caches and speech models stay local. The rendered movies are on the Pages branch.
+
+## License
+
+The following licenses cover original work in this repository and on the [project website](https://jamesaisenberg.github.io/Smith_PPA_hard/).
+
+* **Code** is licensed under the [Apache License 2.0](LICENSE). This includes the original Lean formalization, Python and C++ implementations, tests, build scripts, website and visualization code, and film rendering tools.
+* **Paper, documentation and media** are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0). This includes the LaTeX manuscript, PDF, figures, explanatory text, videos, narration, transcripts and captions. For CC BY attribution, credit James Aisenberg, *Odd-degree SMITH is PPA-complete*, link to the [project](https://github.com/jamesaisenberg/Smith_PPA_hard) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
+
+**Exception for Hajiaghayi’s Lean sources.** Both [ChevalleyDefs.lean](lean/SmithOdd/ChevalleyDefs.lean) and [ChevalleyStatement.lean](lean/SmithOdd/ChevalleyStatement.lean) are excluded in full from both project licenses. This exclusion follows the adapted definitions and theorem statements wherever reproduced. Our independent [proof of the colored-cube correspondence](lean/SmithOdd/CubeCorrespondence.lean) is covered by Apache 2.0.
+
+Third-party materials retain their own terms. See [NOTICE](NOTICE), the [source comparison](lean/ColoredCube.md#source-correspondence) and the [CSLib Frontier notices](supplements/smith-statement/CSLib-Frontier-NOTICE.txt).

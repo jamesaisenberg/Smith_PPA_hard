@@ -32,6 +32,8 @@ The proof here stops at the colored cube. It does not formalize the later reduct
 
 ## Source correspondence
 
+**License exception.** The two files below, `ChevalleyDefs.lean` and `ChevalleyStatement.lean`, are excluded in full from the project's Apache 2.0 and CC BY 4.0 licenses. See [NOTICE](../NOTICE). The original proof in [CubeCorrespondence.lean](SmithOdd/CubeCorrespondence.lean) is licensed under [Apache 2.0](../LICENSE).
+
 The reference is [Hajiaghayi’s Lean archive](https://github.com/hajiaghayi/Chevalley/blob/2274d68e74eb26163e12b303d91985d1b653106c/QuadraticChevalley-explorer.zip) at commit `2274d68e74eb26163e12b303d91985d1b653106c`. Its Lean toolchain is 4.36.0-rc2. This project uses 4.37.0-rc2 and the CSLib Frontier revision in [lakefile.toml](lakefile.toml).
 
 * [ChevalleyDefs](SmithOdd/ChevalleyDefs.lean) takes the assignment, LEAF and encoding declarations from `UL/Def/def_3_0.lean` and the definitions in `UL/Def/def_4_0.lean`, including proofs that the encodings are injective. The port narrows imports, uses the Lean module header, omits comments, uses `encProd` for `encPair` and drops one unused `and_true` simplification in an injectivity proof.
