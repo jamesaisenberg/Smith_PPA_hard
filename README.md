@@ -1,47 +1,48 @@
-# A polynomial-time reduction from LEAF to odd-degree SMITH
+# Polynomial-time reductions between circuit LEAF and odd-degree SMITH
 
 James Aisenberg
 
-[Read the standalone statement](Challenge.lean) · [Read the proof of that statement](Solution.lean) · [Paper](https://github.com/jamesaisenberg/Smith_PPA_hard/blob/fa664bf706d38a58a358e248c2e295a9d13b68fb/paper/smith.pdf) · [Interactive construction and films](https://jamesaisenberg.github.io/Smith_PPA_hard/)
+[Statement](Challenge.lean) · [Proof](Solution.lean) · [Class theorems](Completeness.lean) · [Paper](https://github.com/jamesaisenberg/Smith_PPA_hard/blob/c9d825fbf7c97c8ff799f4278ac3d8f8edfd9ba2/paper/smith.pdf) · [Explorer and films](https://jamesaisenberg.github.io/Smith_PPA_hard/)
 
-Given a Hamiltonian cycle in a finite simple undirected graph of odd degrees, find a Hamiltonian cycle with a different undirected edge set. Papadimitriou asked whether this problem is PPA-complete in [open problem (4), p. 530](https://doi.org/10.1016/S0022-0000%2805%2980063-7). The theorem checked here proves the hardness direction.
+Given a Hamiltonian cycle in a finite simple undirected graph of odd degrees, find a Hamiltonian cycle with a different undirected edge set. Papadimitriou asked whether this problem is PPA-complete in [open problem (4), p. 530](https://doi.org/10.1016/S0022-0000%2805%2980063-7). This branch gives both directions of the proof, using the four-read construction for hardness. **Whether cubic SMITH is PPA-complete remains open.**
 
 ## What the comparison checks
 
-The single target is `SmithReduction.leaf_to_odd_smith`. One pair of polynomial-time functions works for all inputs.
+[Challenge.lean](Challenge.lean) imports only CSLib and Mathlib. Each of its two intentional `sorry` placeholders marks a proposition for comparison. [Solution.lean](Solution.lean) defines the same problems independently, proves agreement with the encodings and relations in the development, and proves both propositions.
 
-* **Input.** Two circuits each propose a neighbor of an n-bit string. Only reciprocal proposals between distinct strings give an edge. Duplicates count once. A valid answer is a nonzero leaf, or zero if its degree is even. This covers width zero and an invalid starting leaf. The statement defines evaluation even for malformed gates and wire references.
-* **Construction.** The builder outputs the vertex list, edge list and a Hamiltonian cycle. Adjacency ignores loops and multiplicity, and degrees count only declared vertices. Every degree is odd. There is an edge whose endpoints have equal degree and every other vertex has degree three. The instance always has another tour.
-* **Decoding.** Given the original input and any Hamiltonian cycle with a different undirected edge set, the decoder returns a valid answer. The closing edge counts. Reversal or cyclic rotation cannot qualify. The solver has no obligation to retain a particular edge.
-* **Cost.** Both functions run on deterministic binary multitape Turing machines in polynomial time and space in the length of their encoded inputs. The width is unary. Wire and vertex numbers are binary. The cost of encoding the graph and supplied tour is included.
+1. **From LEAF to SMITH.** In `SmithReduction.leaf_to_odd_smith`, one builder and decoder work for every input. Two circuits propose neighbors of each bit string. Distinct strings are adjacent when the proposals are mutual. Duplicate proposals count once. An answer is a nonzero vertex of degree one, or zero if its degree is even. This convention includes width zero and a starting vertex that is already an answer.
 
-[Challenge.lean](Challenge.lean) imports only CSLib and Mathlib. Its single intentional `sorry` marks the proposition to be checked. [Solution.lean](Solution.lean) independently declares the same definitions and proves the theorem without importing Challenge. It proves agreement with CSLib Frontier's input encoding and LEAF answers, preserves the output bit string when erasing the promise proofs, and identifies the neighbor counts and alternative tours. It then applies [`SmithOdd.TwoHubs.all_instances_and_all_tours`](SmithOdd/TwoHubs.lean).
+   The builder outputs a vertex list, an edge list and a Hamiltonian cycle. Exactly two vertices have degree greater than three. They are adjacent and have equal odd degree. The common degree is unbounded over inputs. All other vertices are cubic. Another tour exists. The decoder takes the original input and **any** second tour, even one that omits the exceptional edge. Undirected edge sets include the closing edge, so a rotation or reversal of the given tour does not qualify.
 
-The abstract hardness theorems in [PPAHardness.lean](SmithOdd/PPAHardness.lean) and [TwoHubs.lean](SmithOdd/TwoHubs.lean) use [Schlesinger's completeness theorem for circuit LEAF](https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/Computability/Complexity/Classes/TFNP/Subclasses/Completeness.lean). The comparator target gives the explicit reduction. The membership argument is in Section 10 of the paper. Whether cubic SMITH is PPA-complete remains open. The theorem permits the two distinguished degrees to be three and makes no separate unboundedness assertion.
+2. **From SMITH to LEAF.** In `SmithReduction.odd_smith_to_leaf`, the input may be any graph of odd degrees with a supplied tour. The theorem gives a builder and decoder, existence of a second tour, and a verifier that accepts exactly the encodings of alternative tours. An accepted word is no longer than the encoded input. Neither the exceptional vertices nor a restriction on degrees beyond oddness enter this direction.
 
-## Where the construction happens
+The machine model is a deterministic binary multitape Turing machine. All five functions have polynomial time and space bounds in their encoded input length. The width is unary. Wire and vertex numbers are binary. Adjacency ignores loops and multiplicity, degrees count only declared vertices, and promise proofs occupy no bits.
 
-1. [LeafTables](SmithOdd/LeafTables.lean) and [LeafSteps](SmithOdd/LeafSteps.lean) turn circuit incidences into two records and a sequence of tests. A public change identifies a leaf. Each private change has a partner obtained by flipping its target bit.
-2. [HubGraph](SmithOdd/HubGraph.lean), [RingExit](SmithOdd/RingExit.lean) and [MixedPlan](SmithOdd/MixedPlan.lean) turn the tests into connectivity questions. A tour through a marked edge selects a position on a ring.
-3. [LeafRegular](SmithOdd/LeafRegular.lean), [SelectorJoint](SmithOdd/SelectorJoint.lean) and [ReadChain](SmithOdd/ReadChain.lean) control the storage rings. Their role is to exclude spurious exits at private changes and between tests.
-4. [DoubleGraph](SmithOdd/DoubleGraph.lean) and [DoubleTour](SmithOdd/DoubleTour.lean) join two copies across the deleted marked edges. A second tour must change what happens in at least one copy, so the answer can be recovered without imposing a marked-edge condition.
+[Completeness.lean](Completeness.lean) proves the abstract PPA-completeness statements in CSLib Frontier, including `SmithOdd.list_corollary` for ordinary vertex-list answers and the strict two-hub problem. This step uses [Schlesinger's completeness theorem for circuit LEAF](https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/Computability/Complexity/Classes/TFNP/Subclasses/Completeness.lean). The direct comparisons cover the reductions and verification bounds. The class terminology and tape-dependent estimates in [MainTheorem.lean](MainTheorem.lean) are outside those two statements.
+
+## Where to read the proof
+
+* [ShortMain](ShortMain.lean) generates the calculation and its visit schedule. [Routes](Routes.lean), [SharedLayout](SharedLayout.lean) and [Share](Share.lean) implement four reads per block with a shared read between successive blocks.
+* [FullPassive](FullPassive.lean) checks the wiring. [Openings](Openings.lean) and [ShortComplete](ShortComplete.lean) determine which marked tours survive in the full graph. [PairedTours](PairedTours.lean) removes the mark by joining two copies. A changed tour changes at least one half.
+* [DirectMaps](DirectMaps.lean), [EdgeCount](EdgeCount.lean) and [ArbitraryDegree](ArbitraryDegree.lean) give the actual maps, size estimates and a family with growing exceptional degree. [StrictHubs](StrictHubs.lean) proves the strict promise.
+* [Rotation](Rotation.lean) and [PivotCount](PivotCount.lean) implement Thomason's suffix rotations and Papadimitriou's local pairing argument. [PathCode](PathCode.lean) reserves zero for the supplied cycle. [PathLeaf](PathLeaf.lean) recovers a different cycle from any other leaf. [Membership](Membership.lean) builds the reverse reduction. [PlainTour](PlainTour.lean) handles the verifier and answer length.
 
 ## Reproduce the checks
 
-Use elan with the committed toolchain and manifest. From the root of a fresh checkout on Linux with Bubblewrap available, run the comparison before building anything else.
+Use elan with the committed toolchain and manifest. From a fresh checkout on Linux with Bubblewrap available, run the comparison before building anything else.
 
 ```sh
 lake comparator
-lake build Solution
+lake build
 lake env leanchecker --verbose Solution
 ```
 
-The [comparator configuration](comparator.json) permits only `propext`, `Classical.choice` and `Quot.sound`. The [GitHub Actions workflow](.github/workflows/palomar.yml) runs Palomar's full mechanical preflight on a push to this branch. A preflight does not register a result.
+The [comparator configuration](comparator.json) permits only `propext`, `Classical.choice` and `Quot.sound`. The [GitHub Actions workflow](.github/workflows/palomar.yml) runs Palomar's full mechanical preflight on pushes to this branch. Registration is separate.
 
-## Provenance and review
+## Provenance
 
-The manuscript and Lean proof were developed together under James Aisenberg's direction. The proof was generated using OpenAI's GPT 6.3 Astra and Anthropic's Fable 5.2 and Opus 5.5. The [metadata](formalization.yaml) describe the roles of automation, review scope and prior work. The original project has [review notes](https://github.com/jamesaisenberg/Smith_PPA_hard/blob/fa664bf706d38a58a358e248c2e295a9d13b68fb/checks/README.md). These are AI-assisted checks. No independent human peer review is claimed.
+The manuscript and Lean proof were developed together under James Aisenberg's direction. The proof was generated using OpenAI's GPT 6.3 Astra and Anthropic's Fable 5.2 and Opus 5.5. The [metadata](formalization.yaml) describe automation, prior work and the scope of earlier reviews. No independent human peer review is claimed.
 
-This branch contains the full 217-module dependency closure of the [original graph theorem](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/fa664bf706d38a58a358e248c2e295a9d13b68fb/lean/SmithOdd), with 26 files migrated to the Lean module system. The statement and the proof relating it to the original definitions are new here. Hajiaghayi's work influenced the treatment of complete records, as discussed in Section 1.1 of the paper. The separate colored-cube application and its adapted Lean sources are outside this snapshot.
+This snapshot adapts [the four-read development](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/c9d825fbf7c97c8ff799f4278ac3d8f8edfd9ba2/lean) to Lean modules. It retains 186 unchanged support modules and the core definitions from the [earlier hardness proof](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/3760210dac31da73c08c032327bc171448562a6c). Hajiaghayi's work influenced the treatment of complete records as discussed in the paper. The colored-cube application and its adapted sources are outside this snapshot.
 
-This code is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [CSLib Frontier's upstream notices](CSLib-Frontier-NOTICE.txt). The manuscript and films linked above are distributed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The code is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [CSLib Frontier's notices](CSLib-Frontier-NOTICE.txt). The paper and films are distributed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

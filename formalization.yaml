@@ -1,14 +1,17 @@
 version: "v0.4"
 project:
-  name: "A polynomial-time reduction from LEAF to odd-degree SMITH"
+  name: "Polynomial-time reductions between circuit LEAF and odd-degree SMITH"
   description: >-
     Given a Hamiltonian cycle in a finite simple undirected graph of odd degrees,
     odd-degree SMITH asks for a cycle with a different undirected edge set.
-    We prove a uniform polynomial-time search reduction from circuit LEAF.
-    The construction always supplies a Hamiltonian cycle and admits another.
-    Every alternative cycle decodes to a LEAF answer. Two adjacent vertices
-    have equal odd degree and all remaining vertices have degree three.
-    This establishes PPA-hardness. Membership in PPA is proved separately in the paper.
+    We prove polynomial-time search reductions in both directions between this
+    problem and circuit LEAF. The forward construction uses four reads per block.
+    All vertices are cubic except two adjacent vertices of equal odd degree
+    greater than three. Their degree is unbounded across the constructed instances.
+    Any second cycle yields a LEAF answer. The reverse reduction works on every
+    promised graph. We prove totality, a polynomial-time verifier and a linear
+    bound on the encoded answer length. With the completeness of LEAF these
+    results give PPA-completeness, including under the two-vertex restriction.
   authors: [James Aisenberg]
   responsible_maintainers: [James Aisenberg]
   license: Apache-2.0
@@ -19,17 +22,24 @@ sources:
   - title: Odd-degree SMITH is PPA-complete
     authors: [James Aisenberg]
     type: preprint
-    id: https://github.com/jamesaisenberg/Smith_PPA_hard/blob/fa664bf706d38a58a358e248c2e295a9d13b68fb/paper/smith.pdf
+    id: https://github.com/jamesaisenberg/Smith_PPA_hard/blob/c9d825fbf7c97c8ff799f4278ac3d8f8edfd9ba2/paper/smith.pdf
     relationship: formalizes
-    location: Main hardness theorem, Sections 1–9 and Appendix C
+    location: Theorem 1 and Corollary 2, Sections 1–12
     note: >-
-      The manuscript and Lean development grew together. The proof here covers the
-      reduction, without the optional colored-cube application or the membership argument.
+      The manuscript and Lean development grew together. We compare both
+      directions on explicit encodings. The internal tape bounds are proved
+      separately in MainTheorem.lean.
+  - title: Hamiltonian Cycles and Uniquely Edge Colourable Graphs
+    authors: [A. G. Thomason]
+    id: https://doi.org/10.1016/S0167-5060(08)70511-9
+    relationship: background
+    location: Pages 260–261
+    note: Suffix rotations of spanning paths with a fixed first edge.
   - title: On the Complexity of the Parity Argument and Other Inefficient Proofs of Existence
     authors: [Christos H. Papadimitriou]
     id: https://doi.org/10.1016/S0022-0000(05)80063-7
     relationship: background
-    location: Theorem 9 and open problem (4), pages 516 and 530
+    location: Pages 500, 505, 516 and 530, including Theorem 9 and open problem (4)
     note: Membership, the parity framework and the question of PPA-completeness.
   - title: Completeness of canonical total search problems
     type: formalization
@@ -69,12 +79,18 @@ sources:
     relationship: background
     location: Technical report AC-TR-19-007, remark following Proposition 2.2
 related_formalizations:
-  - id: https://github.com/jamesaisenberg/Smith_PPA_hard/tree/fa664bf706d38a58a358e248c2e295a9d13b68fb/lean
+  - id: https://github.com/jamesaisenberg/Smith_PPA_hard/tree/c9d825fbf7c97c8ff799f4278ac3d8f8edfd9ba2/lean
     relationship: adapts
     note: >-
-      The same project's original proof. This snapshot retains the 217 modules
-      needed by TwoHubs, migrates module headers, and proves the statement
-      on raw lists using the original all-instances theorem.
+      The four-read proof and the membership argument. This snapshot ports
+      top-level files to Lean modules and extends RawStatement.lean in
+      Solution.lean to cover strict degree bounds and the reverse direction.
+  - id: https://github.com/jamesaisenberg/Smith_PPA_hard/tree/3760210dac31da73c08c032327bc171448562a6c
+    relationship: adapts
+    note: >-
+      The earlier hardness proof supplies the standalone definitions and
+      186 unchanged support modules. The construction and the pair of
+      compared statements have changed.
   - id: https://github.com/cslib-community/cslib-frontier/tree/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf
     relationship: builds-on
     note: >-
@@ -82,10 +98,10 @@ related_formalizations:
       its encoding, LEAF and polynomial-time definitions using CSLib and Mathlib.
 status:
   scope: >-
-    The checked declaration is the two-map reduction for all inputs and all
-    alternative tours. The development also derives abstract PPA-hardness.
-    Membership, the optional colored-cube lemma and any cubic hardness claim
-    are outside the comparison.
+    Two compared theorems give the search reductions in both directions,
+    the strict and unbounded degree guarantees, totality and verification
+    bounds for ordinary lists of vertices. Completeness.lean also derives
+    the class statements in CSLib Frontier. Cubic SMITH remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -105,21 +121,29 @@ automation:
     and the Palomar snapshot.
 fidelity:
   divergences: >-
-    The comparison spells out output validity on raw lists instead of using a
-    subtype. Encoded words agree. The paper's membership argument and its
-    optional colored-cube connection are outside the compared theorem.
+    The compared theorems use explicit machine bounds on framed lists.
+    The forward theorem states the promises as conclusions. The reverse
+    theorem takes them as hypotheses packaged in a subtype at no encoding
+    cost. The class names and the tape-dependent size estimates are outside
+    the comparison. The solution separately proves these results.
 review:
   status: agent-reviewed
-  reviewers: ["Anthropic Fable 5.2", "Anthropic Opus 5.5"]
+  reviewers: ["OpenAI GPT 6.3 Astra", "Anthropic Fable 5.2", "Anthropic Opus 5.5"]
   notes: >-
-    The models reviewed the manuscript. Fable also reviewed selected Lean sources
-    and the statement guide for the original development. These reviews preceded
-    the separate Palomar statement. No independent human peer review is claimed.
+    Astra reviewed the revised manuscript. Fable and Opus reviewed the earlier
+    manuscript, and Fable reviewed selected Lean sources and the original
+    statement guide. Those reviews predate these two comparator targets.
+    No independent human peer review is claimed.
 alignment:
   namespace: SmithReduction
   statements:
-    - source: Main hardness theorem of Odd-degree SMITH is PPA-complete
+    - source: Theorem 1 and Corollary 2, hardness and unbounded exceptional degree
       lean: SmithReduction.leaf_to_odd_smith
       module: Solution
       status: proved
-      note: Both maps are uniform and polynomial-time on the stated encodings.
+      note: The internal tape estimates are proved in SmithOdd.Short.Geometry.main.
+    - source: Corollary 2 and Section 12, membership and totality
+      lean: SmithReduction.odd_smith_to_leaf
+      module: Solution
+      status: proved
+      note: The statement covers every promised graph, including all cubic inputs.

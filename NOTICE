@@ -1,4 +1,4 @@
-A polynomial-time reduction from LEAF to odd-degree SMITH
+Polynomial-time reductions between circuit LEAF and odd-degree SMITH
 James Aisenberg
 
 The independently compiled statement in Challenge.lean and Solution.lean
@@ -23,3 +23,18 @@ modules, under CslibFrontier/Computability, are
 The graph is presented by a pair of lists in the statement. The proof checks
 the agreement with the library and the original project. See LICENSE for the
 Apache license and CSLib-Frontier-NOTICE.txt for the upstream notices.
+
+This edition adapts the four-read construction and membership proof from
+jamesaisenberg/Smith_PPA_hard at c9d825fbf7c97c8ff799f4278ac3d8f8edfd9ba2.
+Top-level proof files have been ported to the Lean module system.
+Solution.lean extends RawStatement.lean to both directions and strengthens
+the degree guarantee. Challenge.lean adapts the corresponding statement
+from 3760210dac31da73c08c032327bc171448562a6c in the same repository.
+HubPromise.lean extracts the promise and generic family lemma from that
+revision's SmithOdd/TwoHubs.lean. PairedTours.lean extends the splice
+argument from SmithOdd/DoubleTour.lean to unequal routes. The files
+under SmithOdd/ are unmodified from that revision.
+
+The path-certificate proof in PathCode.lean adapts the vertex-list argument
+from SmithOdd/HubVerifier.lean. The PPA membership construction uses Thomason's
+suffix rotations and the local pairing argument of Papadimitriou.
