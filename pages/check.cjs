@@ -21,9 +21,9 @@ const base = process.argv[2] || 'https://jamesaisenberg.github.io/Smith_PPA_hard
     await open('');
     await fit();
     if(process.env.SMITH_PREVIEW) await page.screenshot({path:process.env.SMITH_PREVIEW+'home.png',fullPage:true});
-    for (const [panel,tag,n,dur,score,lines] of [
-      ['film','proof',28,1958,'Speech',561],
-      ['worked-example','example',10,623,'Worked-example-speech',188]
+    for (const [panel,tag,n,dur] of [
+      ['film','proof',28,1958],
+      ['worked-example','example',10,623]
     ]) {
       const el = page.locator('#'+panel);
       assert.equal(await el.locator('ol a').count(),n);
@@ -55,7 +55,7 @@ const base = process.argv[2] || 'https://jamesaisenberg.github.io/Smith_PPA_hard
     for(let i=0;i<6;i++){
       await page.locator('#tabs button').nth(i).click();
       await fit();
-      assert.equal(await page.locator('#step').innerText(),'Step '+(i+1)+' of 6');
+      assert.equal(await page.locator('#step').textContent(),'Step '+(i+1)+' of 6');
       if(i===1) await page.locator('#options button').first().click();
     }
     assert.equal(await page.locator('#bits button').count(),127);

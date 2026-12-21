@@ -767,3 +767,253 @@ info: RawStatement.lean:250:0: 'SmithReduction.leaf_to_odd_smith' depends on axi
 info: Completeness.lean:41:0: 'SmithOdd.SMITH_odd_ppaComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Completeness.lean:42:0: 'SmithOdd.TwoHubs.ppaComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (7753 jobs).
+ℹ [7485/7753] Replayed DartColor
+info: DartColor.lean:45:0: 'SmithOdd.Dart.opposite' depends on axioms: [propext]
+info: DartColor.lean:46:0: 'SmithOdd.Dart.tail' depends on axioms: [propext]
+info: DartColor.lean:47:0: 'SmithOdd.Dart.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DartColor.lean:48:0: 'SmithOdd.Dart.veto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7487/7753] Replayed SmithSelector
+info: SmithSelector.lean:70:0: 'SmithOdd.SingleTemplate.nor' depends on axioms: [propext, Classical.choice]
+info: SmithSelector.lean:71:0: 'SmithOdd.SingleTemplate.color' depends on axioms: [propext, Classical.choice]
+ℹ [7493/7753] Replayed ShortReduction
+info: ShortReduction.lean:108:0: 'SmithOdd.Short.find_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortReduction.lean:109:0: 'SmithOdd.Short.Realization.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7495/7753] Replayed ShortUniform
+info: ShortUniform.lean:242:0: 'SmithOdd.Short.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7497/7753] Replayed ShortTape
+info: ShortTape.lean:188:0: 'SmithOdd.Short.Tape.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7503/7753] Replayed PathPhysical
+info: PathPhysical.lean:293:0: 'SmithOdd.OddPath.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7507/7753] Replayed EightMinimum
+info: EightMinimum.lean:95:0: 'SmithOdd.Hub.Eight.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EightMinimum.lean:96:0: 'SmithOdd.Hub.Eight.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7515/7753] Replayed Routes
+info: Routes.lean:128:0: 'SmithOdd.Fast.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Routes.lean:129:0: 'SmithOdd.Fast.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7517/7753] Replayed Products
+info: Products.lean:59:0: 'SmithOdd.Fast.product_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Products.lean:60:0: 'SmithOdd.Fast.two_copies' does not depend on any axioms
+info: Products.lean:61:0: 'SmithOdd.Fast.product_table' depends on axioms: [propext, Classical.choice]
+ℹ [7519/7753] Replayed Outside
+info: Outside.lean:91:0: 'SmithOdd.Fast.extend_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Outside.lean:92:0: 'SmithOdd.Fast.restrict_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Outside.lean:93:0: 'SmithOdd.Fast.writer_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7521/7753] Replayed Compact
+info: Compact.lean:183:0: 'SmithOdd.Hub.Compact.active_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Compact.lean:184:0: 'SmithOdd.Hub.Compact.passive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Compact.lean:185:0: 'SmithOdd.Hub.Compact.cuts_writer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7535/7753] Replayed Membership
+info: Membership.lean:35:0: 'SmithOdd.SMITH_odd_mem_PPA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Membership.lean:36:0: 'SmithOdd.another_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Membership.lean:37:0: 'SmithOdd.Rotate.to_circuit_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7541/7753] Built PathCost (1.1s)
+info: PathCost.lean:133:0: 'SmithOdd.OddPath.emit_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathCost.lean:134:0: 'SmithOdd.Hub.SmallChain.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathCost.lean:135:0: 'SmithOdd.Hub.SmallChain.emit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathCost.lean:136:0: 'SmithOdd.Hub.SmallChain.emit_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7543/7753] Built CompactChain (1.2s)
+info: CompactChain.lean:50:0: 'SmithOdd.Hub.CompactChain.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompactChain.lean:51:0: 'SmithOdd.Hub.CompactChain.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompactChain.lean:52:0: 'SmithOdd.Hub.CompactChain.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompactChain.lean:154:0: 'SmithOdd.Hub.CompactChain.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompactChain.lean:155:0: 'SmithOdd.Hub.CompactChain.emit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompactChain.lean:156:0: 'SmithOdd.Hub.CompactChain.emit_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7545/7753] Replayed Share
+info: Share.lean:64:0: 'SmithOdd.Fast.fold_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Share.lean:65:0: 'SmithOdd.Fast.restore_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Share.lean:66:0: 'SmithOdd.Fast.restore_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Share.lean:67:0: 'SmithOdd.Fast.shared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7547/7753] Replayed ShortSteps
+info: ShortSteps.lean:261:0: 'SmithOdd.Short.Steps.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7549/7753] Replayed ShortIsolation
+info: ShortIsolation.lean:217:0: 'SmithOdd.Short.Steps.private_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7551/7753] Replayed ShortPoly
+info: ShortPoly.lean:131:0: 'SmithOdd.Short.Tape.public_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7553/7753] Replayed ShortHard
+info: ShortHard.lean:72:0: 'SmithOdd.Short.exists_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7555/7753] Replayed ShortAdapter
+info: ShortAdapter.lean:62:0: 'SmithOdd.Short.Layout.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7569/7753] Replayed ShortCost
+info: ShortCost.lean:155:0: 'SmithOdd.Short.Visits.script_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7575/7753] Replayed ShortAddresses
+info: ShortAddresses.lean:159:0: 'SmithOdd.Short.Slots.all_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortAddresses.lean:160:0: 'SmithOdd.Short.Slots.addressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortAddresses.lean:161:0: 'SmithOdd.Short.Slots.framed_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7587/7753] Replayed ShortLine
+info: ShortLine.lean:111:0: 'SmithOdd.Short.Slots.global_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7593/7753] Replayed ShortGlobal
+info: ShortGlobal.lean:75:0: 'SmithOdd.Short.Slots.root_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7597/7753] Replayed ShortRootCost
+info: ShortRootCost.lean:119:0: 'SmithOdd.Short.Slots.commands_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7599/7753] Replayed ShortMain
+info: ShortMain.lean:117:0: 'SmithOdd.Short.short_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortMain.lean:118:0: 'SmithOdd.Short.with_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7601/7753] Replayed PathTrace
+info: PathTrace.lean:68:0: 'SmithOdd.Short.Visits.public_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathTrace.lean:69:0: 'SmithOdd.Hub.CompactChain.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathTrace.lean:70:0: 'SmithOdd.Hub.CompactChain.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathTrace.lean:71:0: 'SmithOdd.Hub.CompactChain.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7603/7753] Replayed PathEmit
+info: PathEmit.lean:68:0: 'SmithOdd.Short.Slots.ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathEmit.lean:69:0: 'SmithOdd.Short.Slots.emittedPath_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7605/7753] Replayed PathMain
+info: PathMain.lean:59:0: 'SmithOdd.Short.path_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathMain.lean:60:0: 'SmithOdd.Short.otherPathHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7607/7753] Replayed SharedLayout
+info: SharedLayout.lean:53:0: 'SmithOdd.Short.Slots.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedLayout.lean:54:0: 'SmithOdd.Short.Slots.only_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedLayout.lean:55:0: 'SmithOdd.Short.Slots.borrowed_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedLayout.lean:56:0: 'SmithOdd.Short.Slots.before_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7609/7753] Replayed TapeTransport
+info: TapeTransport.lean:99:0: 'SmithOdd.Short.Transport.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TapeTransport.lean:100:0: 'SmithOdd.Short.Transport.efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7611/7753] Replayed GraphEncoding
+info: GraphEncoding.lean:65:0: 'SmithOdd.Short.Transport.encode_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7613/7753] Replayed MarkedTapes
+info: MarkedTapes.lean:80:0: 'SmithOdd.Short.Layout.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7615/7753] Replayed RingRules
+info: RingRules.lean:183:0: 'SmithOdd.Short.Geometry.ring_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RingRules.lean:184:0: 'SmithOdd.Short.Geometry.lost_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7617/7753] Replayed MarkerIndex
+info: MarkerIndex.lean:139:0: 'SmithOdd.Short.Geometry.markers_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7621/7753] Replayed Dimensions
+info: Dimensions.lean:146:0: 'SmithOdd.Short.Geometry.shape_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimensions.lean:147:0: 'SmithOdd.Short.Geometry.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7625/7753] Replayed PortSet
+info: PortSet.lean:163:0: 'SmithOdd.Short.Geometry.Frame.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7627/7753] Replayed HubExpansion
+info: HubExpansion.lean:122:0: 'SmithOdd.Short.Geometry.Frame.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HubExpansion.lean:123:0: 'SmithOdd.Short.Geometry.Frame.joined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7629/7753] Replayed Unspliced
+info: Unspliced.lean:96:0: 'SmithOdd.Short.Geometry.Frame.PairedEnds.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7631/7753] Replayed ExpansionCost
+info: ExpansionCost.lean:72:0: 'SmithOdd.Short.Geometry.Frame.efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7635/7753] Replayed HoleRules
+info: HoleRules.lean:140:0: 'SmithOdd.Short.Geometry.Frame.Matching.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HoleRules.lean:141:0: 'SmithOdd.Short.Geometry.Frame.Matching.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7637/7753] Replayed RootMoves
+info: RootMoves.lean:113:0: 'SmithOdd.Short.Geometry.Frame.Matching.root_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RootMoves.lean:114:0: 'SmithOdd.Short.Geometry.Frame.of_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7639/7753] Replayed PhaseIO
+info: PhaseIO.lean:114:0: 'SmithOdd.Short.Geometry.phases_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhaseIO.lean:115:0: 'SmithOdd.Short.Geometry.place_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhaseIO.lean:116:0: 'SmithOdd.Short.Geometry.place_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhaseIO.lean:117:0: 'SmithOdd.Short.Geometry.phases_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7641/7753] Replayed PortCount
+info: PortCount.lean:134:0: 'SmithOdd.Short.Geometry.half_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PortCount.lean:135:0: 'SmithOdd.Short.Geometry.degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PortCount.lean:136:0: 'SmithOdd.Short.Geometry.two_hubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7643/7753] Replayed Interface
+info: Interface.lean:181:0: 'SmithOdd.Short.Geometry.Diagram.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Interface.lean:182:0: 'SmithOdd.Short.Geometry.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Interface.lean:183:0: 'SmithOdd.Short.Geometry.leafTours' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7645/7753] Replayed PathNatural
+info: PathNatural.lean:127:0: 'SmithOdd.Short.Geometry.root_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7647/7753] Replayed CoreColors
+info: CoreColors.lean:109:0: 'SmithOdd.Short.Geometry.Frame.read_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoreColors.lean:110:0: 'SmithOdd.Short.Geometry.Frame.write_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7649/7753] Replayed RowNormal
+info: RowNormal.lean:134:0: 'SmithOdd.Short.Geometry.Frame.passive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RowNormal.lean:135:0: 'SmithOdd.Short.Geometry.Frame.Matching.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7651/7753] Replayed RingColors
+info: RingColors.lean:115:0: 'SmithOdd.Short.Geometry.row_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RingColors.lean:116:0: 'SmithOdd.Short.Geometry.Frame.active_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7653/7753] Replayed WireNames
+info: WireNames.lean:126:0: 'SmithOdd.Short.Geometry.skeleton_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WireNames.lean:127:0: 'SmithOdd.Short.Geometry.loom_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7655/7753] Replayed EndpointSets
+info: EndpointSets.lean:146:0: 'SmithOdd.Short.Geometry.Frame.split_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7657/7753] Replayed Skeleton
+info: Skeleton.lean:104:0: 'SmithOdd.Short.Geometry.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7659/7753] Built RootPorts (1.2s)
+info: RootPorts.lean:128:0: 'SmithOdd.Short.Geometry.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7661/7753] Replayed SocketColors
+info: SocketColors.lean:111:0: 'SmithOdd.Short.Geometry.Frame.Hole.put_root_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7663/7753] Replayed PathLift
+info: PathLift.lean:35:0: 'SmithOdd.Short.Geometry.put_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7665/7753] Replayed Shrink
+info: Shrink.lean:102:0: 'SmithOdd.Short.Geometry.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Shrink.lean:103:0: 'SmithOdd.Short.Geometry.piece_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7667/7753] Replayed Bridges
+info: Bridges.lean:123:0: 'SmithOdd.Short.Geometry.to_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7669/7753] Replayed PassiveTest
+info: PassiveTest.lean:91:0: 'SmithOdd.Short.Geometry.passive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7671/7753] Replayed ActivePath
+info: ActivePath.lean:71:0: 'SmithOdd.Short.Geometry.Punctured.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ActivePath.lean:72:0: 'SmithOdd.Short.Geometry.put_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7673/7753] Replayed ActiveTest
+info: ActiveTest.lean:122:0: 'SmithOdd.Short.Geometry.active_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ActiveTest.lean:123:0: 'SmithOdd.Short.Geometry.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7675/7753] Replayed Writers
+info: Writers.lean:112:0: 'SmithOdd.Short.Geometry.owner_home' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Writers.lean:113:0: 'SmithOdd.Short.Geometry.offset_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7677/7753] Replayed ReadOrder
+info: ReadOrder.lean:123:0: 'SmithOdd.Short.Geometry.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadOrder.lean:124:0: 'SmithOdd.Short.Geometry.extra_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7679/7753] Replayed Patch
+info: Patch.lean:93:0: 'SmithOdd.Short.Geometry.lead_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Patch.lean:94:0: 'SmithOdd.Short.Geometry.groups_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7681/7753] Replayed ReadCost
+info: ReadCost.lean:117:0: 'SmithOdd.Short.Geometry.others_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadCost.lean:118:0: 'SmithOdd.Short.Geometry.cables_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7683/7753] Replayed PatchCost
+info: PatchCost.lean:91:0: 'SmithOdd.Short.Geometry.bridges_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7685/7753] Built DataTable (1.0s)
+info: DataTable.lean:101:0: 'SmithOdd.Short.Geometry.by_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DataTable.lean:102:0: 'SmithOdd.Short.Geometry.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7687/7753] Replayed PatchPorts
+info: PatchPorts.lean:104:0: 'SmithOdd.Short.Geometry.harness_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7689/7753] Replayed Coverage
+info: Coverage.lean:78:0: 'SmithOdd.Short.Geometry.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7691/7753] Replayed CableColors
+info: CableColors.lean:84:0: 'SmithOdd.Short.Geometry.cables_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7693/7753] Replayed TieSpec
+info: TieSpec.lean:131:0: 'SmithOdd.Short.Geometry.bridge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TieSpec.lean:132:0: 'SmithOdd.Short.Geometry.write_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7695/7753] Replayed PassiveData
+info: PassiveData.lean:130:0: 'SmithOdd.Short.Geometry.links_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PassiveData.lean:131:0: 'SmithOdd.Short.Geometry.links_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7697/7753] Replayed FullPassive
+info: FullPassive.lean:117:0: 'SmithOdd.Short.Geometry.wires_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FullPassive.lean:118:0: 'SmithOdd.Short.Geometry.valid_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FullPassive.lean:119:0: 'SmithOdd.Short.Geometry.root_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7711/7753] Built IdleRead (1.2s)
+✔ [7723/7753] Built ProgramOpen (1.7s)
+ℹ [7729/7753] Replayed Openings
+info: Openings.lean:113:0: 'SmithOdd.Short.Geometry.openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7731/7753] Replayed ShortComplete
+info: ShortComplete.lean:47:0: 'SmithOdd.Short.Geometry.graph_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortComplete.lean:48:0: 'SmithOdd.Short.Geometry.graph_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortComplete.lean:49:0: 'SmithOdd.Short.Geometry.marked_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortComplete.lean:50:0: 'SmithOdd.Short.Geometry.leaf_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortComplete.lean:51:0: 'SmithOdd.Short.Geometry.ppaHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ShortComplete.lean:52:0: 'SmithOdd.Short.Geometry.twoHubHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7733/7753] Replayed DirectMaps
+info: DirectMaps.lean:74:0: 'SmithOdd.Short.Geometry.build_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectMaps.lean:75:0: 'SmithOdd.Short.Geometry.decode_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectMaps.lean:76:0: 'SmithOdd.Short.Geometry.decode_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7735/7753] Replayed EdgeCount
+info: EdgeCount.lean:71:0: 'SmithOdd.Short.Geometry.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EdgeCount.lean:72:0: 'SmithOdd.Short.Geometry.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7737/7753] Replayed ArbitraryDegree
+info: ArbitraryDegree.lean:40:0: 'SmithOdd.Short.Geometry.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7739/7753] Replayed MainTheorem
+info: MainTheorem.lean:40:0: 'SmithOdd.Short.Geometry.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MainTheorem.lean:41:0: 'SmithOdd.Short.Geometry.ppaHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MainTheorem.lean:42:0: 'SmithOdd.Short.Geometry.twoHubHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7741/7753] Replayed RawStatement
+info: RawStatement.lean:250:0: 'SmithReduction.leaf_to_odd_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7743/7753] Replayed ListVersion
+info: ListVersion.lean:15:0: 'SmithOdd.Short.Geometry.list_ppaHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListVersion.lean:16:0: 'SmithOdd.SMITH_odd_mem_FNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7745/7753] Replayed PairedTours
+info: PairedTours.lean:133:0: 'SmithOdd.Short.Geometry.doubled_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7747/7753] Replayed PlainTour
+info: PlainTour.lean:76:0: 'SmithOdd.Plain.ppaComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7749/7753] Replayed StrictHubs
+info: StrictHubs.lean:71:0: 'SmithOdd.StrictHubs.ppaComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StrictHubs.lean:72:0: 'SmithOdd.StrictHubs.plainComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7751/7753] Replayed Completeness
+info: Completeness.lean:41:0: 'SmithOdd.SMITH_odd_ppaComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Completeness.lean:42:0: 'SmithOdd.TwoHubs.ppaComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7753 jobs).

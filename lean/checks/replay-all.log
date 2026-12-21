@@ -1,3 +1,13 @@
+replaying Completeness
+replaying StrictHubs
+replaying PlainTour
+replaying Membership
+replaying RotationCost
+replaying PathLeaf
+replaying PathCode
+replaying PivotCount
+replaying Rotation
+replaying PairedTours
 replaying ListVersion
 replaying RawStatement
 replaying MainTheorem
@@ -307,13 +317,3 @@ replaying SmithOdd.TileLabels
 replaying SmithOdd.HalfPublic
 replaying SmithOdd.HubStores
 replaying SmithOdd.Placement
-replaying PairedTours
-replaying Rotation
-replaying PivotCount
-replaying PathCode
-replaying PathLeaf
-replaying RotationCost
-replaying Membership
-replaying PlainTour
-replaying StrictHubs
-replaying Completeness
