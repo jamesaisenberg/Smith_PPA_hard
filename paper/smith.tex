@@ -32,19 +32,13 @@
 \maketitle
 
 \begin{abstract}
-In odd-degree \sm{} we are given a Hamiltonian cycle in a finite simple
-undirected graph in which every vertex has odd degree, and we must find a
-second Hamiltonian cycle. Papadimitriou showed in 1994 that this problem
-lies in PPA and asked whether it is PPA-complete. We prove that it is.
-This version gives a shorter construction and a Lean~4 proof of both
-directions. In our graphs every vertex has degree three except two adjacent vertices
-of equal odd degree, and this common degree is unbounded. The reduction
-starts from circuit \lf. The leaves correspond bijectively to the assignments
-on which one designated step of a Boolean calculation changes truth value.
-Perfect matchings along a path realize the calculation. Even
-cycles store the tape bits and hide every other change. The output graph
-has size linear in the length of the calculation tape. Whether cubic
-\sm{} is PPA-complete remains open.
+Given a Hamiltonian cycle in a finite simple undirected graph in which
+every vertex has odd degree, the problem of odd-degree \sm{} is to
+find a second Hamiltonian cycle. We prove that this problem is
+PPA-complete. We formalize the polynomial-time hardness reduction in
+Lean~4. In our construction, every vertex has degree three except for
+two adjacent vertices whose common odd degree can be arbitrarily large.
+Whether cubic \sm{} is PPA-complete remains~open.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
