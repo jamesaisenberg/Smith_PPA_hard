@@ -1,0 +1,125 @@
+version: "v0.4"
+project:
+  name: "A polynomial-time reduction from LEAF to odd-degree SMITH"
+  description: >-
+    Given a Hamiltonian cycle in a finite simple undirected graph of odd degrees,
+    odd-degree SMITH asks for a cycle with a different undirected edge set.
+    We prove a uniform polynomial-time search reduction from circuit LEAF.
+    The construction always supplies a Hamiltonian cycle and admits another.
+    Every alternative cycle decodes to a LEAF answer. Two adjacent vertices
+    have equal odd degree and all remaining vertices have degree three.
+    This establishes PPA-hardness. Membership in PPA is proved separately in the paper.
+  authors: [James Aisenberg]
+  responsible_maintainers: [James Aisenberg]
+  license: Apache-2.0
+classification:
+  arxiv: [cs.CC, math.CO]
+  msc2020: [68Q17, 05C45]
+sources:
+  - title: Odd-degree SMITH is PPA-complete
+    authors: [James Aisenberg]
+    type: preprint
+    id: https://github.com/jamesaisenberg/Smith_PPA_hard/blob/fa664bf706d38a58a358e248c2e295a9d13b68fb/paper/smith.pdf
+    relationship: formalizes
+    location: Main hardness theorem, Sections 1–9 and Appendix C
+    note: >-
+      The manuscript and Lean development grew together. The proof here covers the
+      reduction, without the optional colored-cube application or the membership argument.
+  - title: On the Complexity of the Parity Argument and Other Inefficient Proofs of Existence
+    authors: [Christos H. Papadimitriou]
+    id: https://doi.org/10.1016/S0022-0000(05)80063-7
+    relationship: background
+    location: Theorem 9 and open problem (4), pages 516 and 530
+    note: Membership, the parity framework and the question of PPA-completeness.
+  - title: Completeness of canonical total search problems
+    type: formalization
+    authors: [Samuel Schlesinger]
+    id: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/Computability/Complexity/Classes/TFNP/Subclasses/Completeness.lean
+    relationship: background
+    location: Cslib.Complexity.Leaf_searchComplete
+    note: Completeness of the circuit LEAF relation used to infer PPA-hardness.
+  - title: Quadratic Chevalley over the Binary Field Is PPA-Complete
+    authors: [Mohammad Hajiaghayi]
+    id: https://hexagonmath.org/2612.03067v1
+    relationship: background
+    location: Sections 4.1–4.2
+    note: >-
+      Read during the development. Both arguments use a complete record while checking
+      another record one coordinate at a time. The graph proof here is independent of
+      the colored-cube lemma and its Lean sources.
+  - title: Fast Hamiltonicity checking via bases of perfect matchings
+    authors: [Marek Cygan, Stefan Kratsch, Jesper Nederlof]
+    id: https://doi.org/10.1145/3148227
+    relationship: background
+    note: The four-end identity for matching connectivity.
+  - title: Near polygons and Fischer spaces
+    authors: [A. E. Brouwer, A. M. Cohen, J. I. Hall, H. A. Wilbrink]
+    id: https://doi.org/10.1007/BF01264034
+    relationship: background
+    note: Earlier implicit form of the four-end rule.
+  - title: Uniquely Hamiltonian graphs
+    authors: [Fabian Rico Leder]
+    id: https://repositum.tuwien.ac.at/handle/20.500.12708/160080
+    type: diploma thesis
+    relationship: background
+    note: Degree-preserving doubling as attributed by Klocker, Fleischner and Raidl.
+  - title: A lower bound for the smallest uniquely Hamiltonian planar graph with minimum degree three
+    authors: [Benedikt Klocker, Herbert Fleischner, Günther R. Raidl]
+    id: https://ac.tuwien.ac.at/files/tr/ac-tr-19-007.pdf
+    relationship: background
+    location: Technical report AC-TR-19-007, remark following Proposition 2.2
+related_formalizations:
+  - id: https://github.com/jamesaisenberg/Smith_PPA_hard/tree/fa664bf706d38a58a358e248c2e295a9d13b68fb/lean
+    relationship: adapts
+    note: >-
+      The same project's original proof. This snapshot retains the 217 modules
+      needed by TwoHubs, migrates module headers, and proves the statement
+      on raw lists using the original all-instances theorem.
+  - id: https://github.com/cslib-community/cslib-frontier/tree/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf
+    relationship: builds-on
+    note: >-
+      The proof imports CSLib Frontier. The standalone statement specializes
+      its encoding, LEAF and polynomial-time definitions using CSLib and Mathlib.
+status:
+  scope: >-
+    The checked declaration is the two-map reduction for all inputs and all
+    alternative tours. The development also derives abstract PPA-hardness.
+    Membership, the optional colored-cube lemma and any cubic hardness claim
+    are outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT 6.3 Astra", "Anthropic Fable 5.2", "Anthropic Opus 5.5"]
+      framework: "OpenAI Codex and Claude Code"
+      tool_setup: >-
+        AI agents generated the proof and worked on the research, formalization,
+        exposition and checks. Codex used Lean 4, Lake, Lean tactics, Python
+        and kernel replay to develop and test the formalization. Claude models
+        contributed proof ideas, criticism and exposition reviews.
+  notes: >-
+    James Aisenberg directed the research, requested proof and statement checks
+    and edited the paper. Codex prepared the separate statement, its proof
+    and the Palomar snapshot.
+fidelity:
+  divergences: >-
+    The comparison spells out output validity on raw lists instead of using a
+    subtype. Encoded words agree. The paper's membership argument and its
+    optional colored-cube connection are outside the compared theorem.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Fable 5.2", "Anthropic Opus 5.5"]
+  notes: >-
+    The models reviewed the manuscript. Fable also reviewed selected Lean sources
+    and the statement guide for the original development. These reviews preceded
+    the separate Palomar statement. No independent human peer review is claimed.
+alignment:
+  namespace: SmithReduction
+  statements:
+    - source: Main hardness theorem of Odd-degree SMITH is PPA-complete
+      lean: SmithReduction.leaf_to_odd_smith
+      module: Solution
+      status: proved
+      note: Both maps are uniform and polynomial-time on the stated encodings.

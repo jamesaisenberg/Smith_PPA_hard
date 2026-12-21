@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["SmithReduction.leaf_to_odd_smith"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

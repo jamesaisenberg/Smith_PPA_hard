@@ -1,0 +1,25 @@
+A polynomial-time reduction from LEAF to odd-degree SMITH
+James Aisenberg
+
+The independently compiled statement in Challenge.lean and Solution.lean
+specializes and reorganizes definitions from CSLib Frontier at
+https://github.com/cslib-community/cslib-frontier/tree/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf
+under the Apache License, Version 2.0.
+
+Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
+Copyright (c) 2026 Christian Reitwiessner. All rights reserved.
+
+The adapted material includes Boolean gate numbering, gate evaluation,
+circuit codes, width normalization, the circuit LEAF relation, graph encodings,
+unary encoding and the quantified machine bounds. The corresponding source
+modules, under CslibFrontier/Computability, are
+
+  Circuit/Boolean/{Encoding,EvaluationTime}.lean
+  Circuit/Encoding/{Basic,Evaluation,EvaluationTime}.lean
+  Complexity/Classes/TFNP/{Subclasses,Subclasses/Principles}.lean
+  Complexity/Problems/Graph.lean
+  Machines/Turing/MultiTape/{PolyTime,Encodings/Unary}.lean
+
+The graph is presented by a pair of lists in the statement. The proof checks
+the agreement with the library and the original project. See LICENSE for the
+Apache license and CSLib-Frontier-NOTICE.txt for the upstream notices.
