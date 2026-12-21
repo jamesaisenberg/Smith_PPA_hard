@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#163746;font:17px/1.55 system-ui,sans-serif}
+main{max-width:1170px;margin:auto;padding:32px clamp(18px,4vw,50px)}
+a{color:#006458;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,summary:hover{color:#ac441d}
+h1,h2,.lead{font-family:Georgia,serif;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(36px,5.3vw,67px);line-height:1.1;margin:35px 0 18px;letter-spacing:-.028em}
+h1 span{white-space:nowrap}
+h2{font-size:clamp(26px,3vw,35px);line-height:1.16;margin:8px 0 16px}
+p{margin:.6em 0}
+header p{max-width:790px}
+.lead{font-size:clamp(21px,2.5vw,26px);line-height:1.34}
+.byline,.links,nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em 1.1em}
+.byline{border-bottom:1px solid #bccfc9;padding-bottom:16px;justify-content:space-between}
+.byline,small{font-size:13px;color:#096b5b;font-weight:650;letter-spacing:1.35px;text-transform:uppercase}
+nav{margin:26px 0 38px;gap:12px}
+nav a{padding:11px 18px;background:#143b49;color:white;border-radius:7px;text-decoration:none}
+nav a:first-child{background:#006559}
+nav small{font-size:11px;margin-left:4px;color:#c9e8e2}
+nav a:hover{background:#084d5a;color:white}
+section,aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding:28px 0 36px}
+.films,footer{border-top:1px solid #bccfc9}
+article,aside{scroll-margin-top:20px}
+video{display:block;background:#102936;border-radius:8px;width:100%;aspect-ratio:16/9}
+.links,footer{font-size:15px}
+aside{background:#e3eee8;padding:26px 28px;border-radius:9px}
+details{padding:.2em 0}
+summary{color:#006458;cursor:pointer;font-weight:620}
+ol{list-style:none;margin:.5em 0;padding:0;font-size:15px}
+li a{display:flex;gap:14px;padding:6px;text-decoration:none;border-bottom:1px solid #d9e0dc;color:#173846}
+li a:hover,li a[aria-current]{background:#e3eee8}
+time{font-variant-numeric:tabular-nums;color:#006559}
+footer{padding:16px 0;color:#415866}
+@media(max-width:760px){
+  main{padding-top:18px}section,aside{grid-template-columns:minmax(0,1fr);gap:24px}
+  aside{padding:18px}nav{gap:9px;font-size:15px}nav a{padding:10px}
+  .byline,small{font-size:12px}.links{gap:.4em .85em}h1{margin-top:24px}
+}

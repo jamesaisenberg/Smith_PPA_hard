@@ -1,0 +1,704 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>From one edge to a second tour · Reading score</title>
+<style>
+body{font:18px/1.5 system-ui,sans-serif;color:#172a41;margin:auto;max-width:64rem;padding:1rem 5vw 8rem;background:#fbfcff}
+h1,h2{font-family:Georgia,serif;line-height:1.1} h1{font-size:clamp(2rem,6vw,3.6rem);margin:.4em 0}
+h2{border-top:2px solid #365673;padding-top:1em;margin-top:2.4em}h3{font-size:1rem;margin-top:2em;color:#536075}
+strong{color:#006456;background:#c9f5e9;border-radius:.25rem;padding:.08rem .15rem}
+em{font-style:normal;color:#514389;border-bottom:2px solid #bea3e4}
+p{max-width:46em}time,b{color:#546983;font:14px monospace;white-space:nowrap}
+article{padding:.6em 0;border-bottom:1px solid #dae4ee} .groups{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35em .6em}
+span{border-top:2px solid #99b1cb;border-radius:6px;padding:.3em .45em;background:white}
+.player{position:sticky;top:0;z-index:2;background:#fbfcfff5;display:flex;align-items:center;gap:1em;border-bottom:1px solid #99b1cb;padding:.5em 0;font-size:.85em}
+audio{flex:1 1 auto;width:0;min-width:130px;height:38px}
+h2,article{scroll-margin-top:6rem}
+button,.browse{font:inherit;cursor:pointer;color:#105751;background:#e0f2ec;border:none;border-radius:6px;padding:.25rem .65rem}
+button:hover,.browse:hover,article.playing button{color:white;background:#136452}
+article.playing{background:#eff7ff}
+#hint{font-size:.9em;color:#805000}
+summary{cursor:pointer;color:#42587c;font-size:.78em;margin-left:5.5rem}
+code{overflow-wrap:anywhere;font-size:1rem}a{color:#136452}nav{columns:2;font-size:1rem}nav a{display:block;break-inside:avoid;margin-bottom:.5rem}
+@media(max-width:640px){nav{columns:1}time{width:100%}summary{margin:0}}
+</style><header id=top><b>SMITH &nbsp; / &nbsp; NARRATION</b><h1>From one edge to a second tour</h1>
+<p>Each row is one spoken sentence. A top rule groups words read together.
+<strong>Highlights</strong> mark intended emphasis and <em>underlines</em> attach a detail to the phrase containing it. A diamond marks a phrasing break. The pause after each sentence is timed separately. Ordinary commas keep their usual role.</p>
+<p>Open a row’s phonemes to see the input to the voice model. The phrase groups guide pronunciation. They are editorial choices and do not specify exact pitch or timing.</p></header>
+<section class=player><audio id=track controls preload=none src="SMITH-worked-example.mp4"></audio>
+<label class=browse>Choose local MP4<input id=picker type=file hidden accept="video/mp4"></label></section>
+<p id=hint role=status>Use a timestamp to hear one sentence. Keep this file beside SMITH-worked-example.mp4 or choose the film on your computer.</p><nav>
+<a href="#c1">01 &nbsp; One edge on two names</a>
+<a href="#c2">02 &nbsp; Two darts and four incidences</a>
+<a href="#c3">03 &nbsp; Options and the two pairings</a>
+<a href="#c4">04 &nbsp; The tape and the flag bits</a>
+<a href="#c5">05 &nbsp; The public hole</a>
+<a href="#c6">06 &nbsp; Counting the marked graph</a>
+<a href="#c7">07 &nbsp; Zooming into the y ring</a>
+<a href="#c8">08 &nbsp; Reading a leaf back</a>
+<a href="#c9">09 &nbsp; Two halves and a second tour</a>
+<a href="#c10">10 &nbsp; The whole path in one view</a>
+</nav>
+<h2 id=c1>01 &nbsp; One edge on two names</h2><a href="#top">Contents ↑</a>
+<h3>n = 1, names 0 and 1</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:00" data-t="0.52000" data-stop="3.07671">▶ 00:00</button></time>
+<span>Let&#x27;s build a SMITH instance from a single edge.</span>
+</div><details><summary>Phonemes · 2.56 s · 0.37 s pause</summary><code>lˈɛts bˈɪld ɐ smˈɪθ ˈɪnstəns fɹʌm ɐ sˈɪŋɡəl ˈɛdʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:03" data-t="3.44671" data-stop="4.91608">▶ 00:03</button></time>
+<span>Start with just <strong>one bit</strong>.</span>
+</div><details><summary>Phonemes · 1.47 s · 0.48 s pause</summary><code>stˈɑːɹt wɪð dʒˈʌst wˈʌn bˈɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:05" data-t="5.39608" data-stop="7.42117">▶ 00:05</button></time>
+<span>There are two names, zero and one.</span>
+</div><details><summary>Phonemes · 2.03 s · 0.48 s pause</summary><code>ðɛɹˌɑːɹ tˈuː nˈeɪmz, zˈiəɹoʊ ænd wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:07" data-t="7.90117" data-stop="10.64592">▶ 00:07</button></time>
+<span>The first proposal circuit always outputs one.</span>
+</div><details><summary>Phonemes · 2.74 s · 0.37 s pause</summary><code>ðə fˈɜːst pɹəpˈoʊzəl sˈɜːkɪt ˈɔːlweɪz ˈaʊtpˌʊts wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:11" data-t="11.01592" data-stop="12.97504">▶ 00:11</button></time>
+<span>The second always outputs zero.</span>
+</div><details><summary>Phonemes · 1.96 s · diagram transition</summary><code>ðə sˈɛkənd ˈɔːlweɪz ˈaʊtpˌʊts zˈiəɹoʊ.</code></details></article>
+<h3>Each name proposes 1 and 0</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:14" data-t="14.25667" data-stop="16.16442">▶ 00:14</button></time>
+<span>Each name proposes both names.</span>
+</div><details><summary>Phonemes · 1.91 s · 0.37 s pause</summary><code>ˈiːtʃ nˈeɪm pɹəpˈoʊzᵻz bˈoʊθ nˈeɪmz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:16" data-t="16.53442" data-stop="18.16587">▶ 00:16</button></time>
+<span>Throw out the self proposals.</span>
+</div><details><summary>Phonemes · 1.63 s · 0.76 s pause</summary><code>θɹˈoʊ ˈaʊt ðə sˈɛlf pɹəpˈoʊzəlz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:18" data-t="18.92587" data-stop="22.69942">▶ 00:18</button></time>
+<span>Zero still proposes one, and one still proposes zero.</span>
+</div><details><summary>Phonemes · 3.77 s · 0.48 s pause</summary><code>zˈiəɹoʊ stˈɪl pɹəpˈoʊzᵻz wˈʌn, ænd wˈʌn stˈɪl pɹəpˈoʊzᵻz zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:23" data-t="23.17942" data-stop="26.29917">▶ 00:23</button></time>
+<span>So there&#x27;s exactly <strong>one</strong> undirected edge between them.</span>
+</div><details><summary>Phonemes · 3.12 s · diagram transition</summary><code>sˌoʊ ðɛɹz ɛɡzˈæktli wˈʌn ʌndᵻɹˈɛktᵻd ˈɛdʒ bᵻtwˈiːn ðˌɛm.</code></details></article>
+<h3>0 — 1, both names are leaves</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:27" data-t="27.79833" data-stop="29.28212">▶ 00:27</button></time>
+<span>Both names have degree one.</span>
+</div><details><summary>Phonemes · 1.48 s · 0.37 s pause</summary><code>bˈoʊθ nˈeɪmz hæv dᵻɡɹˈiː wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:29" data-t="29.65212" data-stop="31.15492">▶ 00:29</button></time>
+<span>That makes them both leaves.</span>
+</div><details><summary>Phonemes · 1.50 s · 0.37 s pause</summary><code>ðæt mˌeɪks ðˌɛm bˈoʊθ lˈiːvz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:31" data-t="31.52492" data-stop="32.59604">▶ 00:31</button></time>
+<span>We&#x27;re given zero.</span>
+</div><details><summary>Phonemes · 1.07 s · 0.37 s pause</summary><code>wɪɹ ɡˈɪvən zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:32" data-t="32.96604" data-stop="34.97933">▶ 00:32</button></time>
+<span>The only possible answer is <strong>one</strong>.</span>
+</div><details><summary>Phonemes · 2.01 s · 0.76 s pause</summary><code>ðɪ ˈoʊnli pˈɑːsᵻbəl ˈænsɚɹ ɪz wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:35" data-t="35.73933" data-stop="39.03421">▶ 00:35</button></time>
+<span>Let&#x27;s see how a second tour of a much bigger graph tells us that.</span>
+</div><details><summary>Phonemes · 3.29 s · diagram transition</summary><code>lˈɛts sˈiː hˌaʊ ɐ sˈɛkənd tˈʊɹ əvə mˈʌtʃ bˈɪɡɚ ɡɹˈæf tˈɛlz ˌʌs ðˈæt.</code></details></article>
+<h3>Goal   •   recover leaf 1 from any second tour</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:40" data-t="40.50667" data-stop="47.68538">▶ 00:40</button></time>
+<span>We&#x27;ll follow the edge through the calculation, locate its two leaf tapes, then zoom all the way down to a single ring.</span>
+</div><details><summary>Phonemes · 7.18 s · 0.37 s pause</summary><code>wiːl fˈɑːloʊ ðɪ ˈɛdʒ θɹuː ðə kˌælkjʊlˈeɪʃən, loʊkˈeɪt ɪts tˈuː lˈiːf tˈeɪps, ðˈɛn zˈuːm ˈɔːl ðə wˈeɪ dˌaʊn tʊ ɐ sˈɪŋɡəl ɹˈɪŋ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:48" data-t="48.05537" data-stop="49.10025">▶ 00:48</button></time>
+<span>Watch the numbers.</span>
+</div><details><summary>Phonemes · 1.04 s · 0.37 s pause</summary><code>wˈɑːtʃ ðə nˈʌmbɚz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:49" data-t="49.47025" data-stop="54.25308">▶ 00:49</button></time>
+<span>Vertices of the graph start at zero, and we&#x27;ll give the positions in the first half.</span>
+</div><details><summary>Phonemes · 4.78 s · diagram transition</summary><code>vˈɜːɹtɪsiːz ʌvðə ɡɹˈæf stˈɑːɹt æt zˈiəɹoʊ, ænd wiːl ɡˈɪv ðə pəzˈɪʃənz ɪnðə fˈɜːst hˈæf.</code></details></article>
+<h2 id=c2>02 &nbsp; Two darts and four incidences</h2><a href="#top">Contents ↑</a>
+<h3>Darts (0,1) and (1,0)</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 00:56" data-t="56.68667" data-stop="60.66587">▶ 00:56</button></time>
+<span>Imagine drawing an arrow along the edge, first one way, then the other.</span>
+</div><details><summary>Phonemes · 3.98 s · 0.37 s pause</summary><code>ɪmˈædʒɪn dɹˈɔːɪŋ ɐn ˈæɹoʊ ɐlˈɔŋ ðɪ ˈɛdʒ, fˈɜːst wˈʌn wˈeɪ, ðˈɛn ðɪ ˈʌðɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:01" data-t="61.03588" data-stop="62.38500">▶ 01:01</button></time>
+<span>Those are our two darts.</span>
+</div><details><summary>Phonemes · 1.35 s · 0.37 s pause</summary><code>ðoʊz ɑːɹ ˌaʊɚ tˈuː dˈɑːɹts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:02" data-t="62.75500" data-stop="64.73900">▶ 01:02</button></time>
+<span>Dart zero one starts at zero.</span>
+</div><details><summary>Phonemes · 1.98 s · 0.48 s pause</summary><code>dˈɑːɹt zˈiəɹoʊ wˈʌn stˈɑːɹts æt zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:05" data-t="65.21900" data-stop="67.05379">▶ 01:05</button></time>
+<span>Dart one zero starts at one.</span>
+</div><details><summary>Phonemes · 1.83 s · 0.76 s pause</summary><code>dˈɑːɹt wˈʌn zˈiəɹoʊ stˈɑːɹts æt wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:07" data-t="67.81379" data-stop="71.45163">▶ 01:07</button></time>
+<span>Each dart belongs both to its starting vertex and to the edge.</span>
+</div><details><summary>Phonemes · 3.64 s · diagram transition</summary><code>ˈiːtʃ dˈɑːɹt bᵻlˈɔŋz bˈoʊθ tʊ ɪts stˈɑːɹɾɪŋ vˈɜːtɛks ænd tə ðɪ ˈɛdʒ.</code></details></article>
+<h3>0 — (0,1) — {0,1} — (1,0) — 1</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:12" data-t="72.75667" data-stop="74.44808">▶ 01:12</button></time>
+<span>Read the chain from left to right.</span>
+</div><details><summary>Phonemes · 1.69 s · 0.37 s pause</summary><code>ɹˈiːd ðə tʃˈeɪn fɹʌm lˈɛft tə ɹˈaɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:14" data-t="74.81808" data-stop="79.88788">▶ 01:14</button></time>
+<span>Vertex zero, dart zero one, the edge, dart one zero, and vertex one.</span>
+</div><details><summary>Phonemes · 5.07 s · 0.48 s pause</summary><code>vˈɜːtɛks zˈiəɹoʊ, dˈɑːɹt zˈiəɹoʊ wˈʌn, ðɪ ˈɛdʒ, dˈɑːɹt wˈʌn zˈiəɹoʊ, ænd vˈɜːtɛks wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:20" data-t="80.36788" data-stop="81.83767">▶ 01:20</button></time>
+<span>Each link is an incidence.</span>
+</div><details><summary>Phonemes · 1.47 s · 0.37 s pause</summary><code>ˈiːtʃ lˈɪŋk ɪz ɐn ˈɪnsɪdəns.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:22" data-t="82.20767" data-stop="83.33438">▶ 01:22</button></time>
+<span>That&#x27;s <strong>four</strong> in all.</span>
+</div><details><summary>Phonemes · 1.13 s · 0.48 s pause</summary><code>ðˈæts fˈɔːɹ ɪn ˈɔːl.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:23" data-t="83.81438" data-stop="85.78504">▶ 01:23</button></time>
+<span>The vertices get left color zero.</span>
+</div><details><summary>Phonemes · 1.97 s · 0.37 s pause</summary><code>ðə vˈɜːɹtɪsiːz ɡɛt lˈɛft kˈʌlɚ zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:26" data-t="86.15504" data-stop="87.84979">▶ 01:26</button></time>
+<span>The edge gets left color one.</span>
+</div><details><summary>Phonemes · 1.69 s · diagram transition</summary><code>ðɪ ˈɛdʒ ɡˈɛts lˈɛft kˈʌlɚ wˈʌn.</code></details></article>
+<h3>(0,1) has color 0, (1,0) has color 2</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:29" data-t="89.34000" data-stop="91.03246">▶ 01:29</button></time>
+<span>What color does each dart get?</span>
+</div><details><summary>Phonemes · 1.69 s · 0.83 s pause</summary><code>wˌʌt kˈʌlɚ dˈʌz ˈiːtʃ dˈɑːɹt ɡˈɛt?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:31" data-t="91.86246" data-stop="96.96758">▶ 01:31</button></time>
+<span>Dart zero one starts at the smaller end, and it&#x27;s the only dart leaving that end.</span>
+</div><details><summary>Phonemes · 5.11 s · 0.48 s pause</summary><code>dˈɑːɹt zˈiəɹoʊ wˈʌn stˈɑːɹts æt ðə smˈɔːlɚɹ ˈɛnd, ænd ɪts ðɪ ˈoʊnli dˈɑːɹt lˈiːvɪŋ ðæt ˈɛnd.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:37" data-t="97.44758" data-stop="99.30367">▶ 01:37</button></time>
+<span>Both bits of its color are zero.</span>
+</div><details><summary>Phonemes · 1.86 s · 0.76 s pause</summary><code>bˈoʊθ bˈɪts ʌv ɪts kˈʌlɚɹ ɑːɹ zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:40" data-t="100.06367" data-stop="102.52275">▶ 01:40</button></time>
+<span>Dart one zero starts at the larger end.</span>
+</div><details><summary>Phonemes · 2.46 s · 0.48 s pause</summary><code>dˈɑːɹt wˈʌn zˈiəɹoʊ stˈɑːɹts æt ðə lˈɑːɹdʒɚɹ ˈɛnd.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:43" data-t="103.00275" data-stop="105.39750">▶ 01:43</button></time>
+<span>Its high bit is one, so its color is two.</span>
+</div><details><summary>Phonemes · 2.39 s · diagram transition</summary><code>ɪts hˈaɪ bˈɪt ɪz wˈʌn, sˌoʊ ɪts kˈʌlɚɹ ɪz tˈuː.</code></details></article>
+<h3>Codes   •   color 0 = 00, color 2 = 01</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:46" data-t="106.88167" data-stop="108.17071">▶ 01:46</button></time>
+<span>Write the low bit first.</span>
+</div><details><summary>Phonemes · 1.29 s · 0.37 s pause</summary><code>ɹˈaɪt ðə lˈoʊ bˈɪt fˈɜːst.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:48" data-t="108.54071" data-stop="110.58763">▶ 01:48</button></time>
+<span>Color zero becomes zero zero.</span>
+</div><details><summary>Phonemes · 2.05 s · 0.48 s pause</summary><code>kˈʌlɚ zˈiəɹoʊ bɪkˌʌmz zˈiəɹoʊ zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:51" data-t="111.06763" data-stop="112.84750">▶ 01:51</button></time>
+<span>Color two becomes zero one.</span>
+</div><details><summary>Phonemes · 1.78 s · 0.76 s pause</summary><code>kˈʌlɚ tˈuː bɪkˌʌmz zˈiəɹoʊ wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:53" data-t="113.60750" data-stop="116.70492">▶ 01:53</button></time>
+<span>That leaves code <strong>one zero</strong> unused by either dart.</span>
+</div><details><summary>Phonemes · 3.10 s · 0.48 s pause</summary><code>ðæt lˈiːvz kˈoʊd wˈʌn zˈiəɹoʊ ʌnjˈuːzd baɪ ˈiːðɚ dˈɑːɹt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 01:57" data-t="117.18492" data-stop="120.25467">▶ 01:57</button></time>
+<span>We&#x27;ll give that code to the fictitious option at each leaf.</span>
+</div><details><summary>Phonemes · 3.07 s · diagram transition</summary><code>wiːl ɡˈɪv ðæt kˈoʊd tə ðə fɪktˈɪʃəs ˈɑːpʃən æɾ ˈiːtʃ lˈiːf.</code></details></article>
+<h2 id=c3>03 &nbsp; Options and the two pairings</h2><a href="#top">Contents ↑</a>
+<h3>Vertex 0 offers 00 and 10</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:02" data-t="122.68667" data-stop="124.04217">▶ 02:02</button></time>
+<span>Start at vertex zero.</span>
+</div><details><summary>Phonemes · 1.36 s · 0.37 s pause</summary><code>stˈɑːɹt æt vˈɜːtɛks zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:04" data-t="124.41217" data-stop="126.55696">▶ 02:04</button></time>
+<span>Its one real dart has color zero.</span>
+</div><details><summary>Phonemes · 2.14 s · 0.48 s pause</summary><code>ɪts wˈʌn ɹˈiːəl dˈɑːɹt hɐz kˈʌlɚ zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:07" data-t="127.03696" data-stop="129.29608">▶ 02:07</button></time>
+<span>Add the fictitious option, of color one.</span>
+</div><details><summary>Phonemes · 2.26 s · 0.37 s pause</summary><code>ˈæd ðə fɪktˈɪʃəs ˈɑːpʃən, ʌv kˈʌlɚ wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:09" data-t="129.66608" data-stop="132.26258">▶ 02:09</button></time>
+<span>So the first flag is on and the second is off.</span>
+</div><details><summary>Phonemes · 2.60 s · 0.76 s pause</summary><code>sˌoʊ ðə fˈɜːst flˈæɡ ɪz ˌɔn ænd ðə sˈɛkənd ɪz ˈɔf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:13" data-t="133.02258" data-stop="135.84325">▶ 02:13</button></time>
+<span>The two codes are zero zero and one zero.</span>
+</div><details><summary>Phonemes · 2.82 s · diagram transition</summary><code>ðə tˈuː kˈoʊdz ɑːɹ zˈiəɹoʊ zˈiəɹoʊ ænd wˈʌn zˈiəɹoʊ.</code></details></article>
+<h3>Edge offers 00 and 01</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:17" data-t="137.13167" data-stop="138.31229">▶ 02:17</button></time>
+<span>Now move to the edge.</span>
+</div><details><summary>Phonemes · 1.18 s · 0.37 s pause</summary><code>nˈaʊ mˈuːv tə ðɪ ˈɛdʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:18" data-t="138.68229" data-stop="140.01867">▶ 02:18</button></time>
+<span>It sees <strong>both</strong> darts.</span>
+</div><details><summary>Phonemes · 1.34 s · 0.48 s pause</summary><code>ɪt sˈiːz bˈoʊθ dˈɑːɹts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:20" data-t="140.49867" data-stop="144.28279">▶ 02:20</button></time>
+<span>Their colors are zero and two, so only the second flag is on.</span>
+</div><details><summary>Phonemes · 3.78 s · 0.48 s pause</summary><code>ðɛɹ kˈʌlɚz ɑːɹ zˈiəɹoʊ ænd tˈuː, sˌoʊ ˈoʊnli ðə sˈɛkənd flˈæɡ ɪz ˈɔn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:24" data-t="144.76279" data-stop="147.54642">▶ 02:24</button></time>
+<span>The edge offers zero zero and zero one.</span>
+</div><details><summary>Phonemes · 2.78 s · 0.48 s pause</summary><code>ðɪ ˈɛdʒ ˈɔfɚz zˈiəɹoʊ zˈiəɹoʊ ænd zˈiəɹoʊ wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:28" data-t="148.02642" data-stop="149.37204">▶ 02:28</button></time>
+<span>Both options are real.</span>
+</div><details><summary>Phonemes · 1.35 s · 0.37 s pause</summary><code>bˈoʊθ ˈɑːpʃənz ɑːɹ ɹˈiːəl.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:29" data-t="149.74204" data-stop="151.20900">▶ 02:29</button></time>
+<span>Both survive the deletion.</span>
+</div><details><summary>Phonemes · 1.47 s · diagram transition</summary><code>bˈoʊθ sɚvˈaɪv ðə dᵻlˈiːʃən.</code></details></article>
+<h3>Vertex 1 offers 10 and 01</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:32" data-t="152.67333" data-stop="155.93950">▶ 02:32</button></time>
+<span>Finally, vertex one has a real dart of color two.</span>
+</div><details><summary>Phonemes · 3.27 s · 0.48 s pause</summary><code>fˈaɪnəli, vˈɜːtɛks wˈʌn hɐz ɐ ɹˈiːəl dˈɑːɹt ʌv kˈʌlɚ tˈuː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:36" data-t="156.41950" data-stop="158.45775">▶ 02:36</button></time>
+<span>Add the fictitious option of color one.</span>
+</div><details><summary>Phonemes · 2.04 s · 0.37 s pause</summary><code>ˈæd ðə fɪktˈɪʃəs ˈɑːpʃən ʌv kˈʌlɚ wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:38" data-t="158.82775" data-stop="160.03317">▶ 02:38</button></time>
+<span>Both flags are on.</span>
+</div><details><summary>Phonemes · 1.21 s · 0.76 s pause</summary><code>bˈoʊθ flˈæɡz ɑːɹ ˈɔn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:40" data-t="160.79317" data-stop="163.28796">▶ 02:40</button></time>
+<span>This time we have one zero and zero one.</span>
+</div><details><summary>Phonemes · 2.49 s · 0.48 s pause</summary><code>ðɪs tˈaɪm wiː hæv wˈʌn zˈiəɹoʊ ænd zˈiəɹoʊ wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:43" data-t="163.76796" data-stop="166.88763">▶ 02:43</button></time>
+<span>At each leaf, erase the option with code <strong>one zero</strong>.</span>
+</div><details><summary>Phonemes · 3.12 s · diagram transition</summary><code>æɾ ˈiːtʃ lˈiːf, ᵻɹˈeɪs ðɪ ˈɑːpʃən wɪð kˈoʊd wˈʌn zˈiəɹoʊ.</code></details></article>
+<h3>Regroup by dart</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:48" data-t="168.38167" data-stop="170.36475">▶ 02:48</button></time>
+<span>Now regroup the survivors by dart.</span>
+</div><details><summary>Phonemes · 1.98 s · 0.37 s pause</summary><code>nˈaʊ ɹᵻɡɹˈuːp ðə sɚvˈaɪvɚz baɪ dˈɑːɹt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:50" data-t="170.73475" data-stop="173.82679">▶ 02:50</button></time>
+<span>Dart zero one pairs vertex zero with the edge.</span>
+</div><details><summary>Phonemes · 3.09 s · 0.48 s pause</summary><code>dˈɑːɹt zˈiəɹoʊ wˈʌn pˈɛɹz vˈɜːtɛks zˈiəɹoʊ wɪððɪ ˈɛdʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:54" data-t="174.30679" data-stop="177.22004">▶ 02:54</button></time>
+<span>Dart one zero pairs the edge with vertex one.</span>
+</div><details><summary>Phonemes · 2.91 s · 0.48 s pause</summary><code>dˈɑːɹt wˈʌn zˈiəɹoʊ pˈɛɹz ðɪ ˈɛdʒ wɪð vˈɜːtɛks wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 02:57" data-t="177.70004" data-stop="183.52975">▶ 02:57</button></time>
+<span>In either pair, the left color tells the two apart</span>
+<b>◆</b>
+<span>zero for the vertex and one for the edge.</span>
+</div><details><summary>Phonemes · 5.83 s · diagram transition</summary><code>ɪn ˈiːðɚ pˈɛɹ, ðə lˈɛft kˈʌlɚ tˈɛlz ðə tˈuː ɐpˈɑːɹt, zˈiəɹoʊ fɚðə vˈɜːtɛks ænd wˈʌn fɚðɪ ˈɛdʒ.</code></details></article>
+<h2 id=c4>04 &nbsp; The tape and the flag bits</h2><a href="#top">Contents ↑</a>
+<h3>p = 127 tape bits, d = 2</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:05" data-t="185.93667" data-stop="188.03517">▶ 03:05</button></time>
+<span>The original names used one bit.</span>
+</div><details><summary>Phonemes · 2.10 s · 0.37 s pause</summary><code>ðɪ ɚɹˈɪdʒɪnəl nˈeɪmz jˈuːzd wˈʌn bˈɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:08" data-t="188.40517" data-stop="190.12133">▶ 03:08</button></time>
+<span>For the new objects, we need <strong>two</strong>.</span>
+</div><details><summary>Phonemes · 1.72 s · 0.48 s pause</summary><code>fɚðə nˈuː ˈɑːbdʒɛkts, wiː nˈiːd tˈuː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:10" data-t="190.60133" data-stop="192.36842">▶ 03:10</button></time>
+<span>Repeat a bit to name a vertex.</span>
+</div><details><summary>Phonemes · 1.77 s · 0.37 s pause</summary><code>ɹᵻpˈiːt ɐ bˈɪt tə nˈeɪm ɐ vˈɜːtɛks.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:12" data-t="192.73842" data-stop="194.79758">▶ 03:12</button></time>
+<span>Zero zero names vertex zero.</span>
+</div><details><summary>Phonemes · 2.06 s · 0.48 s pause</summary><code>zˈiəɹoʊ zˈiəɹoʊ nˈeɪmz vˈɜːtɛks zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:15" data-t="195.27758" data-stop="197.00767">▶ 03:15</button></time>
+<span>One one names vertex one.</span>
+</div><details><summary>Phonemes · 1.73 s · 0.48 s pause</summary><code>wˈʌn wˈʌn nˈeɪmz vˈɜːtɛks wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:17" data-t="197.48767" data-stop="199.08821">▶ 03:17</button></time>
+<span>Zero one names the edge.</span>
+</div><details><summary>Phonemes · 1.60 s · 0.76 s pause</summary><code>zˈiəɹoʊ wˈʌn nˈeɪmz ðɪ ˈɛdʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:19" data-t="199.84821" data-stop="205.15604">▶ 03:19</button></time>
+<span>With the gates included, our compiler uses a tape of one hundred twenty seven bits.</span>
+</div><details><summary>Phonemes · 5.31 s · diagram transition</summary><code>wɪððə ɡˈeɪts ɪŋklˈuːdᵻd, ˌaʊɚ kəmpˈaɪlɚ jˈuːsᵻz ɐ tˈeɪp ʌv wˈʌn hˈʌndɹɪd twˈɛnti sˈɛvən bˈɪts.</code></details></article>
+<h3>Left record   •   color, then two name fields</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:26" data-t="206.46500" data-stop="208.44913">▶ 03:26</button></time>
+<span>On the left, the first bit is the color.</span>
+</div><details><summary>Phonemes · 1.98 s · 0.37 s pause</summary><code>ɔnðə lˈɛft, ðə fˈɜːst bˈɪt ɪz ðə kˈʌlɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:28" data-t="208.81913" data-stop="210.61363">▶ 03:28</button></time>
+<span>Then come two fields for the name.</span>
+</div><details><summary>Phonemes · 1.79 s · 0.37 s pause</summary><code>ðˈɛn kˈʌm tˈuː fˈiːldz fɚðə nˈeɪm.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:30" data-t="210.98363" data-stop="212.89975">▶ 03:30</button></time>
+<span>For a vertex, the color is zero.</span>
+</div><details><summary>Phonemes · 1.92 s · 0.37 s pause</summary><code>fɚɹə vˈɜːtɛks, ðə kˈʌlɚɹ ɪz zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:33" data-t="213.26975" data-stop="216.29429">▶ 03:33</button></time>
+<span>The first field holds the name and the second is blank.</span>
+</div><details><summary>Phonemes · 3.02 s · 0.37 s pause</summary><code>ðə fˈɜːst fˈiːld hˈoʊldz ðə nˈeɪm ænd ðə sˈɛkənd ɪz blˈæŋk.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:36" data-t="216.66429" data-stop="220.25921">▶ 03:36</button></time>
+<span>At the public step, the name fields on the right are still blank too.</span>
+</div><details><summary>Phonemes · 3.59 s · diagram transition</summary><code>æt ðə pˈʌblɪk stˈɛp, ðə nˈeɪm fˈiːldz ɔnðə ɹˈaɪt ɑːɹ stˈɪl blˈæŋk tˈuː.</code></details></article>
+<h3>Bits 65, 66, 67, 68 = A, T, x, y</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:41" data-t="221.75667" data-stop="223.99287">▶ 03:41</button></time>
+<span>Find bits sixty five through sixty eight.</span>
+</div><details><summary>Phonemes · 2.24 s · 0.48 s pause</summary><code>fˈaɪnd bˈɪts sˈɪksti fˈaɪv θɹuː sˈɪksti ˈeɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:44" data-t="224.47287" data-stop="226.64267">▶ 03:44</button></time>
+<span>The first two are the flags, A and T.</span>
+</div><details><summary>Phonemes · 2.17 s · 0.37 s pause</summary><code>ðə fˈɜːst tˈuː ɑːɹ ðə flˈæɡz, ˈeɪ ænd tˈiː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:47" data-t="227.01267" data-stop="229.77996">▶ 03:47</button></time>
+<span>Next come the two bits of the code, x and y.</span>
+</div><details><summary>Phonemes · 2.77 s · 0.76 s pause</summary><code>nˈɛkst kˈʌm ðə tˈuː bˈɪts ʌvðə kˈoʊd, ˈɛks ænd wˈaɪ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:50" data-t="230.53996" data-stop="233.37500">▶ 03:50</button></time>
+<span>These are the four inputs to the color block, in order.</span>
+</div><details><summary>Phonemes · 2.84 s · 0.37 s pause</summary><code>ðiːz ɑːɹ ðə fˈɔːɹ ˈɪnpʊts tə ðə kˈʌlɚ blˈɑːk, ɪn ˈɔːɹdɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:53" data-t="233.74500" data-stop="235.22433">▶ 03:53</button></time>
+<span>Remember the last one, <strong>y</strong>.</span>
+</div><details><summary>Phonemes · 1.48 s · 0.48 s pause</summary><code>ɹᵻmˈɛmbɚ ðə lˈæst wˈʌn, wˈaɪ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:55" data-t="235.70433" data-stop="237.31217">▶ 03:55</button></time>
+<span>We&#x27;ll find its ring in the graph.</span>
+</div><details><summary>Phonemes · 1.61 s · diagram transition</summary><code>wiːl fˈaɪnd ɪts ɹˈɪŋ ɪnðə ɡɹˈæf.</code></details></article>
+<h3>Leaf tapes. flags 10 or 11, xy = 10</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 03:58" data-t="238.79833" data-stop="240.22354">▶ 03:58</button></time>
+<span>Compare the two leaf tapes.</span>
+</div><details><summary>Phonemes · 1.43 s · 0.37 s pause</summary><code>kəmpˈɛɹ ðə tˈuː lˈiːf tˈeɪps.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:00" data-t="240.59354" data-stop="243.25596">▶ 04:00</button></time>
+<span>The flags for vertex zero read one zero.</span>
+</div><details><summary>Phonemes · 2.66 s · 0.48 s pause</summary><code>ðə flˈæɡz fɔːɹ vˈɜːtɛks zˈiəɹoʊ ɹˈiːd wˈʌn zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:03" data-t="243.73596" data-stop="245.93658">▶ 04:03</button></time>
+<span>For vertex one, they read one one.</span>
+</div><details><summary>Phonemes · 2.20 s · 0.76 s pause</summary><code>fɔːɹ vˈɜːtɛks wˈʌn, ðeɪ ɹˈiːd wˈʌn wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:06" data-t="246.69658" data-stop="248.80571">▶ 04:06</button></time>
+<span>On both tapes the <strong>code</strong> is one zero.</span>
+</div><details><summary>Phonemes · 2.11 s · 0.48 s pause</summary><code>ˌɔn bˈoʊθ tˈeɪps ðə kˈoʊd ɪz wˈʌn zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:09" data-t="249.28571" data-stop="251.70558">▶ 04:09</button></time>
+<span>That&#x27;s the fictitious choice we&#x27;re about to delete.</span>
+</div><details><summary>Phonemes · 2.42 s · diagram transition</summary><code>ðæts ðə fɪktˈɪʃəs tʃˈɔɪs wɪɹ ɐbˌaʊt tə dᵻlˈiːt.</code></details></article>
+<h2 id=c5>05 &nbsp; The public hole</h2><a href="#top">Contents ↑</a>
+<h3>Command 62 → position 124</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:14" data-t="254.10333" data-stop="257.51254">▶ 04:14</button></time>
+<span>The public step is command sixty two, counting from one.</span>
+</div><details><summary>Phonemes · 3.41 s · 0.48 s pause</summary><code>ðə pˈʌblɪk stˈɛp ɪz kəmˈænd sˈɪksti tˈuː, kˈaʊntɪŋ fɹʌm wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:17" data-t="257.99254" data-stop="260.37192">▶ 04:17</button></time>
+<span>Each command takes two positions on the path.</span>
+</div><details><summary>Phonemes · 2.38 s · 0.37 s pause</summary><code>ˈiːtʃ kəmˈænd tˈeɪks tˈuː pəzˈɪʃənz ɔnðə pˈæθ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:20" data-t="260.74192" data-stop="262.14725">▶ 04:20</button></time>
+<span>So double sixty two.</span>
+</div><details><summary>Phonemes · 1.41 s · 0.76 s pause</summary><code>sˌoʊ dˈʌbəl sˈɪksti tˈuː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:22" data-t="262.90725" data-stop="266.63196">▶ 04:22</button></time>
+<span>Position <strong>one hundred twenty four</strong> is where the hole has to go.</span>
+</div><details><summary>Phonemes · 3.72 s · diagram transition</summary><code>pəzˈɪʃən wˈʌn hˈʌndɹɪd twˈɛnti fˈɔːɹ ɪz wˌɛɹ ðə hˈoʊl hɐz tə ɡˈoʊ.</code></details></article>
+<h3>At 124, the test changes on 2 tapes</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:27" data-t="267.96500" data-stop="270.34350">▶ 04:27</button></time>
+<span>Which tapes change the answer at that position?</span>
+</div><details><summary>Phonemes · 2.38 s · 0.83 s pause</summary><code>wˌɪtʃ tˈeɪps tʃˈeɪndʒ ðɪ ˈænsɚɹ æt ðæt pəzˈɪʃən?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:31" data-t="271.17350" data-stop="276.50750">▶ 04:31</button></time>
+<span>The left record and its gates must be correct, and all the forward targets must be zero.</span>
+</div><details><summary>Phonemes · 5.33 s · 0.37 s pause</summary><code>ðə lˈɛft ɹˈɛkɚd ænd ɪts ɡˈeɪts mˈʌst biː kɚɹˈɛkt, ænd ˈɔːl ðə fˈɔːɹwɚd tˈɑːɹɡɪts mˈʌst biː zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:36" data-t="276.87750" data-stop="279.38608">▶ 04:36</button></time>
+<span>Now the deletion picks out our <strong>two</strong> leaf tapes.</span>
+</div><details><summary>Phonemes · 2.51 s · 0.48 s pause</summary><code>nˌaʊ ðə dᵻlˈiːʃən pˈɪks ˈaʊt ˌaʊɚ tˈuː lˈiːf tˈeɪps.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:39" data-t="279.86608" data-stop="281.33317">▶ 04:39</button></time>
+<span>Each gives one marked tour.</span>
+</div><details><summary>Phonemes · 1.47 s · diagram transition</summary><code>ˈiːtʃ ɡˈɪvz wˈʌn mˈɑːɹkt tˈʊɹ.</code></details></article>
+<h3>Leaf 0 tape → the supplied marked tour</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:42" data-t="282.79833" data-stop="287.90767">▶ 04:42</button></time>
+<span>With leaf zero, we can calculate the tape directly and build the marked tour we already know.</span>
+</div><details><summary>Phonemes · 5.11 s · 0.37 s pause</summary><code>wɪð lˈiːf zˈiəɹoʊ, wiː kæn kˈælkjʊlˌeɪt ðə tˈeɪp dᵻɹˈɛktli ænd bˈɪld ðə mˈɑːɹkt tˈʊɹ wiː ɔːlɹˌɛdi nˈoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:48" data-t="288.27767" data-stop="291.13883">▶ 04:48</button></time>
+<span>The tape for leaf one gives us the other marked tour.</span>
+</div><details><summary>Phonemes · 2.86 s · 0.37 s pause</summary><code>ðə tˈeɪp fɔːɹ lˈiːf wˈʌn ɡˈɪvz ˌʌs ðɪ ˈʌðɚ mˈɑːɹkt tˈʊɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:51" data-t="291.50883" data-stop="293.10083">▶ 04:51</button></time>
+<span>That&#x27;s the one we want to recover.</span>
+</div><details><summary>Phonemes · 1.59 s · diagram transition</summary><code>ðæts ðə wˈʌn wiː wˈɔnt tə ɹᵻkˈʌvɚ.</code></details></article>
+<h3>Why other positions fail</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:54" data-t="294.59000" data-stop="296.02112">▶ 04:54</button></time>
+<span>Could another position work?</span>
+</div><details><summary>Phonemes · 1.43 s · 0.83 s pause</summary><code>kʊd ɐnˈʌðɚ pəzˈɪʃən wˈɜːk?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 04:56" data-t="296.85112" data-stop="302.19675">▶ 04:56</button></time>
+<span>All other changes happen at markers, where the wire has been replaced by a link to a ring.</span>
+</div><details><summary>Phonemes · 5.35 s · 0.37 s pause</summary><code>ˈɔːl ˈʌðɚ tʃˈeɪndʒᵻz hˈæpən æt mˈɑːɹkɚz, wˌɛɹ ðə wˈaɪɚ hˈæzbiːn ɹᵻplˈeɪst baɪ ɐ lˈɪŋk tʊ ɐ ɹˈɪŋ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:02" data-t="302.56675" data-stop="306.61529">▶ 05:02</button></time>
+<span>And if we try to put the hole inside that ring, we get <strong>several</strong> circuits.</span>
+</div><details><summary>Phonemes · 4.05 s · 0.48 s pause</summary><code>ænd ɪf wiː tɹˈaɪ tə pˌʊt ðə hˈoʊl ɪnsˈaɪd ðæt ɹˈɪŋ, wiː ɡˌɛt sˈɛvɹəl sˈɜːkɪts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:07" data-t="307.09529" data-stop="308.47946">▶ 05:07</button></time>
+<span>A tour needs just one.</span>
+</div><details><summary>Phonemes · 1.38 s · diagram transition</summary><code>ɐ tˈʊɹ nˈiːdz dʒˈʌst wˈʌn.</code></details></article>
+<h2 id=c6>06 &nbsp; Counting the marked graph</h2><a href="#top">Contents ↑</a>
+<h3>M = 508, L = 5190</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:10" data-t="310.89500" data-stop="312.37613">▶ 05:10</button></time>
+<span>How large is this graph?</span>
+</div><details><summary>Phonemes · 1.48 s · 0.83 s pause</summary><code>hˌaʊ lˈɑːɹdʒ ɪz ðɪs ɡɹˈæf?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:13" data-t="313.20612" data-stop="317.81762">▶ 05:13</button></time>
+<span>In this particular run, the compiler makes five hundred eight variable reads.</span>
+</div><details><summary>Phonemes · 4.61 s · 0.76 s pause</summary><code>ɪn ðɪs pɚtˈɪkjʊlɚ ɹˈʌn, ðə kəmpˈaɪlɚ mˌeɪks fˈaɪv hˈʌndɹɪd ˈeɪt vˈɛɹɪəbəl ɹˈiːdz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:18" data-t="318.57763" data-stop="322.27842">▶ 05:18</button></time>
+<span>The schedule contains five thousand one hundred ninety commands.</span>
+</div><details><summary>Phonemes · 3.70 s · 0.48 s pause</summary><code>ðə skˈɛdʒuːl kəntˈeɪnz fˈaɪv θˈaʊzənd wˈʌn hˈʌndɹɪd nˈaɪnti kəmˈændz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:22" data-t="322.75842" data-stop="326.72546">▶ 05:22</button></time>
+<span>Even with one input bit, each of the tests needs its own wiring.</span>
+</div><details><summary>Phonemes · 3.97 s · diagram transition</summary><code>ˈiːvən wɪð wˈʌn ˈɪnpʊt bˈɪt, ˈiːtʃ əv ðə tˈɛsts nˈiːdz ɪts ˈoʊn wˈaɪɚɹɪŋ.</code></details></article>
+<h3>r = 17749 positions</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:28" data-t="328.04833" data-stop="332.18246">▶ 05:28</button></time>
+<span>The root path runs from zero through ten thousand three hundred eighty two.</span>
+</div><details><summary>Phonemes · 4.13 s · 0.48 s pause</summary><code>ðə ɹˈuːt pˈæθ ɹˈʌnz fɹʌm zˈiəɹoʊ θɹuː tˈɛn θˈaʊzənd θɹˈiː hˈʌndɹɪd ˈeɪɾi tˈuː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:32" data-t="332.66246" data-stop="333.89662">▶ 05:32</button></time>
+<span>The rings come next.</span>
+</div><details><summary>Phonemes · 1.23 s · 0.76 s pause</summary><code>ðə ɹˈɪŋz kˈʌm nˈɛkst.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:34" data-t="334.65662" data-stop="336.76579">▶ 05:34</button></time>
+<span>Count the path and all the rings together.</span>
+</div><details><summary>Phonemes · 2.11 s · 0.37 s pause</summary><code>kˈaʊnt ðə pˈæθ ænd ˈɔːl ðə ɹˈɪŋz təɡˈɛðɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:37" data-t="337.13579" data-stop="340.86942">▶ 05:37</button></time>
+<span>That&#x27;s seventeen thousand seven hundred forty nine positions.</span>
+</div><details><summary>Phonemes · 3.73 s · diagram transition</summary><code>ðæts sˈɛvəntˌiːn θˈaʊzənd sˈɛvən hˈʌndɹɪd fˈɔːɹɾi nˈaɪn pəzˈɪʃənz.</code></details></article>
+<h3>f = 17242 free ends</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:42" data-t="342.34000" data-stop="346.21358">▶ 05:42</button></time>
+<span>We have seventeen thousand two hundred forty two free wire ends.</span>
+</div><details><summary>Phonemes · 3.87 s · 0.48 s pause</summary><code>wiː hæv sˈɛvəntˌiːn θˈaʊzənd tˈuː hˈʌndɹɪd fˈɔːɹɾi tˈuː fɹˈiː wˈaɪɚɹ ˈɛndz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:46" data-t="346.69358" data-stop="349.22579">▶ 05:46</button></time>
+<span>Each gets a middle vertex connected to the hub.</span>
+</div><details><summary>Phonemes · 2.53 s · 0.37 s pause</summary><code>ˈiːtʃ ɡˈɛts ɐ mˈɪdəl vˈɜːtɛks kənˈɛktᵻd tə ðə hˈʌb.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:49" data-t="349.59579" data-stop="356.81650">▶ 05:49</button></time>
+<span>Add the edge from the hub to the start, and the degree goes up by one</span>
+<b>◆</b>
+<span>to seventeen thousand two hundred forty three.</span>
+</div><details><summary>Phonemes · 7.22 s · diagram transition</summary><code>ˈæd ðɪ ˈɛdʒ fɹʌmðə hˈʌb tə ðə stˈɑːɹt, ænd ðə dᵻɡɹˈiː ɡoʊz ˌʌp baɪ wˈʌn, tə sˈɛvəntˌiːn θˈaʊzənd tˈuː hˈʌndɹɪd fˈɔːɹɾi θɹˈiː.</code></details></article>
+<h3>Marked graph has 34992 vertices</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 05:58" data-t="358.29833" data-stop="361.64675">▶ 05:58</button></time>
+<span>Add the positions, the wire vertices, and the hub itself.</span>
+</div><details><summary>Phonemes · 3.35 s · 0.76 s pause</summary><code>ˈæd ðə pəzˈɪʃənz, ðə wˈaɪɚ vˈɜːɹtɪsiːz, ænd ðə hˈʌb ɪtsˈɛlf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:02" data-t="362.40675" data-stop="367.33142">▶ 06:02</button></time>
+<span>That gives us <strong>thirty four thousand nine hundred ninety two</strong> vertices in one half.</span>
+</div><details><summary>Phonemes · 4.92 s · 0.48 s pause</summary><code>ðæt ɡˈɪvz ˌʌs θˈɜːɾi fˈɔːɹ θˈaʊzənd nˈaɪn hˈʌndɹɪd nˈaɪnti tˈuː vˈɜːɹtɪsiːz ɪn wˈʌn hˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:07" data-t="367.81142" data-stop="370.14783">▶ 06:07</button></time>
+<span>Only the hub has degree greater than three.</span>
+</div><details><summary>Phonemes · 2.34 s · 0.37 s pause</summary><code>ˈoʊnli ðə hˈʌb hɐz dᵻɡɹˈiː ɡɹˈeɪɾɚ ðɐn θɹˈiː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:10" data-t="370.51783" data-stop="372.53408">▶ 06:10</button></time>
+<span>The marked edge connects it to the start.</span>
+</div><details><summary>Phonemes · 2.02 s · diagram transition</summary><code>ðə mˈɑːɹkt ˈɛdʒ kənˈɛkts ɪt tə ðə stˈɑːɹt.</code></details></article>
+<h2 id=c7>07 &nbsp; Zooming into the y ring</h2><a href="#top">Contents ↑</a>
+<h3>Bit 68   •   positions 17,635 through 17,748</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:14" data-t="374.93667" data-stop="377.34096">▶ 06:14</button></time>
+<span>Here&#x27;s the full graph, with both halves in view.</span>
+</div><details><summary>Phonemes · 2.40 s · 0.37 s pause</summary><code>hˈɪɹz ðə fˈʊl ɡɹˈæf, wɪð bˈoʊθ hˈævz ɪn vjˈuː.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:17" data-t="377.71096" data-stop="379.67437">▶ 06:17</button></time>
+<span>Find the <strong>gold arc</strong> on the left half.</span>
+</div><details><summary>Phonemes · 1.96 s · 0.76 s pause</summary><code>fˈaɪnd ðə ɡˈoʊld ˈɑːɹk ɔnðə lˈɛft hˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:20" data-t="380.43437" data-stop="381.64350">▶ 06:20</button></time>
+<span>Let&#x27;s follow it in.</span>
+</div><details><summary>Phonemes · 1.21 s · 0.37 s pause</summary><code>lˈɛts fˈɑːloʊ ɪɾ ˈɪn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:22" data-t="382.01350" data-stop="385.64662">▶ 06:22</button></time>
+<span>These are the positions for bit sixty eight, the bit we called y.</span>
+</div><details><summary>Phonemes · 3.63 s · 0.37 s pause</summary><code>ðiːz ɑːɹ ðə pəzˈɪʃənz fɔːɹ bˈɪt sˈɪksti ˈeɪt, ðə bˈɪt wiː kˈɔːld wˈaɪ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:26" data-t="386.01662" data-stop="392.82533">▶ 06:26</button></time>
+<span>They run from seventeen thousand six hundred thirty five</span>
+<b>◆</b>
+<span>through seventeen thousand seven hundred forty eight.</span>
+</div><details><summary>Phonemes · 6.81 s · 0.76 s pause</summary><code>ðeɪ ɹˈʌn fɹʌm sˈɛvəntˌiːn θˈaʊzənd sˈɪks hˈʌndɹɪd θˈɜːɾi fˈaɪv, θɹuː sˈɛvəntˌiːn θˈaʊzənd sˈɛvən hˈʌndɹɪd fˈɔːɹɾi ˈeɪt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:33" data-t="393.58533" data-stop="395.17363">▶ 06:33</button></time>
+<span>Spread them out into a circle.</span>
+</div><details><summary>Phonemes · 1.59 s · 0.37 s pause</summary><code>spɹˈɛd ðˌɛm ˈaʊt ˌɪntʊ ɐ sˈɜːkəl.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:35" data-t="395.54362" data-stop="399.17900">▶ 06:35</button></time>
+<span>You&#x27;re looking at <strong>one hundred fourteen</strong> positions on a single ring.</span>
+</div><details><summary>Phonemes · 3.64 s · diagram transition</summary><code>jʊɹ lˈʊkɪŋ æt wˈʌn hˈʌndɹɪd fˈɔːɹtiːn pəzˈɪʃənz ˌɔn ɐ sˈɪŋɡəl ɹˈɪŋ.</code></details></article>
+<h3>Marker at path position 84</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:40" data-t="400.50667" data-stop="402.10525">▶ 06:40</button></time>
+<span>Start at the top of the circle.</span>
+</div><details><summary>Phonemes · 1.60 s · 0.37 s pause</summary><code>stˈɑːɹt æt ðə tˈɑːp ʌvðə sˈɜːkəl.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:42" data-t="402.47525" data-stop="404.13425">▶ 06:42</button></time>
+<span>That&#x27;s local position zero.</span>
+</div><details><summary>Phonemes · 1.66 s · 0.37 s pause</summary><code>ðæts lˈoʊkəl pəzˈɪʃən zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:44" data-t="404.50425" data-stop="408.30271">▶ 06:44</button></time>
+<span>Its link goes back to the marker at position <strong>eighty four</strong> on the path.</span>
+</div><details><summary>Phonemes · 3.80 s · 0.76 s pause</summary><code>ɪts lˈɪŋk ɡoʊz bˈæk tə ðə mˈɑːɹkɚɹ æt pəzˈɪʃən ˈeɪɾi fˈɔːɹ ɔnðə pˈæθ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:49" data-t="409.06271" data-stop="411.43250">▶ 06:49</button></time>
+<span>This is the private center of the color block.</span>
+</div><details><summary>Phonemes · 2.37 s · 0.37 s pause</summary><code>ðɪs ɪz ðə pɹˈaɪvət sˈɛntɚɹ ʌvðə kˈʌlɚ blˈɑːk.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:51" data-t="411.80250" data-stop="415.20258">▶ 06:51</button></time>
+<span>It&#x27;s well before the public site at one hundred twenty four.</span>
+</div><details><summary>Phonemes · 3.40 s · diagram transition</summary><code>ɪts wˈɛl bᵻfˌɔːɹ ðə pˈʌblɪk sˈaɪt æt wˈʌn hˈʌndɹɪd twˈɛnti fˈɔːɹ.</code></details></article>
+<h3>Shared flag read. terminals 8 to 11</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:56" data-t="416.67333" data-stop="419.09687">▶ 06:56</button></time>
+<span>How does this ring see the flag for color one?</span>
+</div><details><summary>Phonemes · 2.42 s · 0.83 s pause</summary><code>hˌaʊ dˈʌz ðɪs ɹˈɪŋ sˈiː ðə flˈæɡ fɔːɹ kˈʌlɚ wˈʌn?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 06:59" data-t="419.92687" data-stop="422.31808">▶ 06:59</button></time>
+<span>Four terminals reach into the choice block.</span>
+</div><details><summary>Phonemes · 2.39 s · 0.37 s pause</summary><code>fˈɔːɹ tˈɜːmɪnəlz ɹˈiːtʃ ˌɪntʊ ðə tʃˈɔɪs blˈɑːk.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:02" data-t="422.68808" data-stop="425.50512">▶ 07:02</button></time>
+<span>They split its first signal at contacts two and four.</span>
+</div><details><summary>Phonemes · 2.82 s · 0.48 s pause</summary><code>ðeɪ splˈɪt ɪts fˈɜːst sˈɪɡnəl æt kˈɑːntækts tˈuː ænd fˈɔːɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:05" data-t="425.98512" data-stop="427.93762">▶ 07:05</button></time>
+<span>A passive ring repairs both cuts.</span>
+</div><details><summary>Phonemes · 1.95 s · 0.37 s pause</summary><code>ɐ pˈæsɪv ɹˈɪŋ ɹᵻpˈɛɹz bˈoʊθ kˈʌts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:08" data-t="428.30762" data-stop="431.53879">▶ 07:08</button></time>
+<span>An active ring sees the flag through those same connections.</span>
+</div><details><summary>Phonemes · 3.23 s · diagram transition</summary><code>ɐn ˈæktɪv ɹˈɪŋ sˈiːz ðə flˈæɡ θɹuː ðoʊz sˈeɪm kənˈɛkʃənz.</code></details></article>
+<h3>10 extra reads of y</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:13" data-t="433.00667" data-stop="435.24933">▶ 07:13</button></time>
+<span>Why does the ring need so many positions?</span>
+</div><details><summary>Phonemes · 2.24 s · 0.83 s pause</summary><code>wˌaɪ dˈʌz ðə ɹˈɪŋ nˈiːd sˌoʊ mˈɛni pəzˈɪʃənz?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:16" data-t="436.07933" data-stop="437.73546">▶ 07:16</button></time>
+<span>We read y eleven times.</span>
+</div><details><summary>Phonemes · 1.66 s · 0.37 s pause</summary><code>wiː ɹˈiːd wˈaɪ ᵻlˈɛvən tˈaɪmz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:18" data-t="438.10546" data-stop="440.24575">▶ 07:18</button></time>
+<span>One read is in the color block itself.</span>
+</div><details><summary>Phonemes · 2.14 s · 0.37 s pause</summary><code>wˈʌn ɹˈiːd ɪz ɪnðə kˈʌlɚ blˈɑːk ɪtsˈɛlf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:20" data-t="440.61575" data-stop="444.24154">▶ 07:20</button></time>
+<span>That leaves <strong>ten</strong> extra reads, each costing eight positions.</span>
+</div><details><summary>Phonemes · 3.63 s · 0.76 s pause</summary><code>ðæt lˈiːvz tˈɛn ˈɛkstɹə ɹˈiːdz, ˈiːtʃ kˈɔstɪŋ ˈeɪt pəzˈɪʃənz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:25" data-t="445.00154" data-stop="447.05667">▶ 07:25</button></time>
+<span>Add eighty to the original thirty four.</span>
+</div><details><summary>Phonemes · 2.06 s · 0.37 s pause</summary><code>ˈæd ˈeɪɾi tə ðɪ ɚɹˈɪdʒɪnəl θˈɜːɾi fˈɔːɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:27" data-t="447.42667" data-stop="449.03996">▶ 07:27</button></time>
+<span>There&#x27;s our hundred and fourteen.</span>
+</div><details><summary>Phonemes · 1.61 s · diagram transition</summary><code>ðɛɹz ˌaʊɚ hˈʌndɹɪd ænd fˈɔːɹtiːn.</code></details></article>
+<h2 id=c8>08 &nbsp; Reading a leaf back</h2><a href="#top">Contents ↑</a>
+<h3>Phase from ring edge 01</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:31" data-t="451.47833" data-stop="453.90412">▶ 07:31</button></time>
+<span>Now imagine someone gives us a marked tour.</span>
+</div><details><summary>Phonemes · 2.43 s · 0.37 s pause</summary><code>nˈaʊ ɪmˈædʒɪn sˈʌmwʌn ɡˈɪvz ˌʌs ɐ mˈɑːɹkt tˈʊɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:34" data-t="454.27412" data-stop="455.54037">▶ 07:34</button></time>
+<span>How do we read the tape?</span>
+</div><details><summary>Phonemes · 1.27 s · 0.83 s pause</summary><code>hˌaʊ dˈuː wiː ɹˈiːd ðə tˈeɪp?</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:36" data-t="456.37037" data-stop="459.14012">▶ 07:36</button></time>
+<span>On each ring, look at the edge from zero to one.</span>
+</div><details><summary>Phonemes · 2.77 s · 0.48 s pause</summary><code>ˌɔn ˈiːtʃ ɹˈɪŋ, lˈʊk æt ðɪ ˈɛdʒ fɹʌm zˈiəɹoʊ tə wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:39" data-t="459.62012" data-stop="461.28992">▶ 07:39</button></time>
+<span>If the tour uses it, write one.</span>
+</div><details><summary>Phonemes · 1.67 s · 0.37 s pause</summary><code>ɪf ðə tˈʊɹ jˈuːsᵻz ɪt, ɹˈaɪt wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:41" data-t="461.65992" data-stop="463.55675">▶ 07:41</button></time>
+<span>If the edge is missing, write zero.</span>
+</div><details><summary>Phonemes · 1.90 s · 0.37 s pause</summary><code>ɪf ðɪ ˈɛdʒ ɪz mˈɪsɪŋ, ɹˈaɪt zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:43" data-t="463.92675" data-stop="465.19375">▶ 07:43</button></time>
+<span>That&#x27;s one bit per ring.</span>
+</div><details><summary>Phonemes · 1.27 s · diagram transition</summary><code>ðæts wˈʌn bˈɪt pɜː ɹˈɪŋ.</code></details></article>
+<h3>Read bit 2 of the left record</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:46" data-t="466.50667" data-stop="469.44412">▶ 07:46</button></time>
+<span>We only need one of those bits to recover the answer.</span>
+</div><details><summary>Phonemes · 2.94 s · 0.37 s pause</summary><code>wiː ˈoʊnli nˈiːd wˈʌn ʌv ðoʊz bˈɪts tə ɹᵻkˈʌvɚ ðɪ ˈænsɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:49" data-t="469.81412" data-stop="471.25075">▶ 07:49</button></time>
+<span>Count from <strong>one</strong> on the tape.</span>
+</div><details><summary>Phonemes · 1.44 s · 0.48 s pause</summary><code>kˈaʊnt fɹʌm wˈʌn ɔnðə tˈeɪp.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:51" data-t="471.73075" data-stop="473.20054">▶ 07:51</button></time>
+<span>Bit one is the left color.</span>
+</div><details><summary>Phonemes · 1.47 s · 0.37 s pause</summary><code>bˈɪt wˈʌn ɪz ðə lˈɛft kˈʌlɚ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:53" data-t="473.57054" data-stop="475.62067">▶ 07:53</button></time>
+<span>Bit two starts the first name field.</span>
+</div><details><summary>Phonemes · 2.05 s · 0.37 s pause</summary><code>bˈɪt tˈuː stˈɑːɹts ðə fˈɜːst nˈeɪm fˈiːld.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:55" data-t="475.99067" data-stop="478.04400">▶ 07:55</button></time>
+<span>For a vertex, that&#x27;s the bit we&#x27;re after.</span>
+</div><details><summary>Phonemes · 2.05 s · diagram transition</summary><code>fɚɹə vˈɜːtɛks, ðæts ðə bˈɪt wɪɹ ˈæftɚ.</code></details></article>
+<h3>Leaf 0 tape gives 0</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 07:59" data-t="479.50667" data-stop="483.98388">▶ 07:59</button></time>
+<span>On the tape for vertex zero, the first name field reads zero zero.</span>
+</div><details><summary>Phonemes · 4.48 s · 0.48 s pause</summary><code>ɔnðə tˈeɪp fɔːɹ vˈɜːtɛks zˈiəɹoʊ, ðə fˈɜːst nˈeɪm fˈiːld ɹˈiːdz zˈiəɹoʊ zˈiəɹoʊ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:04" data-t="484.46387" data-stop="486.09421">▶ 08:04</button></time>
+<span>The highlighted edge is missing.</span>
+</div><details><summary>Phonemes · 1.63 s · 0.76 s pause</summary><code>ðə hˈaɪlaɪɾᵻd ˈɛdʒ ɪz mˈɪsɪŋ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:06" data-t="486.85421" data-stop="489.79625">▶ 08:06</button></time>
+<span>Bit two is zero, so we&#x27;ve recovered the known leaf.</span>
+</div><details><summary>Phonemes · 2.94 s · diagram transition</summary><code>bˈɪt tˈuː ɪz zˈiəɹoʊ, sˌoʊ wiːv ɹᵻkˈʌvɚd ðə nˈoʊn lˈiːf.</code></details></article>
+<h3>Leaf 1 tape gives 1</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:11" data-t="491.29833" data-stop="493.14842">▶ 08:11</button></time>
+<span>Switch to the tape for vertex one.</span>
+</div><details><summary>Phonemes · 1.85 s · 0.37 s pause</summary><code>swˈɪtʃ tə ðə tˈeɪp fɔːɹ vˈɜːtɛks wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:13" data-t="493.51842" data-stop="496.90500">▶ 08:13</button></time>
+<span>The field reads one one, and the highlighted edge is <strong>present</strong>.</span>
+</div><details><summary>Phonemes · 3.39 s · 0.76 s pause</summary><code>ðə fˈiːld ɹˈiːdz wˈʌn wˈʌn, ænd ðə hˈaɪlaɪɾᵻd ˈɛdʒ ɪz pɹˈɛzənt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:17" data-t="497.66500" data-stop="499.50121">▶ 08:17</button></time>
+<span>Now bit two gives us leaf one.</span>
+</div><details><summary>Phonemes · 1.84 s · 0.48 s pause</summary><code>nˈaʊ bˈɪt tˈuː ɡˈɪvz ˌʌs lˈiːf wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:19" data-t="499.98121" data-stop="502.74821">▶ 08:19</button></time>
+<span>A single edge tells these two marked tours apart.</span>
+</div><details><summary>Phonemes · 2.77 s · diagram transition</summary><code>ɐ sˈɪŋɡəl ˈɛdʒ tˈɛlz ðiːz tˈuː mˈɑːɹkt tˈʊɹz ɐpˈɑːɹt.</code></details></article>
+<h2 id=c9>09 &nbsp; Two halves and a second tour</h2><a href="#top">Contents ↑</a>
+<h3>69984 vertices, 122216 edges</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:25" data-t="505.14500" data-stop="507.54458">▶ 08:25</button></time>
+<span>Now splice two copies of the marked graph.</span>
+</div><details><summary>Phonemes · 2.40 s · 0.37 s pause</summary><code>nˈaʊ splˈaɪs tˈuː kˈɑːpiːz ʌvðə mˈɑːɹkt ɡɹˈæf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:27" data-t="507.91458" data-stop="510.39575">▶ 08:27</button></time>
+<span>Join the two hubs, and join the two starts.</span>
+</div><details><summary>Phonemes · 2.48 s · 0.48 s pause</summary><code>dʒˈɔɪn ðə tˈuː hˈʌbz, ænd dʒˈɔɪn ðə tˈuː stˈɑːɹts.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:30" data-t="510.87575" data-stop="515.19562">▶ 08:30</button></time>
+<span>The result has <strong>sixty nine thousand nine hundred eighty four</strong> vertices.</span>
+</div><details><summary>Phonemes · 4.32 s · 0.76 s pause</summary><code>ðə ɹɪzˈʌlt hˈæz sˈɪksti nˈaɪn θˈaʊzənd nˈaɪn hˈʌndɹɪd ˈeɪɾi fˈɔːɹ vˈɜːɹtɪsiːz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:35" data-t="515.95562" data-stop="520.62896">▶ 08:35</button></time>
+<span>Counting the edges gives one hundred twenty two thousand two hundred sixteen.</span>
+</div><details><summary>Phonemes · 4.67 s · 0.48 s pause</summary><code>kˈaʊntɪŋ ðɪ ˈɛdʒᵻz ɡˈɪvz wˈʌn hˈʌndɹɪd twˈɛnti tˈuː θˈaʊzənd tˈuː hˈʌndɹɪd sˈɪkstiːn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:41" data-t="521.10896" data-stop="525.27037">▶ 08:41</button></time>
+<span>Each hub still has degree seventeen thousand two hundred forty three.</span>
+</div><details><summary>Phonemes · 4.16 s · diagram transition</summary><code>ˈiːtʃ hˈʌb stˈɪl hɐz dᵻɡɹˈiː sˈɛvəntˌiːn θˈaʊzənd tˈuː hˈʌndɹɪd fˈɔːɹɾi θɹˈiː.</code></details></article>
+<h3>Supplied pair (0, 0)</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:46" data-t="526.59000" data-stop="529.90992">▶ 08:46</button></time>
+<span>Every tour has to cross between the two halves and come back.</span>
+</div><details><summary>Phonemes · 3.32 s · 0.37 s pause</summary><code>ˈɛvɹi tˈʊɹ hɐz tə kɹˈɔs bᵻtwˌiːn ðə tˈuː hˈævz ænd kˈʌm bˈæk.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:50" data-t="530.27992" data-stop="531.88271">▶ 08:50</button></time>
+<span>It uses both new edges.</span>
+</div><details><summary>Phonemes · 1.60 s · 0.37 s pause</summary><code>ɪt jˈuːzᵻz bˈoʊθ nˈuː ˈɛdʒᵻz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:52" data-t="532.25271" data-stop="534.19975">▶ 08:52</button></time>
+<span>So it splits into two marked tours.</span>
+</div><details><summary>Phonemes · 1.95 s · 0.37 s pause</summary><code>sˌoʊ ɪt splˈɪts ˌɪntʊ tˈuː mˈɑːɹkt tˈʊɹz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:54" data-t="534.56975" data-stop="537.21671">▶ 08:54</button></time>
+<span>For the supplied tour, use the known leaf twice.</span>
+</div><details><summary>Phonemes · 2.65 s · 0.76 s pause</summary><code>fɚðə səplˈaɪd tˈʊɹ, jˈuːs ðə nˈoʊn lˈiːf twˈaɪs.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 08:57" data-t="537.97671" data-stop="539.54642">▶ 08:57</button></time>
+<span>That&#x27;s the pair zero zero.</span>
+</div><details><summary>Phonemes · 1.57 s · diagram transition</summary><code>ðæts ðə pˈɛɹ zˈiəɹoʊ zˈiəɹoʊ.</code></details></article>
+<h3>Alternative pair (0, 1)</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:01" data-t="541.00667" data-stop="542.20121">▶ 09:01</button></time>
+<span>Here&#x27;s a different tour.</span>
+</div><details><summary>Phonemes · 1.19 s · 0.37 s pause</summary><code>hˈɪɹz ɐ dˈɪfɹənt tˈʊɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:02" data-t="542.57121" data-stop="543.98837">▶ 09:02</button></time>
+<span>Keep the first half fixed.</span>
+</div><details><summary>Phonemes · 1.42 s · 0.37 s pause</summary><code>kˈiːp ðə fˈɜːst hˈæf fˈɪkst.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:04" data-t="544.35837" data-stop="546.20846">▶ 09:04</button></time>
+<span>Switch the second half to leaf one.</span>
+</div><details><summary>Phonemes · 1.85 s · 0.76 s pause</summary><code>swˈɪtʃ ðə sˈɛkənd hˈæf tə lˈiːf wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:06" data-t="546.96846" data-stop="548.51337">▶ 09:06</button></time>
+<span>Watch the edges that change.</span>
+</div><details><summary>Phonemes · 1.54 s · 0.37 s pause</summary><code>wˈɑːtʃ ðɪ ˈɛdʒᵻz ðæt tʃˈeɪndʒ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:08" data-t="548.88337" data-stop="550.80042">▶ 09:08</button></time>
+<span>Coral marks the ones we&#x27;ve removed.</span>
+</div><details><summary>Phonemes · 1.92 s · 0.37 s pause</summary><code>kˈɔːɹəl mˈɑːɹks ðə wˈʌnz wiːv ɹᵻmˈuːvd.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:11" data-t="551.17042" data-stop="552.86246">▶ 09:11</button></time>
+<span>Mint marks the ones we&#x27;ve added.</span>
+</div><details><summary>Phonemes · 1.69 s · 0.37 s pause</summary><code>mˈɪnt mˈɑːɹks ðə wˈʌnz wiːv ˈædᵻd.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:13" data-t="553.23246" data-stop="555.40642">▶ 09:13</button></time>
+<span>This tour represents the pair <strong>zero one</strong>.</span>
+</div><details><summary>Phonemes · 2.17 s · diagram transition</summary><code>ðɪs tˈʊɹ ɹˌɛpɹᵻzˈɛnts ðə pˈɛɹ zˈiəɹoʊ wˈʌn.</code></details></article>
+<h3>Four tours, three new, all decode to 1</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:16" data-t="556.92333" data-stop="558.40492">▶ 09:16</button></time>
+<span>Each half has two choices.</span>
+</div><details><summary>Phonemes · 1.48 s · 0.37 s pause</summary><code>ˈiːtʃ hˈæf hɐz tˈuː tʃˈɔɪsᵻz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:18" data-t="558.77492" data-stop="563.50650">▶ 09:18</button></time>
+<span>So we get four tours</span>
+<b>◆</b>
+<span>zero zero, zero one, one zero, and one one.</span>
+</div><details><summary>Phonemes · 4.73 s · 0.76 s pause</summary><code>sˌoʊ wiː ɡɛt fˈɔːɹ tˈʊɹz, zˈiəɹoʊ zˈiəɹoʊ, zˈiəɹoʊ wˈʌn, wˈʌn zˈiəɹoʊ, ænd wˈʌn wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:24" data-t="564.26650" data-stop="565.80492">▶ 09:24</button></time>
+<span>Set aside the supplied tour.</span>
+</div><details><summary>Phonemes · 1.54 s · 0.37 s pause</summary><code>sˈɛt ɐsˈaɪd ðə səplˈaɪd tˈʊɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:26" data-t="566.17492" data-stop="570.56692">▶ 09:26</button></time>
+<span>In every remaining pair, at least one half tells us the answer</span>
+<b>◆</b>
+<span><strong>leaf one</strong>.</span>
+</div><details><summary>Phonemes · 4.39 s · diagram transition</summary><code>ɪn ˈɛvɹi ɹᵻmˈeɪnɪŋ pˈɛɹ, æt lˈiːst wˈʌn hˈæf tˈɛlz ˌʌs ðɪ ˈænsɚ, lˈiːf wˈʌn.</code></details></article>
+<h2 id=c10>10 &nbsp; The whole path in one view</h2><a href="#top">Contents ↑</a>
+<h3>Edge 0—1 → darts → options</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:32" data-t="572.97833" data-stop="575.05342">▶ 09:32</button></time>
+<span>Let&#x27;s run the whole example once more.</span>
+</div><details><summary>Phonemes · 2.08 s · 0.37 s pause</summary><code>lˈɛts ɹˈʌn ðə hˈoʊl ɛɡzˈæmpəl wˈʌns mˈɔːɹ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:35" data-t="575.42342" data-stop="578.53000">▶ 09:35</button></time>
+<span>One edge becomes two darts and four incidences.</span>
+</div><details><summary>Phonemes · 3.11 s · 0.48 s pause</summary><code>wˈʌn ˈɛdʒ bɪkˌʌmz tˈuː dˈɑːɹts ænd fˈɔːɹ ˈɪnsɪdənsᵻz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:39" data-t="579.01000" data-stop="581.00475">▶ 09:39</button></time>
+<span>Each leaf gets a fictitious option.</span>
+</div><details><summary>Phonemes · 1.99 s · 0.37 s pause</summary><code>ˈiːtʃ lˈiːf ɡˈɛts ɐ fɪktˈɪʃəs ˈɑːpʃən.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:41" data-t="581.37475" data-stop="585.11421">▶ 09:41</button></time>
+<span>The public step deletes those two options, one for each leaf.</span>
+</div><details><summary>Phonemes · 3.74 s · diagram transition</summary><code>ðə pˈʌblɪk stˈɛp dᵻlˈiːts ðoʊz tˈuː ˈɑːpʃənz, wˈʌn fɔːɹ ˈiːtʃ lˈiːf.</code></details></article>
+<h3>Tape of 127 bits → rings</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:46" data-t="586.42333" data-stop="590.49421">▶ 09:46</button></time>
+<span>The tape has one hundred twenty seven bits, and each bit gets a ring.</span>
+</div><details><summary>Phonemes · 4.07 s · 0.48 s pause</summary><code>ðə tˈeɪp hɐz wˈʌn hˈʌndɹɪd twˈɛnti sˈɛvən bˈɪts, ænd ˈiːtʃ bˈɪt ɡˈɛts ɐ ɹˈɪŋ.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:50" data-t="590.97421" data-stop="593.67513">▶ 09:50</button></time>
+<span>Every private change is hidden inside the rings.</span>
+</div><details><summary>Phonemes · 2.70 s · 0.37 s pause</summary><code>ˈɛvɹi pɹˈaɪvət tʃˈeɪndʒ ɪz hˈɪdən ɪnsˈaɪd ðə ɹˈɪŋz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 09:54" data-t="594.04513" data-stop="598.60758">▶ 09:54</button></time>
+<span>The only working hole on the root path is position one hundred twenty four.</span>
+</div><details><summary>Phonemes · 4.56 s · diagram transition</summary><code>ðɪ ˈoʊnli wˈɜːkɪŋ hˈoʊl ɔnðə ɹˈuːt pˈæθ ɪz pəzˈɪʃən wˈʌn hˈʌndɹɪd twˈɛnti fˈɔːɹ.</code></details></article>
+<h3>Two marked tours → four tours</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:00" data-t="600.09000" data-stop="603.18217">▶ 10:00</button></time>
+<span>There are exactly two marked tours, one for each leaf.</span>
+</div><details><summary>Phonemes · 3.09 s · 0.48 s pause</summary><code>ðɛɹˌɑːɹ ɛɡzˈæktli tˈuː mˈɑːɹkt tˈʊɹz, wˈʌn fɔːɹ ˈiːtʃ lˈiːf.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:03" data-t="603.66217" data-stop="605.66833">▶ 10:03</button></time>
+<span>Doubling turns them into four tours.</span>
+</div><details><summary>Phonemes · 2.01 s · 0.37 s pause</summary><code>dˈʌblɪŋ tˈɜːnz ðˌɛm ˌɪntʊ fˈɔːɹ tˈʊɹz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:06" data-t="606.03833" data-stop="607.81342">▶ 10:06</button></time>
+<span>One of them is the supplied tour.</span>
+</div><details><summary>Phonemes · 1.78 s · diagram transition</summary><code>wˈʌn ʌv ðˌɛm ɪz ðə səplˈaɪd tˈʊɹ.</code></details></article>
+<h3>Second tour → leaf 1</h3>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:09" data-t="609.29833" data-stop="611.09050">▶ 10:09</button></time>
+<span>Take any of the other three tours.</span>
+</div><details><summary>Phonemes · 1.79 s · 0.37 s pause</summary><code>tˈeɪk ˌɛni ʌvðɪ ˈʌðɚ θɹˈiː tˈʊɹz.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:11" data-t="611.46050" data-stop="613.37667">▶ 10:11</button></time>
+<span>Look at ring two in the half that changed.</span>
+</div><details><summary>Phonemes · 1.92 s · 0.37 s pause</summary><code>lˈʊk æt ɹˈɪŋ tˈuː ɪnðə hˈæf ðæt tʃˈeɪndʒd.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:13" data-t="613.74667" data-stop="615.93279">▶ 10:13</button></time>
+<span>Its edge from zero to one is present.</span>
+</div><details><summary>Phonemes · 2.19 s · 0.76 s pause</summary><code>ɪts ˈɛdʒ fɹʌm zˈiəɹoʊ tə wˈʌn ɪz pɹˈɛzənt.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:16" data-t="616.69279" data-stop="618.22325">▶ 10:16</button></time>
+<span>So the bit we read is one.</span>
+</div><details><summary>Phonemes · 1.53 s · 0.37 s pause</summary><code>sˌoʊ ðə bˈɪt wiː ɹˈiːd ɪz wˈʌn.</code></details></article>
+<article><div class=groups><time><button type=button aria-label="Play sentence at 10:18" data-t="618.59325" data-stop="621.46300">▶ 10:18</button></time>
+<span>We started at leaf zero, and we&#x27;ve found <strong>leaf one</strong>.</span>
+</div><details><summary>Phonemes · 2.87 s · diagram transition</summary><code>wiː stˈɑːɹɾᵻd æt lˈiːf zˈiəɹoʊ, ænd wiːv fˈaʊnd lˈiːf wˈʌn.</code></details></article>
+<script>
+const audio=document.getElementById('track'), hint=document.getElementById('hint');
+let current, url, stop=Infinity, tick;
+function reset(){
+  cancelAnimationFrame(tick);
+  current?.classList.remove('playing');
+  current=undefined;
+  stop=Infinity;
+}
+function monitor(){
+  if(audio.currentTime>=stop){ audio.pause(); reset(); }
+  else if(current) tick=requestAnimationFrame(monitor);
+}
+audio.onpause=reset;
+document.getElementById('picker').onchange=event=>{
+  const f=event.target.files[0];
+  if(!f) return;
+  reset();
+  if(url) URL.revokeObjectURL(url);
+  audio.src=url=URL.createObjectURL(f);
+  hint.textContent='Using '+f.name+'. Select any timestamp.';
+};
+document.addEventListener('click',async event=>{
+  const b=event.target.closest('button[data-t]');
+  if(!b) return;
+  reset();
+  current=b.closest('article');
+  current.classList.add('playing');
+  stop=Number(b.dataset.stop);
+  try{
+    audio.currentTime=Number(b.dataset.t);
+    await audio.play();
+    monitor();
+  }catch(e){
+    reset();
+    hint.textContent='Select the matching local MP4 above, then play the sentence again.';
+  }
+});
+</script>
+</html>

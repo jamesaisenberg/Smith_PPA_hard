@@ -1,0 +1,456 @@
+WEBVTT
+
+00:00.520 --> 00:04.166
+Let's turn a problem about leaves into a
+problem about tours.
+
+00:04.486 --> 00:06.707
+We'll use the smallest interesting input.
+
+00:07.027 --> 00:09.006
+The only names are zero and one.
+
+00:10.298 --> 00:12.087
+Ask either name for its neighbors.
+
+00:12.407 --> 00:14.524
+The first circuit always suggests one.
+
+00:14.844 --> 00:16.782
+The second always suggests zero.
+
+00:17.102 --> 00:20.755
+Cross out every suggestion that points
+back to the name we asked.
+
+00:22.257 --> 00:25.444
+Zero proposes one, and one proposes zero.
+
+00:25.844 --> 00:27.401
+That gives us a single edge.
+
+00:27.721 --> 00:31.481
+Each end has exactly one neighbor. Both
+ends are leaves.
+
+00:32.965 --> 00:36.249
+We're given zero. Of course we can see the
+other leaf.
+
+00:36.569 --> 00:39.399
+Our goal is to see how a graph can encode
+the answer.
+
+00:39.719 --> 00:43.307
+We'll do it twice, first by hand, then
+with the full construction.
+
+00:45.728 --> 00:48.665
+Start with four vertices. Join every pair.
+
+00:48.985 --> 00:51.004
+Each vertex now has three neighbors.
+
+00:51.324 --> 00:54.985
+For the moment, require the tour to use
+the gold edge from the hub
+
+00:54.985 --> 00:55.873
+to the start.
+
+00:57.173 --> 00:58.829
+Imagine lifting out that edge.
+
+00:59.149 --> 01:03.486
+We must walk from the hub to the start and
+visit both remaining vertices.
+
+01:03.806 --> 01:07.752
+Let's give leaf zero the route that visits
+the top vertex first.
+
+01:09.215 --> 01:11.911
+For leaf one, visit the bottom vertex
+first.
+
+01:12.231 --> 01:16.104
+We still use the middle edge, but the two
+diagonal edges are new.
+
+01:16.424 --> 01:19.582
+These are different tours even when we
+ignore direction.
+
+01:21.048 --> 01:22.268
+Have we missed a route?
+
+01:23.008 --> 01:25.829
+There are only two orders for the two
+middle vertices.
+
+01:26.149 --> 01:30.404
+Closing each path with the gold edge gives
+exactly two marked tours.
+
+01:30.724 --> 01:31.891
+One for each leaf.
+
+01:34.353 --> 01:36.407
+SMITH lets the solver use any tour.
+
+01:36.727 --> 01:38.397
+How can we force the gold edge?
+
+01:39.137 --> 01:41.498
+Put two identical graphs side by side.
+
+01:41.818 --> 01:43.405
+Watch the two gold edges.
+
+01:44.673 --> 01:46.283
+Remove both gold edges.
+
+01:46.603 --> 01:49.409
+Now join the two hubs, and join the two
+starts.
+
+01:49.729 --> 01:53.436
+Each of those vertices lost one edge and
+gained one edge.
+
+01:53.836 --> 01:55.409
+All eight degrees are still three.
+
+01:56.923 --> 01:59.771
+A tour must reach the other side, then
+come back.
+
+02:00.171 --> 02:02.869
+There are only two ways across, so it uses
+both.
+
+02:03.189 --> 02:05.713
+That leaves a path from hub to start in
+each half.
+
+02:07.173 --> 02:09.545
+Choose the route for zero on both sides.
+
+02:09.945 --> 02:14.144
+Follow the gold line through all eight
+vertices and back to the beginning.
+
+02:14.464 --> 02:16.323
+This is the tour we give the solver.
+
+02:18.770 --> 02:21.416
+Suppose the solver switches just the right
+half.
+
+02:21.736 --> 02:23.820
+Watch the two new diagonals light up.
+
+02:24.140 --> 02:27.788
+Starting at the right hub, we now visit
+the bottom vertex first.
+
+02:29.090 --> 02:33.562
+That route means one. Back in the input
+graph, one has just one neighbor.
+
+02:33.962 --> 02:37.358
+It really is a leaf, different from the
+zero we supplied.
+
+02:38.840 --> 02:40.761
+What if the solver chooses differently?
+
+02:41.501 --> 02:42.913
+Here are all four tours.
+
+02:43.233 --> 02:48.217
+In every alternative to zero zero, at
+least one half takes the route for one.
+
+02:48.617 --> 02:50.401
+We can use either changed half.
+
+02:51.882 --> 02:52.797
+There's a catch.
+
+02:53.117 --> 02:56.580
+We assigned routes by hand because we
+could see both leaves.
+
+02:56.900 --> 03:00.713
+In a large input, finding a second leaf is
+the whole problem.
+
+03:01.033 --> 03:03.608
+How can we build the routes before we know
+the answer?
+
+03:06.020 --> 03:09.419
+Let's feed the same two circuits into the
+general construction.
+
+03:09.739 --> 03:13.600
+From now on we'll use the actual data from
+the Python program.
+
+03:13.920 --> 03:17.947
+We'll zoom in on small regions and label
+the parts we leave out.
+
+03:19.257 --> 03:21.501
+Insert seven vertices into our edge.
+
+03:21.821 --> 03:24.203
+Label the positions from zero to eight.
+
+03:24.603 --> 03:27.528
+The original name one now sits at position
+eight.
+
+03:27.928 --> 03:30.466
+The positions in between each have two
+neighbors.
+
+03:31.923 --> 03:36.407
+From each even position, look at the
+colors on the neighboring odd positions.
+
+03:36.727 --> 03:39.389
+The middle three see two distinct colors
+apiece.
+
+03:39.709 --> 03:42.083
+The two ends see just one color, zero.
+
+03:43.590 --> 03:45.814
+We want a test that singles out the
+leaves.
+
+03:46.134 --> 03:49.326
+Give each endpoint a temporary second
+choice, color one.
+
+03:49.646 --> 03:51.954
+Now take those temporary choices away.
+
+03:52.274 --> 03:54.313
+Only the two endpoints lose a choice.
+
+03:56.728 --> 03:59.583
+Follow the right endpoint. Its name is
+one.
+
+03:59.903 --> 04:04.092
+Here is the actual record the program
+builds. Look at the second square.
+
+04:04.412 --> 04:06.768
+That single bit holds the original name.
+
+04:08.090 --> 04:11.196
+The program fills in the results of its
+logic gates.
+
+04:11.516 --> 04:12.992
+That gives us the left tape.
+
+04:13.312 --> 04:15.573
+On the right tape, set just the first bit.
+
+04:15.893 --> 04:18.514
+This selects color one, our temporary
+choice.
+
+04:19.965 --> 04:21.249
+Freeze all those bits.
+
+04:21.569 --> 04:26.635
+Before we remove the temporary choice, is
+this candidate allowed? Yes.
+
+04:26.955 --> 04:31.676
+After we remove it, is the very same
+candidate allowed? No.
+
+04:31.996 --> 04:33.878
+That's the change we want to detect.
+
+04:35.382 --> 04:37.605
+Run the same check on the other endpoint.
+
+04:37.925 --> 04:41.799
+Its second bit is zero, but its temporary
+choice disappears too.
+
+04:42.119 --> 04:45.954
+A real choice, like color two at position
+four, still passes.
+
+04:46.354 --> 04:48.010
+How does a tour see the difference?
+
+04:50.437 --> 04:53.048
+Imagine cutting out two little pieces of a
+tour.
+
+04:53.368 --> 04:55.108
+The rest consists of two paths.
+
+04:55.428 --> 04:57.095
+Leave those gray paths alone.
+
+04:57.415 --> 05:00.335
+We'll reconnect their four ends in three
+different ways.
+
+05:01.632 --> 05:05.384
+On the left, the first connection joins
+the paths into one loop.
+
+05:05.784 --> 05:08.390
+On the right, the second closes them
+separately.
+
+05:08.710 --> 05:11.919
+One loop means the test passes. Two means
+it fails.
+
+05:13.382 --> 05:16.495
+Now try the third pairing. Follow the
+bright line.
+
+05:16.815 --> 05:19.188
+It visits all four ends in one circuit.
+
+05:19.588 --> 05:21.944
+The crossing in the middle is just a
+crossing.
+
+05:22.264 --> 05:23.623
+There's no vertex there.
+
+05:25.132 --> 05:28.820
+This is how the program turns a change
+into a connected route.
+
+05:29.140 --> 05:32.963
+Of the three pairings, exactly one repeats
+the outside pairing.
+
+05:33.363 --> 05:36.610
+If there's already a separate loop
+outside, all three fail.
+
+05:36.930 --> 05:39.400
+Either way, the third detects
+disagreement.
+
+05:41.812 --> 05:44.135
+Let's locate that second bit in the
+output.
+
+05:44.455 --> 05:46.611
+The program gives each bit its own ring.
+
+05:46.931 --> 05:49.702
+Here are the first three vertices of ring
+number two.
+
+05:50.022 --> 05:51.968
+The dots stand for the rest of this ring.
+
+05:53.257 --> 05:56.391
+For name zero, the first edge is absent
+from the tour.
+
+05:56.711 --> 05:58.929
+For name one, the first edge is present.
+
+05:59.249 --> 06:02.478
+This is a real edge we can look up in the
+returned tour.
+
+06:03.965 --> 06:08.015
+The program puts the comparison we just
+saw at the highlighted position
+
+06:08.015 --> 06:09.653
+on a much larger ring.
+
+06:09.973 --> 06:12.266
+Storage rings block the other changes.
+
+06:12.586 --> 06:14.306
+The proof film explains why.
+
+06:14.626 --> 06:17.467
+What does the successful connection look
+like up close?
+
+06:18.965 --> 06:20.914
+Here are the actual vertex numbers.
+
+06:21.234 --> 06:25.767
+The tour drops the red link, keeps both
+ring edges at the highlighted vertex,
+
+06:25.767 --> 06:27.782
+and turns through the hub instead.
+
+06:28.102 --> 06:30.751
+The gold edge from hub to start is our
+mark.
+
+06:33.187 --> 06:34.225
+Zoom back out.
+
+06:34.545 --> 06:38.452
+Each long arc here represents a path
+through millions of vertices.
+
+06:38.772 --> 06:41.771
+For the two leaves, we get exactly two
+marked tours.
+
+06:42.091 --> 06:45.199
+We can build the gold one from the given
+name alone.
+
+06:46.465 --> 06:50.137
+Use the same cut and join as in the eight
+vertex example.
+
+06:50.457 --> 06:53.665
+Each half now has over thirty four million
+vertices.
+
+06:53.985 --> 06:56.400
+We supply the tour for zero in each half.
+
+06:57.882 --> 06:59.880
+Suppose the answer is zero one.
+
+07:00.280 --> 07:03.679
+Zoom into the right half and look up the
+first edge of ring two.
+
+07:03.999 --> 07:07.174
+It's there. That tells us the right half
+encodes one.
+
+07:08.673 --> 07:13.169
+The Python checker verified all four tours
+against the generated graph.
+
+07:13.489 --> 07:17.083
+Every alternative to zero zero gives the
+same answer.
+
+07:17.483 --> 07:20.794
+From an edge in a second tour, we've
+recovered the other leaf.

@@ -1,0 +1,35 @@
+Two identical product gates and all four joined outcomes verified
+Selector verified, all 16 inputs and all open exteriors
+Masks FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF 5500 FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF 7530 7530 7530 EFFF 6530 3030
+Base cycles for the two live exteriors {1: [2, 2], 3: [2, 2], 5: [2, 2], 7: [2, 2], 9: [2, 2], 12: [3, 2], 13: [2, 2], 14: [2, 2], 15: [2, 2], 16: [2, 2], 19: [2, 2], 21: [2, 2], 23: [2, 2], 25: [2, 2], 27: [2, 2], 29: [2, 2], 31: [2, 2], 33: [2, 2]}
+verified 0 extra reads, 18 holes, both exteriors
+verified 1 extra reads, 22 holes, both exteriors
+verified 2 extra reads, 26 holes, both exteriors
+verified 3 extra reads, 30 holes, both exteriors
+verified 10 extra reads, 58 holes, both exteriors
+verified 21 extra reads, 102 holes, both exteriors
+bits 127 vertices 69984 edges 122216 degree 17243
+2 marked and 4 doubled tours verified
+bits 265 vertices 145472 edges 254044 degree 35839
+4 marked and 16 doubled tours verified
+bits 963 vertices 519600 edges 907372 degree 127975
+2 marked and 4 doubled tours verified
+Checked 378 instances and 3008 incidences in both directions
+Open center tests 508 matched exteriors 204 detached cycles 304
+Graph 127 69984 122216 17243 tours 4
+Open center tests 11556 matched exteriors 4088 detached cycles 7468
+Graph 963 519600 907372 127975 tours 4
+Open center tests 2120 matched exteriors 826 detached cycles 1294
+Graph 265 145472 254044 35839 tours 16
+OK
+A,T,x = 1 0 0 circuits {3: 6, 2: 7, 4: 45}
+A,T,x = 1 0 1 circuits {3: 6, 2: 7, 4: 45}
+A,T,x = 0 1 0 circuits {2: 57, 3: 1}
+A,T,x = 0 1 1 circuits {4: 45, 2: 6, 3: 7}
+A,T,x = 1 1 0 circuits {2: 58}
+A,T,x = 1 1 1 circuits {3: 6, 2: 7, 4: 45}
+Assembled one-edge graph rejected all 348 tested active y-holes.
+CLI passed both graph exports, candidate recovery, rotations, reversals, invalid inputs and width zero.
+Single-read center counts {'raw': 2027025, 'live': 1728, 'walk': 576, 'equal': 360, 2: 576, 3: 10368}
+First failed route test {(4, 6): 9288, (2, 4): 46872, (2, 3): 18144, (4, 7): 1728}
+Rejected all 76032 expanded centers.
