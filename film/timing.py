@@ -2,7 +2,7 @@ import json
 import re
 import textwrap
 import wave
-from script import D, F, FPS, captions, example, atlas, plain, scenes, title, transcript
+from script import D, F, FPS, captions, example, plain, scenes, title, transcript
 from speech_map import write_score
 
 
@@ -61,10 +61,37 @@ def weight(s):
     )
 
 
+def screen_text(raw):
+    # A few of the scored breaths introduce appositives or lists. Mark
+    # those in print while leaving the phonemes and timings untouched.
+    for phrase in ("position R", "what to look for", "position on the path",
+                   "a returned tour", "the public change", "the two apart",
+                   "goes up by one", "four tours", "the answer"):
+        if phrase in ("what to look for", "four tours", "the answer"):
+            symbol = " — "
+        else:
+            symbol = ", "
+        raw = raw.replace(phrase+" ~ ", phrase+symbol)
+    return plain(raw)
+
+
+def balanced(text):
+    if len(text) <= 42:
+        return text
+    words = text.split()
+    pairs = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1,len(words))]
+    def cost(pair):
+        left, right = pair
+        return (abs(len(left)-len(right)) - 11 * left.endswith((",", ".", "?", "—"))
+                + 9 * (left.split()[-1] in ("a","the","of","an","and","to","from")))
+    candidates = [p for p in pairs if max(map(len,p))<=42]
+    return "\n".join(min(candidates,key=cost)) if candidates else textwrap.fill(text,42)
+
+
 def subtitles(txt, name, n, speed, first):
     """Use measured sentence boundaries. Estimate breaks within a sentence."""
     spec = json.loads(name.with_suffix(".json").read_text())
-    assert spec["spec"]["text"] == txt, "Refresh the speech first."
+    assert screen_text(spec["spec"]["score"]) == txt, "Refresh the speech first."
     groups = re.split(r"(?<=[.!?]) ", txt)
     offset = 0
     intervals = []
@@ -98,10 +125,10 @@ if __name__ == "__main__":
             with wave.open(str(name)) as f:
                 assert f.getframerate() == 24000
                 tracks.append(
-                    (i, j, f.getnframes() / 24000, name, plain(line.split("|")[-1]))
+                    (i, j, f.getnframes() / 24000, name, screen_text(line.split("|")[-1]))
                 )
     gap = [2.25 if j == 3 else 1.48 for i, j, *_ in tracks]
-    if not example and not atlas:
+    if not example:
         from chapters import chapters, holds
 
         assert len(chapters) == len(scenes)
@@ -121,13 +148,11 @@ if __name__ == "__main__":
     md = [
         "# " + title,
         "",
-        "The full graph and the two tour files come from the [same one-bit instance](../python/one-edge.json). See the [reproduction guide](atlas/README.md)."
-        if atlas
-        else "First we solve a one-bit case directly on eight vertices. Then we follow the same input through the general construction."
+        "We follow a single LEAF edge through the compiler and read the answer back from a second tour. At 06:14, follow [the ring for bit 68](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/#y)."
         if example
-        else "The one-edge example and all notation follow the [article](../paper/smith.pdf). The film explains the hardness construction. The upper bound uses the classical rotation argument.",
+        else "The one-edge example and all notation follow the [article](../paper/smith.pdf). Chapter 3 covers membership, Chapter 5 gives a roadmap for hardness, and Chapter 28 explains the formal result.",
         "",
-        "[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Film source and rendering instructions](README.md)",
+        "[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/) · [Film source and rendering instructions](README.md)",
         "",
     ]
     for k, (i, j, n, name, txt) in enumerate(tracks):
@@ -148,9 +173,7 @@ if __name__ == "__main__":
                 [
                     str(len(caps) // 4 + 1),
                     stamp(t, True) + " --> " + stamp(z, True),
-                    textwrap.fill(
-                        a, 42, break_long_words=False, break_on_hyphens=False
-                    ),
+                    balanced(a),
                     "",
                 ]
             )
@@ -160,7 +183,7 @@ if __name__ == "__main__":
         [
             "---",
             "",
-            "Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/construction.py). The [Lean theorem](../lean/SmithOdd/TwoHubs.lean) quantifies over all answers. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice blend of af_heart and af_kore.",
+            "Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/compact_graph.py). The [Lean guide](../guide/smith-statement.pdf) explains which steps are formalized. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice blend of af_heart and af_kore.",
         ]
     )
     (F / transcript).write_text("\n".join(md) + "\n")

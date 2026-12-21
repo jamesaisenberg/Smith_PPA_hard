@@ -1,91 +1,90 @@
-// Exercise the published site or a local build served over HTTP.
+// Run with Playwright and a Chromium build that supports H.264/AAC.
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'https://jamesaisenberg.github.io/Smith_PPA_hard/';
-const films = [
-  ['film', 29, 517, 1780.333, 9],
-  ['worked-example', 9, 127, 442.708, 6],
-  ['full-graph', 5, 95, 309.25, 4],
-];
 (async () => {
-  const browser=await chromium.launch({executablePath:process.env.SMITH_CHROME,headless:true,
+  const browser = await chromium.launch({executablePath:process.env.SMITH_CHROME, headless:true,
     args:['--disable-gpu','--disable-background-networking','--disable-dev-shm-usage']});
   try {
-    const page=await browser.newPage();
+    const page = await browser.newPage({viewport:{width:1360, height:900}});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    page.on('response',r=>{if(r.status()>=400 && !r.url().endsWith('favicon.ico'))errors.push([r.url(),r.status()])});
-    page.setDefaultTimeout(30000);
-    const start=await page.goto(base,{waitUntil:'domcontentloaded'});
-    assert.equal(start.status(),200);
-    assert.equal(await page.locator('#paper').getAttribute('href'),'smith.pdf');
-    const repository=page.getByRole('link',{name:'GitHub repository'});
-    assert.equal(await repository.getAttribute('href'),'https://github.com/jamesaisenberg/Smith_PPA_hard');
-    assert((await page.innerText('footer')).includes('ODD-DEGREE SMITH IS PPA-COMPLETE'));
-    const pdf=await page.request.get(new URL('smith.pdf',base).href);
-    assert.equal(pdf.status(),200);
-    assert((await pdf.body()).subarray(0,5).equals(Buffer.from('%PDF-')));
-    for (const width of [1360,390,320]){
-      await page.setViewportSize({width,height:width>800?920:830});
-      await page.click('#exploreNav');
-      assert(await repository.isVisible());
-      assert(await repository.evaluate(a=>a.getBoundingClientRect().right<=innerWidth));
-      for (const [i,n] of [9,12,6,25,27,2].entries()){
-        await page.click('[data-key="step"][data-v="'+i+'"]');
-        assert.equal(await page.locator('#where a').getAttribute('href'),'#film-'+n);
-        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Explorer overflow '+width);
-      }
-      await page.click('#reset');
-      if(process.env.PREVIEW_DIR)await page.screenshot({path:process.env.PREVIEW_DIR+'/explorer-'+width+'.png'});
-      await page.click('#filmNav');
-      for(const [id,n] of films){
-        await page.click('[data-film="'+id+'"]');
-        assert.equal(await page.locator('.cut:visible [data-chapter]').count(),n);
-        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Film overflow '+width+' '+id);
-        if(process.env.PREVIEW_DIR)await page.screenshot({path:process.env.PREVIEW_DIR+'/'+id+'-'+width+'.png'});
-      }
+    page.on('response',r=>{if(r.status()>=400 && !r.url().endsWith('favicon.ico')) errors.push([r.url(),r.status()])});
+    page.setDefaultTimeout(25000);
+    async function open(path) {
+      const result = await page.goto(base+path,{waitUntil:'domcontentloaded'});
+      if (result) assert.equal(result.status(),200,path);
     }
-    await page.setViewportSize({width:1280,height:880});
-    await page.click('#exploreNav');
-    await page.click('#where a');
-    for (const [id,n,cues,duration,jump] of films){
-      if(id!=='film'){
-        await page.click('[data-film="'+id+'"]');
-        await page.click('#cut-'+id+' [data-chapter="'+jump+'"]');
-      }
-      const video=page.locator('.cut:visible video');
-      await video.evaluate(v=>v.textTracks[0].mode='showing');
-      await page.waitForFunction(([jump,cues])=>{
-        const cut=document.querySelector('.cut:not([hidden])');
-        const v=cut.querySelector('video');
-        const seek=Number(cut.querySelector('[data-chapter="'+jump+'"]').dataset.time);
-        return !v.seeking && !v.paused && v.readyState>=2 && Math.abs(v.currentTime-seek)<15 &&
-               v.textTracks[0].cues?.length===cues;
-      },[jump,cues]);
-      const actual=await video.evaluate(v=>[v.duration,v.videoWidth,v.videoHeight,v.textTracks[0].cues.length]);
-      assert(Math.abs(actual[0]-duration)<.05);
-      assert.deepEqual(actual.slice(1),[1920,1080,cues]);
-      console.log(id,n,'chapters',actual);
-      await page.click('#cut-'+id+' [data-chapter="'+n+'"]');
-      await page.waitForFunction(n=>{
-        const c=document.querySelector('.cut:not([hidden])'),v=c.querySelector('video');
-        return !v.seeking && v.readyState>=2 && v.currentTime>=Number(c.querySelector('[data-chapter="'+n+'"]').dataset.time)-.01;
-      },n);
-      assert.equal(await page.locator('video').evaluateAll(vs=>vs.filter(v=>!v.paused).length),1);
+    async function fit(){
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), page.url());
     }
-    await page.click('#try');
-    assert(await page.isVisible('#explore'));
-    assert(await page.locator('video').evaluateAll(vs=>vs.every(v=>v.paused)));
-    await page.goto(base+'#full-graph-4');
-    await page.reload({waitUntil:'domcontentloaded'});
-    assert(await page.isVisible('#cut-full-graph'));
-    await page.waitForFunction(()=>Math.abs(document.querySelector('#cut-full-graph video').currentTime-188)<2);
-    await page.click('.switch a[href="graph.html"]');
-    await page.waitForFunction(()=>document.querySelector('#progress')?.textContent.includes('ready'));
-    await page.getByRole('button',{name:'Read leaf 1'}).click();
-    assert.equal(await page.innerText('#id'),'46,089,343');
-    assert((await page.innerText('#links')).includes('46,089,344'));
+    await open('');
+    await fit();
+    if(process.env.SMITH_PREVIEW) await page.screenshot({path:process.env.SMITH_PREVIEW+'home.png',fullPage:true});
+    for (const [panel,tag,n,dur,score,lines] of [
+      ['film','proof',28,1958,'Speech',561],
+      ['worked-example','example',10,623,'Worked-example-speech',188]
+    ]) {
+      const el = page.locator('#'+panel);
+      assert.equal(await el.locator('ol a').count(),n);
+      await el.locator('summary').click();
+      const ch = page.locator('#'+tag+'-'+(tag==='proof'?5:7));
+      const t = Number(await ch.getAttribute('data-start'));
+      await ch.click();
+      await page.waitForFunction(([id,t,dur])=>{
+        const v=document.querySelector('#'+id+' video');
+        v.textTracks[0].mode='hidden';
+        return Math.abs(v.duration-dur)<1 && v.currentTime>=t && !v.paused &&
+          v.readyState>=2 && v.textTracks[0].cues?.length>50;
+      }, [panel,t,dur]);
+      await el.locator('video').evaluate(v=>v.pause());
+      await el.locator('summary').click();
+      console.log('Played',tag,'chapter at',t,'with captions.');
+    }
+    await page.setViewportSize({width:375,height:812});
+    await fit();
+    if(process.env.SMITH_PREVIEW) await page.screenshot({path:process.env.SMITH_PREVIEW+'mobile.png',fullPage:true});
+    for (const [file,n] of [['Speech',561],['Worked-example-speech',188]]){
+      await open('film/'+file+'.html');
+      assert.equal(await page.locator('button[data-t]').count(),n);
+      await page.locator('button[data-t]').first().click();
+      await page.waitForFunction(()=>document.querySelector('audio').currentTime>.6&&!document.querySelector('audio').paused);
+    }
+    await open('explorer/');
+    assert.equal(await page.locator('#tabs button').count(),6);
+    for(let i=0;i<6;i++){
+      await page.locator('#tabs button').nth(i).click();
+      await fit();
+      assert.equal(await page.locator('#step').innerText(),'Step '+(i+1)+' of 6');
+      if(i===1) await page.locator('#options button').first().click();
+    }
+    assert.equal(await page.locator('#bits button').count(),127);
+    await page.setViewportSize({width:1360,height:900});
+    for(const v of [1,2,4,8]){
+      await page.locator('#tour').selectOption(String(v));
+      const detail = await page.locator('#detail').innerText();
+      assert(detail.includes(v===1?'supplied pair':v===2?'leaf 1 in the second':'leaf 1 in the first'),detail);
+    }
+    await page.locator('#tour').selectOption('2');
+    await page.locator('#tabs button').nth(3).click();
+    const click = name => page.getByRole('button',{name,exact:true}).click();
+    await click('Changes from 00');
+    assert.match(await page.locator('#legend').innerText(),/1,762/);
+    await click('Zoom +');
+    await click('Reset');
+    await click('Find the y ring');
+    assert.match(await page.locator('#status').innerText(),/17,635–17,748 · marker 84/);
+    await click('Open the y ring');
+    assert.match(await page.locator('#detail').innerText(),/Bit 68 spans vertices 17635–17748/);
+    if(process.env.SMITH_PREVIEW) await page.screenshot({path:process.env.SMITH_PREVIEW+'ring.png'});
+    await open('#worked-example-2');
+    await page.waitForURL('**/earlier/#worked-example-2');
+    assert.match(await page.locator('body').innerText(),/Earlier construction/);
+    await open('explorer/#y');
+    assert.match(await page.locator('#detail').innerText(),/Bit 68/);
     assert.deepEqual(errors,[]);
-    console.log('Verified paper, explorer, 3 films, captions, navigation, deep links and full graph.');
-  } finally {await browser.close()}
-})().catch(e=>{console.error(e);process.exitCode=1});
+    console.log('Both players, six stages, four tours, ring zoom, archive links and responsive layouts passed.');
+  } finally {
+    await browser.close();
+  }
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,299 +1,289 @@
-# How a second tour reveals a leaf
+# Odd-degree SMITH is PPA-complete
 
-The one-edge example and all notation follow the [article](../paper/smith.pdf). The film explains the hardness construction. The upper bound uses the classical rotation argument.
+The one-edge example and all notation follow the [article](../paper/smith.pdf). Chapter 3 covers membership, Chapter 5 gives a roadmap for hardness, and Chapter 28 explains the formal result.
 
-[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Film source and rendering instructions](README.md)
+[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/) · [Film source and rendering instructions](README.md)
 
-## 00:00  ·  A second Hamiltonian cycle
+## 00:00  ·  Odd degrees and a given tour
 
-Follow the gold line. We visit all four vertices, then come back to the start. That's a Hamiltonian cycle. We'll call it a tour.
+Imagine a map drawn as a simple undirected graph. Someone has traced a route that visits every vertex exactly once, then returns to the start. That's a Hamiltonian cycle. We'll call it a tour. Here's the challenge. Every vertex of the graph has odd degree. Can you find a second tour?
 
-In the problem called SMITH, every vertex has an odd number of neighbors. Here, each has three. I give you the gold tour. Can you find a different one? Try going backwards. Every edge is still the same.
+What counts as different? If you trace the route backwards, you use exactly the same edges. Moving the starting point doesn't change them either. To give a new answer, you have to change which edges you use.
 
-Now exchange the last two vertices. Watch the diagonals. We've used two new edges. That counts. On any graph with odd degrees, if there's one tour, there must be another.
+Checking the input is easy. We can count the neighbors at each vertex, and check the given tour. Checking a proposed answer is easy too. The surprise is that a second tour always exists.
 
-So how hard is it to find that second tour? Our theorem puts this problem among the hardest in PPA. These are search problems where a parity argument guarantees an answer. Let's see why a second tour has to exist.
+This search problem is called odd-degree SMITH. How hard can it be to find a tour, when we already know one? That's the question this proof answers.
 
-## 00:53  ·  Why a second tour must exist
+## 01:00  ·  The main theorem
 
-Here's a clue about where to look for the proof. In a graph where every degree is three, Smith showed that each edge lies on an even number of tours. Thomason extended this to all odd degrees. Fix the gold edge. Let's see why the tours through it come in pairs.
+Odd-degree SMITH is PPA-complete. There are two directions to prove. For membership, we reduce SMITH to a parity problem called LEAF. For hardness, we go the other way. We build a SMITH instance from an instance of LEAF.
 
-Start by traveling from one to two. Take away the closing edge. Now we have a path through every vertex. Connect the last vertex to vertex two and reverse the tail. That's called a rotation. Rotating again at the same place takes us back.
+PPA is a class of search problems. Here's its central example. Imagine a graph so large that we can only explore it one vertex at a time. Each vertex has at most two neighbors. If one vertex has degree one, there must be another. The hard part is finding it.
 
-How many rotations are possible? Look at the last vertex. Start with its odd degree. Exclude its previous neighbor. That leaves an even number. Exclude the start too, if it's a neighbor. So we get an odd number of moves exactly when we can close the path.
+Look at how restricted our graphs can be. Every vertex has degree three, with just two exceptions. Those two vertices are adjacent. We'll call them the hubs. They have the same odd degree, greater than three.
 
-At each path, pair up the moves in order. A closing path has one move left over. Join each move to its reverse at the next path. Now the unpaired ends come in pairs. Each end is one tour through our fixed edge. This local pairing puts SMITH in PPA.
+How large can that common degree get? Pick any bound. Our construction produces graphs that exceed it. So we can concentrate the difficulty at two vertices. Whether we can make those two vertices cubic as well remains open.
 
-## 02:05  ·  Why start with LEAF?
+## 02:07  ·  Why a second tour exists
 
-Imagine a graph so large we can't write it down. Each vertex has a binary name. Type a name into two small circuits, and each circuit proposes a neighbor. Here we're showing five names out of eight.
+Start with membership. Cut the given tour open, keeping its first edge and the direction we traverse it. Consider all paths that visit every vertex once, and begin with that same directed edge. Call the vertices along one such path v sub one, v sub two, and so on, up to v sub m.
 
-Keep a suggestion only if the other name suggests us back. Ignore self proposals, and count a repeated neighbor just once. Each name now has at most two neighbors. A name with exactly one neighbor is a leaf.
+Here's Thomason's rotation. Choose a pivot, v sub i, adjacent to the last vertex. Skip the first vertex and the final two positions. Keep the path up to the pivot. Now follow the gold edge to the far end, and walk the remaining stretch backwards. Rotate again at the same pivot, and you're back where you started.
 
-We're given the leaf with the all zero name. Somewhere there's another leaf. Why? Every path with at least one edge has two ends. We could follow the path, but it could take exponentially many steps. Any other leaf will do.
+How many pivots are there? The last vertex has odd degree. We always exclude its predecessor. We also exclude the first vertex if the last vertex can reach it in one step. So we subtract one neighbor for an open path, and two for a path that closes. Exactly the paths that close have an odd number of pivots.
 
-This is the problem called LEAF. It's complete for PPA. There's one convention. If zero has even degree, zero itself is an answer. We can give the solver a fixed graph and return zero. So let's assume zero is a leaf.
+Now use Papadimitriou's pairing idea. Make a node for each path and choice of pivot. One edge connects it to its rotation. For the other edge, list the pivots along the path. Pair the first with the last, the second with the next to last, and keep going. An odd list leaves the middle pivot unpaired. That node is a leaf. We get one leaf per tour through our fixed edge. Give the supplied tour's leaf the all-zero name. Any other leaf gives a different tour.
 
-## 03:06  ·  What must the new graph do?
+## 03:44  ·  The source problem LEAF
 
-Suppose we have a machine that always finds a second tour. We want to use it to find another leaf. We control the graph and the tour we hand it. The machine chooses which answer comes back.
+Now reverse the direction. We start with LEAF. Each vertex has a name of n bits. Two circuits propose possible neighbors. Distinct names are joined only if the proposals are mutual. Repeated proposals count once, so a vertex has at most two neighbors.
 
-Imagine two tours for the very same leaf. What could go wrong? The machine might hand us the second one, and we'd learn nothing new. We want one tour for each leaf, with no extra tours.
+The number of bits, n, is given in unary. That keeps the names short compared with the input. If the all-zero name is a leaf, our job is to find a different leaf.
 
-Leaves come in pairs. So do tours through a fixed edge. For now, we'll count only tours that use a particular gold edge. We'll call those marked tours. Later we'll remove this restriction. We must build the graph without knowing the other leaf.
+What if zero has even degree? Then zero itself is a valid answer. In that case we substitute a fixed graph consisting of a single edge. Whatever answer comes back, we return zero for the original input. This even covers names of length zero.
 
-Here's the plan for removing the restriction. Build the marked graph twice, then join the two halves. Every tour in the joined graph will encode an ordered pair of leaves. We supply the known leaf on both sides. A different tour must change at least one answer.
+From here on, assume zero is a leaf. We need to construct a graph and one known tour, in polynomial time. And we need a way to recover a nonzero leaf from any different tour, also in polynomial time.
 
-## 04:09  ·  Why joining two halves works
+## 04:48  ·  The plan in four moves
 
-Let's settle that last step first. Imagine we already have the marked graph. Make two copies. Remove the gold edge from each. Join hub to hub and start to start. Each endpoint loses one edge and gains one. Its degree stays odd.
+Here's the plan. First, turn the search for a leaf into a calculation on bits. Picture a test whose rules change one step at a time. At one special step, the public step, exactly one assignment disappears for each leaf.
 
-Now let the machine pick any tour. To visit every vertex, it must cross to the other side. To get back, it has to cross again. Those two blue edges are the only ways across.
+Second, turn the calculation into a graph with a marked edge. A tour through that edge has to choose a place where the test changes its answer. We'll call that place the hole.
 
-Cut the two blue edges. Each half contains a single path that visits every vertex in that half. Put back the gold edge. We get a marked tour. We can reverse this operation for any ordered pair of marked tours.
+There's a problem. The test changes at other steps as well. So third, we use rings to block every private change. The only possible hole is the public one. That leaves exactly one marked tour per leaf.
 
-Say our leaves are zero and one. We give the machine zero zero. It can return zero one, one zero, or one one. In every case, a changed half tells us the other leaf. So our whole task is to build that marked graph.
+Fourth, take two copies of the graph. Splice them together at the marked edges. Now the solver can return any different tour. At least one half will tell us a new leaf. Let's see how these four steps work.
 
-## 05:12  ·  Why look for a change?
+## 05:45  ·  Darts and incidences
 
-How could a tour recognize a leaf? Here's the trick that drives the proof. Cut two links in a tour. Two paths remain. Their four ends are the four dots. How many ways can we reconnect them?
+Start with an edge between u and v. We can traverse it in two directions. Each direction gives a dart. The tail of a dart is the vertex where it starts.
 
-First, connect the ends of each path to each other. Every vertex has two edges in the result. But there are two loops. We fail the test of making one tour.
+Put the nonisolated vertices and the unordered edges on the left. Put the darts on the right. Each dart is incident to its tail and to its edge. So one edge of the LEAF graph produces four incidences.
 
-Now connect each path to the other. There are two ways to do it. Trace either one and we visit both paths before coming home. Count the successes. Two out of three.
+Follow the chain. Start at u. Next comes the dart from u to v, then the edge itself, then the reverse dart, and finally v. Give the vertices color zero, and the edge color one. Each dart sees both colors.
 
-Call the first pairing before, and the second after. The third succeeds exactly when those answers differ. Even if there's a separate loop trapped outside, the rule still works. All three fail. So we have a way to detect a change.
+The darts need colors too. Start with two bits. The high bit tells us whether the tail is the larger endpoint. The low bit gives the neighbor's rank at that tail, counting from zero. That gives four colors. To get down to three, recolor every dart of color three. Try one, then zero, then two. At most two colors are forbidden, and no two darts being recolored share a left object.
 
-## 06:08  ·  How can a leaf cause a change?
+## 06:55  ·  Two pairings of the same choices
 
-Suppose you stand at a vertex with two neighbors. You can take the first edge or the second. Now stand at a leaf. You have just one choice. Let's pretend there's a second choice here too.
+Now each left object sees two darts of distinct colors, with one exception. Each leaf has just one dart, of rank zero, so its color is zero or two. We give each leaf a fictitious extra option of color one. Now every left object has exactly two options.
 
-This extra choice doesn't lead anywhere. It's a placeholder. First allow it. Then take it away. For each leaf, there's exactly one choice that disappears. All real choices stay put.
+Group the options by left object. Each group has two members, told apart by dart color. Delete the fictitious options, and exactly the genuine incidences remain.
 
-Picture a slip of paper. It says, I'm at this leaf, and I want the second choice. Keep that slip fixed. Is the choice allowed before the rule changes? Yes. Afterwards? No. This is the disagreement our three pairings can detect.
+Now group those incidences by dart. Each dart meets its tail and its edge, one of each left color. So the left color tells the two members apart. The incidences have a second perfect pairing.
 
-We'll call that moment the public step. Put the before and after tests on two ways of reconnecting four ends. Let a tour try the third. If we get the wiring right, it will succeed once for each leaf. What's left to prove?
+Here's the point. On one side we have pairs grouped by left object. On the other side we have pairs grouped by dart. The sets being paired differ by one fictitious option per leaf. We'll change how the options are grouped, one tape bit at a time.
 
-## 07:08  ·  What could go wrong?
+## 07:58  ·  A single Boolean operation
 
-Our graph will have to do some bookkeeping. For instance, it must check that a proposed neighbor really points back. What if the answer to a bookkeeping test changes too?
+Every logical step uses the same kind of block. We call it a selector. It has four inputs, in order, and three possible states. Idle, old, and new. Keep an eye on the fourth input.
 
-Our detector notices any change. Even a pair of unwanted tours could let the solver avoid every leaf. Knowing that the total is even wouldn't protect us.
+Idle accepts everything. In the old state, the first input must be one and the fourth must be zero. Call that test G. Now make a second test, F. It asks whether the second input is one and the third is zero. The new state takes the exclusive or of G and F. It passes when exactly one of the two tests passes.
 
-Here's the plan. Arrange the bookkeeping so that every change outside the public step comes with a partner. The partners will differ in just one bit. We'll call these steps private.
+Switching between old and new is called a center. It may run in either direction. Each private center has a target bit, always the fourth argument, read once and positively. One special center is public and has no target.
 
-Later, the ring that stores that bit will physically block the private exit. First we need to see how to organize the choices so the partners exist. Let's work it out on a single edge.
+Compare the old and new states. What makes them different? It's precisely the second test, F. The second input must be one, and the third must be zero. Notice which input we didn't mention. The change is independent of the fourth input, the target.
 
-## 07:58  ·  One edge becomes eight short edges
+## 09:10  ·  Encoding colors and flags
 
-Take two names, zero and one. The first circuit always proposes one. The second always proposes zero. Remove the self proposals, and there's just one edge. Both names are leaves.
+Here's how we use the selector. Write a color as two bits, x and y. Color zero gets zero zero. Color one gets one zero. Color two gets zero one. Now set two flags. The flag A tells us whether color one is offered. The flag T does the same for color two.
 
-We want to describe an edge by naming one end and giving the color of its neighbor. To make room for the colors, stretch our edge into eight steps. Call the upper row the left side, and the lower row the right side.
+Feed the selector A, T, x, and y, in that order. Read the new test down the table. On zero zero, we get A exclusive or T. On one zero, we get A. On zero one, we get T. And on one one, we always get zero.
 
-Watch the upper row. Its colors alternate zero and one. Pick any vertex below. It sees one neighbor of each color. So a single bit tells us which way to go.
+Why does the first row work? Each object offers two colors. If just one flag is set, then the other color on offer has to be zero. If both flags are set, there's no room for zero. That's exactly what exclusive or says.
 
-Now look in the other direction. The colors below are zero, one, two, zero. Each upper vertex with two neighbors sees different colors. Why did we need that third color?
+One more test does the deletion. Let D be one at a leaf, and zero elsewhere. Reject an option when D and x are both one. At a leaf that removes code one zero. That's precisely the fictitious option.
 
-## 08:51  ·  Why use a third color?
+## 10:20  ·  Two records on one tape
 
-An input edge might be the first suggestion at one end, but the second at the other. We'd like each endpoint to number its own neighbors, using only the two circuits.
+Give each object a name twice as long as a vertex name. For a vertex, repeat its name. For an edge, put the smaller endpoint first. For a dart, put its tail first. Now set aside a field for each possible color. Only the field for the chosen color carries the name.
 
-Try limiting both rows to colors zero and one. As before, require any two neighbors of a vertex to have different colors. That seems reasonable. But see what else we've just asked for.
+On the left, the color bit c chooses between two name fields. On the right, the indicators are x, y, and z. The bit z has its own position. It's one precisely when x and y are both zero. Three name fields follow. Both records have to pass their own lookup checks.
 
-Draw an arrow down whenever the two colors agree. Draw it up when they differ. At every internal vertex, one arrow comes in and one goes out. We've given the entire path a consistent direction.
+All the lookup gates have places on one tape. Call its length p. Each gate writes the AND of two inputs. We can negate either input, so De Morgan's law gives us OR as well. As in Tseitin's construction, once we fix the inputs, the values of all the gates are forced.
 
-We'd rather avoid having to coordinate directions along a very long path. Instead use the rank at the first end, then its opposite, then color two, then the rank at the other end. In our example, both ranks are zero.
+Why keep both records? A genuine incidence has two descriptions. Start on the left, choose a dart by its color, and fill in its record. Or start with the dart on the right, and choose its tail or its edge by the left color. Both descriptions give exactly the same tapes, right down to the gate values.
 
-## 09:45  ·  Exactly one loss at each leaf
+## 11:39  ·  A schedule of centers
 
-Read off the choices at the three internal vertices on top. Position two sees zero and one. Four sees one and two. Six sees two and zero. Each has exactly two choices.
+That equality lets us change the tests without changing the set of accepted tapes. Keep the common tests in place. Turn on the new tests one at a time. Only then, turn the old ones off. Every tape that passed before still passes throughout. And a rejected tape never gets through.
 
-In the original graph, a vertex with two neighbors numbers them zero and one. But each leaf has only a first neighbor, numbered zero. That's the missing choice we wanted to expose.
+Initially, the choice block X rejects every tape. Switch X to its new state. We can now trade it for the old state of the color block Y. They test the same condition. Switch Y to its new state. That gives the two offered choices. Finally, turn on the public test V, and switch it. That's the deletion.
 
-Give every leaf the formal option of choosing color one. We haven't drawn a new edge. We're just allowing a request. Everyone on top now has exactly two options.
+Next we walk forward through the right side. For each forward target, exchange its zero check for its write block, then center the write. Completed equations stay enabled. Then the key identity lets us trade the left description for the right one.
 
-Take the formal options away. The middle three lists stay the same. Only the leaves lose a choice. We have our public step. Next we need a unique way to write down each request.
+Finally we walk backwards through the left side, turning each write back into a zero check. Last, we reverse the center of the final choice block. The final conjunction is false, just like the first. Every tape bit is targeted exactly once.
 
-## 10:37  ·  Two records for the same short edge
+## 12:52  ·  Exactly one public change per leaf
 
-Take a real choice, so we can follow it in both directions. Stand at position four and ask for color two. Which neighbor does that pick? The vertex below at position five.
+Think of the whole run as a sequence of tests applied to tapes. It starts false on every tape and ends false on every tape. So on each tape, the number of steps where the test changes is even.
 
-Now start at position five. Ask for the upper neighbor of color zero. We're back at four. These two instructions describe the same short edge. We'll use this agreement to join two sequences of tests.
+When the public test changes, the left record and its gate values are correct. All the forward targets are still zero. The public test now rejects precisely when D and x are both one. That's one tape per leaf, with left color zero, and code one zero.
 
-Write each description on its own tape. Give each color a field for a name. Only the field for the vertex's own color gets filled in. All other fields must be zero. That lets us check each bit using a single logic gate.
+Watch what happens at a private center. Its target bit is the fourth argument of just that block. Every other block that reads the bit is idle at that moment. We insist on this even when a constant would mask the read. We call this property isolation.
 
-The circuits that check a record also compute its neighbors. Write down the result of every gate, even if we won't use it later. Why? A single unconstrained bit could give two different tours for the same leaf.
+A leaf tape changes at the public step. But remember, the number of changes on that tape is even. So there has to be a private change as well. In the graph, we have to make every private change a dead end. That's where we'll use isolation.
 
-## 11:34  ·  How the two choice bits work
+## 13:57  ·  Why the color block matters
 
-On the right tape, call the first two bits x and y. They're the color request. Both off means color zero. The first bit alone means color one. The second alone means color two. Never turn on both.
+Why go to all this trouble with colors? Imagine a simpler schedule. Each bit gets one private turn. Either we choose it freely, or we write a function of the other bits, say a NOR gate. All the other tests at that turn ignore this bit. Give each tape a weight. Start at plus one, and flip the sign for each free choice set to one.
 
-Which requests should pass? The flag A tells us whether color one is available. The flag T tells us about color two. Look at position two. Only the first flag is on, so we allow zero zero and one zero.
+Watch the total weight of accepted tapes. A free choice adds or removes two tapes of opposite weight. A write exchanges two tapes of the same weight, whenever it changes anything. In either case the total stays put.
 
-At position four, both flags are on. Keep the choice of color one. Exchange color zero for color two. Notice which requests change. They differ in just the second bit, y. This is our first example of a private pair.
+The total starts at zero, and has to end at zero. Suppose our free choices are confined to c, x, and y. On every tape deleted at the public step, those bits are fixed at zero, one, and zero. All the deletions have the same sign. They can't cancel.
 
-Back at a leaf, color one is still temporarily available. The public test rejects just that request. It's the pair one zero, with the rest of the right tape blank. The leaf fixes the entire left tape. So there's exactly one loss.
+So at least one private step has to break the pattern. That's the job of the color block. It tests its target y together with x and both flags. This weight argument explains why we made room for that extra interaction.
 
-## 12:40  ·  Keep the bits fixed
+## 15:10  ·  The core graph and its rings
 
-We still need to organize all the bookkeeping. Remember the slip of paper? This time it specifies every bit on both tapes. Freeze it. We'll use the word write, but what changes is the test we apply to that paper.
+Now let's build the graph. The backbone is a path. We'll put one command at every other interior position. If we have L commands, we start at position zero, called s, and end at position R, equal to twice L plus two.
 
-Start with a valid left tape and a real request. Require the remaining right bits to be zero. With each write, replace one zero requirement by its correct equation. Check all the earlier equations too, and keep requiring zeros later on.
+For each tape bit, draw an even cycle. We'll call it a ring. Link position zero on the ring to its own even position inside the path. That's the bit's marker. Then draw one chord inside the ring, joining two odd positions.
 
-Do the same thing starting from the right tape. When both tapes are complete, either description singles out the same short edge. So the two tests agree on every assignment. We can run the second sequence backwards without creating a change at the join.
+Most positions have room for one wire end. The last position, R, has room for two. Pair the ends by wires, reserving one wire from R back to the start. That's the return wire. On every wire, insert two new vertices, as in the picture.
 
-Put this together. Start with a test that always fails. Introduce the choices. Remove the formal option. Complete the other tape. Come back down the other side to a test that always fails. So on any fixed assignment, the answer flips an even number of times.
+Add a hub, called h. Connect it to the start, and to both new vertices of every wire. Now every vertex except the hub has degree three. At the hub, each wire contributes two edges. One more makes the degree odd. That last edge, to the start, is the one we'll mark.
 
-## 13:52  ·  Why the other changes come in pairs
+## 16:19  ·  A tour picks one hole
 
-Look at one write. The destination is the bit w. All the other checks form its guard. Suppose they pass. Before the write, we require zero. Afterwards, we require the product of two earlier bits. If the product is zero, nothing changes.
+Imagine tracing a tour through the marked edge. At the hub, you can leave by exactly one other edge. It takes you into the middle of a wire. The other middle vertex can't use the hub. It needs both of its remaining edges. So you're forced down the wire to endpoint B.
 
-If the product is one, look at the bottom rows. A zero used to pass and now fails. A one used to fail and now passes. Either way, the answer changes. The direction is different, but the change is there in both rows.
+Look back at endpoint A. It's lost its wire. We call that position the hole. Every other wire is used in full. So on the path and rings, which edges must we leave out? Exactly one at each position, except the hole. The omitted edges form a matching.
 
-Call the destination the target bit. Its own guard never reads it. Flip just that bit and the change still occurs. The first choice and the color selection have this property too. Each tape bit is the target of exactly one private step.
+This also works backwards. Move the chosen wire end to the start, then remove the matching. If what's left is one circuit, expanding the wires gives a unique marked tour. Moving an end already at the start changes nothing. Moving the opposite end of the return wire creates a loop, so that choice fails.
 
-For our little example, that's three hundred and twenty three private steps and just one public step. The pairing tells us which bit to use when we block a private step. It doesn't block anything yet.
+Call a position a gap if it needs no further partner in the matching. An even ring loses its link exactly when it contains the hole, by parity. That leaves one gap on the root path. It's the hole itself, or the marker of the ring containing it. The positions on either side must pair off consecutively. So the gap is even.
 
-## 14:58  ·  Count the changes on one assignment
+## 17:40  ·  Passive and active rings
 
-Let's follow one particular slip of paper. We've written down a leaf, asked for its temporary option, and filled out every other bit correctly. Leave all of that in place.
+A ring without a hole is passive. It keeps its link. Can it drop its chord? Both tips have odd labels. Between them we'd have an odd number of positions left to pair, which is impossible. So we keep the chord. That leaves two alternating patterns, called phases.
 
-The first test rejects everything. The choice step says yes. The selection step still says yes. The public step says no, because our choice was temporary. All the remaining tests keep saying no.
+Look at the edge joining positions zero and one. If the ring keeps that edge, its phase is one. Otherwise, it's zero. That's our memory. One edge per ring tells us the entire tape.
 
-Count the changes. One on the way up, one on the way down. In fact every assignment changes status an even number of times, since the sequence begins and ends with no. Only the downward change here should give a marked tour.
+A ring containing the hole is active. Now there are gaps at the entry and at the hole. Consecutive gaps around the ring must have opposite parity. Keep the chord, and the hole must be odd. Drop the chord, and both tips become gaps too. The hole must then be even and strictly between the tips.
 
-The upward change has a partner. Flip the request bit x. Now we're asking for a real neighbor, and the first step still changes. We must block both of those upward changes. Let's see what a tour can choose.
+In each case, the remaining omitted edges are forced. Choose a hole, specify which wire end to move, and give a phase for every passive ring. You've determined a candidate. The only question left is connectivity. Do we get one circuit, or several?
 
-## 15:58  ·  How a tour chooses one location
+## 18:50  ·  Programs, data and four ends
 
-Give the graph a hub and a start vertex. Mark the edge between them in gold. A tour uses two edges at each vertex. So a marked tour has room for exactly one more edge at the hub. That's our way of choosing one location.
+To test connectivity, imagine a row of terminals. The program pairs them up in one way. The tape supplies a second pairing, called the data. Follow a program edge, then a data edge, and keep alternating. The test passes if you visit every terminal before you get back to the start.
 
-Take a wire between two locations. Insert two new vertices into it, and join both to the hub. Repeat this for every wire. Each new vertex has degree three. The hub has two neighbors per wire, plus the start. Its degree is odd.
+Leave four ends loose. There are three ways to pair them. If there's already a closed circuit elsewhere, all three fail. Otherwise, the outside consists of two paths. One pairing closes them separately. The other two join them. Either way, an even number of pairings pass.
 
-Follow the tour from the start to the hub, then to the new vertex on the left. Can the new vertex on the right also use the hub? No. Both places at the hub are taken. So the right vertex must use both remaining edges.
+Our command works on four ends. Watch the partner of the pivot, P. At first, it's D. The other pair is A with B. After the command, P goes to A, and D goes to B. That leaves the third option, P with B and D with A. By evenness, this option passes exactly when the command changes the test.
 
-That forces the middle edge. The left vertex already has two tour edges, so the red link drops out. Look at vertex a. It's lost its wire. We'll call that location the hole. Every other wire stays intact.
+Run the command backwards. We've exchanged the first two pairings, so the third one stays the same. That's useful. If we can make a hole expose that third pairing, we'll detect a change in either direction.
 
-## 17:01  ·  How the hole fixes a ring
+## 20:05  ·  One cut per command
 
-Place the locations on an even ring. Suppose each location uses its outside attachment. Each needs exactly one ring edge. Choose one edge and the rest are forced to alternate. There are two patterns. We can store a bit this way.
+To put commands on the root path, use the spare wire end at R as the pivot. Command k gets position two k. At the first label named in that command, cut the wire. Connect the inner end to the command's position, and the label end to the next position.
 
-What if a location loses its attachment? It must keep both ring edges. Look at the gold positions. One is the hole. At position zero, the link that enters the ring is missing too.
+First, picture the path just before command k. The path edge after each current or future site bridges its cut. For each earlier site, it's the edge before the site that does the bridging. Together they give the program just before the command, with the pivot at two k minus one.
 
-Between those gaps, every remaining vertex needs exactly one omitted ring edge. These omissions pair off the vertices. So each interval contains an even number of vertices. Starting from zero, the second gap must have an odd number.
+Now put the hole at two k. Both path edges there survive, joining D to A. The displaced wire goes to the start, which reaches P through the return wire. There's our third pairing. At a site with no marker, the hole succeeds precisely when the test changes.
 
-Now we can select a position. The hub picks a hole. Alternation forces the nearby edges. But a union of loops still wouldn't be a tour. We have to make the result connected exactly when a test changes.
+Could we escape through an endpoint instead? At the start, the return wire stays put. We see the first program, which rejects every tape. At the far end, either we get a loop, or we see the last program. That rejects everything too.
 
-## 18:07  ·  How to build a test with paths
+## 21:17  ·  Wiring one selector
 
-First, how do we read a bit without disrupting a tour? Give it six contacts. The bit supplies three connections. Here they're set to zero. Add the gray links. Trace the path from contact one to contact six.
+How do we feed a bit into a matching? Give it six contacts. For zero, pair neighbors. One with two, three with four, five with six. For one, pair the first half with the second. One with four, two with five, three with six.
 
-Switch the bit to one. Now the path zigzags, but it reaches the same exit and still visits every contact. A test that's switched off can sit in the graph without doing any harm.
+Now add two bridges. Join two to three, and four to five. Trace either signal. You get a single path from one to six, visiting every contact. That's how an idle block can contain a read and still ignore the bit.
 
-To turn a test on, we reconnect pairs. The end labeled zero is our pivot. Pick a pair away from it. Join the pivot to one member and pair off the remaining two ends. That's a single command. Notice the four ends again.
+In the formula, we listed the inputs in the order A, T, x, and y. In the wiring, we put the middle two first. The four signals occupy contacts one through twenty four. One gadget tests T AND NOT x. A second one tests A AND NOT y.
 
-Three reads plus some extra pairs fit into a standard block. That's enough to test a write. Each of the three input bits has two possibilities. For each of the eight triples, follow the paths. Does one path cover the block, or is there a loop left over?
+Join the two gadgets and four ends are left. The three pairings give us G, then G exclusive or F, then F itself. Short sequences of commands take us from idle to old, or from idle to new. At the center, switching between old and new takes just one command.
 
-## 19:08  ·  How to avoid a false alarm
+## 22:28  ·  Blocks in series
 
-Join the blocks end to end. Close the two ends of the line. A single path through every block makes one loop overall. If any block traps a loop, the whole test fails. We can require many conditions at once.
+Lay the blocks out in a chain with a common pivot. A passing block gives a path to the next block. A failing block leaves a closed circuit behind. So the chain passes precisely when every block passes.
 
-But setting up a test takes many commands. What if the answer changes halfway through the setup? Keep the old test in place while preparing the guard and the main block. If the old test fails, that failure remains visible.
+Keep track of two different orders. In space, the color block comes first, immediately followed by the choice block. In time, we visit the choice block first. We'll see why they have to be neighbors when we share a read.
 
-What if the old test passes? We've checked something stronger than the final result of each command list. Whenever we're preparing a passing state, every intermediate state passes too. Now the prepared blocks can take over from the old test.
+To visit a block, we put a frame around its local commands. Two commands bring the block to the pivot. Then we run the local instructions. Two more commands restore the frame. Entering and leaving this way never changes the test.
 
-Make the one reconnection that changes the old condition into the new one. We call this the center command. Install the new test and work backwards to clear the temporary blocks. Only the center could have changed the answer.
+Now the entire schedule fits on the root path. Each route gets a visit. Each center gets a visit. The path can already detect a change. The challenge is to stop it from accepting a private change.
 
-## 20:09  ·  A program on a fixed ring
+## 23:26  ·  Opening a private target
 
-A graph can't literally execute commands. Its edges are fixed. How do we let a tour compare two consecutive states? Here's a small piece of the construction. For four commands, give the ring ten positions. That's two per command, plus two.
+At a private center, the tape stays fixed. It's the test that switches, and it might change its answer. So we put a marker at that site, linked to the target bit's ring. We'll study the connections across the boundary, starting at terminal zero.
 
-The gray wires stay fixed. For the calculation, imagine a green connection from zero to four, and another from one to nine. Pair the remaining sockets consecutively. These green connections are a tracing aid. We won't put those long chords into the graph.
+When the ring is passive, it repairs the wire by joining zero to one. On terminals two through seven, it supplies the complement of the stored bit. The order of the wires complements it once more. So the block sees exactly the bit we stored.
 
-Move the end of the green connection two positions at a time. Following the wires gives the successive program states. The numbers below count loops for one choice of outside connections. Only the state after three commands gives a single loop.
+Now put the hole inside that ring. The gap moves to the marker. If F is zero, or another block fails, there's a separate circuit. We can stop. Otherwise the paths outside the ring give one of just two patterns on terminals one through six. The first argument chooses between them.
 
-Now use actual ring edges with gaps at zero and five. Trace the loose ends and we get the third pairing for states two and three. Two loops became one, so the gap succeeds. This is the four end rule built into a ring.
+Terminal seven starts the return through the other blocks. By isolation, every other read of our target lies in an idle block. So we meet those reads in order, even when several lie in one block. Think of one long path, interrupted only at those reads.
 
-## 21:19  ·  Close the private exits
+## 24:38  ·  One read serves two blocks
 
-On the main ring, leave the public center free. For each private center, replace its outside wire attachment with a link to a storage ring. Now the hub has no direct way to put its hole at that center.
+The two outside matchings differ. So our ring needs access to the first argument. Usually that's a constant. We simply wire it in. There's one exception. In the color block, that argument is the flag for color one.
 
-There's one storage ring per bit. When its entry link is used, the two alternating patterns store the two values. Look at the edge from zero to one. If it's present, read one. Otherwise, read zero.
+Here's where the order of the blocks pays off. The return from the color block enters the choice block, which is idle right now. The very first signal there is the flag we need. We meet it before the next read of y.
 
-A single bit might occur in many different tests. One phase of its ring sets all those reads at once. Follow the paths out and you get the same six contact pattern wherever you ask for that bit.
+Cut the junctions at contacts two and four of the choice block. Bring the four loose ends to terminals eight through eleven of the ring for y. When passive, the ring pairs eight with nine, and ten with eleven. That repairs both cuts, whatever the choice block is doing.
 
-Here's the danger. What if the tour puts its hole inside the storage ring itself? The entry link would drop out. That would open the main ring at precisely the change we tried to block. Why can't this happen?
+When active, the ring sees the same flag in two places. That flag chooses the outside matching, and supplies the signal on terminals seven through twelve. Now every private center has the same interface. We can build a single ring design for all of them.
 
-## 22:16  ·  Why the intermediate steps matter
+## 25:44  ·  A storage ring of thirty-four positions
 
-Imagine the main ring open at a private step. It's testing whether two answers disagree. We proved that flipping the target bit leaves that disagreement unchanged. So the two ends of the storage program give the same result.
+Here's the design. Number thirty four positions from zero to thirty three. Put the entry at zero, and draw a chord from eleven to seventeen. Wire eleven terminals to fixed positions. Ten more wires pair the remaining free positions.
 
-Is that enough? Suppose the first state passes, the middle one fails, and the last one passes again. Both ends agree. Yet the hole could choose either change and produce an unwanted tour.
+First try a passive phase. Start at terminal zero, trace its path, then trace the remaining paths. You get the required matching and visit every position. Now switch phases. The paths change, but the matching at the boundary stays the same.
 
-We need a sequence of connections that carries the stored zero to the stored one without changing the answer anywhere. The guard helps us here. It never reads its own target bit.
+What happens if the hole is inside? Add the outside connections and count circuits. An odd hole away from the chord tips gives two. The allowed even holes, at twelve, fourteen, and sixteen, give two or three. We never get a single circuit.
 
-Apart from the destination in a write, all reads of this bit sit in idle blocks. The surrounding paths run through them either forwards or backwards. Together with the write itself, that's just three small cases to check.
+You can check each entry in the table the same way. Keep the edges forced by the gaps. Move the chosen wire end to terminal zero. Follow one circuit, marking each position. Then start again at any unmarked position. Repeat for both values of the flag.
 
-## 23:18  ·  Following one storage change
+## 26:54  ·  One more read costs eight positions
 
-Remember the little program with four commands? Give it the outside connections for a later read. Start with the first pairing. Make one command at a time. The numbers below count loops. One, one, one, one, one.
+There's one more detail. The same bit may be read again on the way back. For each extra read, open the last edge before the entry. Insert eight new positions along it. Join the first and the last of those positions by a wire.
 
-An earlier read faces the other way. Use a different command list. Trace from any contact until you're back where you started. At every stage, the path reaches all eight contacts. The loop count stays at one.
+Connect the six middle positions to the read contacts in the order shown. Five and six, then three and four, then one and two. In either phase, the new read gets the stored bit. The rest of the ring behaves just as before.
 
-Finally, the destination of a write. If there's already a separate loop outside, no reconnection here can help. Otherwise we get the pattern on screen. Once again, every intermediate step gives just one loop.
+Have we opened a new way out? For each possible new hole, we can draw a cut between terminal zero and the entry. No kept edge crosses it. So we get at least two circuits. We can repeat the insertion as many times as we need.
 
-So the test stays constant as we move through each read in turn. Adjacent states agree. The third pairing always fails, and the hole cannot escape through this ring. There's one bit for which the usual wiring breaks down.
+Why eight? The two signals share no pair. Each of the six contacts needs a position of its own. And in the phase that keeps the old edge, both ends of the insertion are needed for the through path. Six plus two. That's the minimum for this kind of insertion.
 
-## 24:20  ·  The exception created by the third color
+## 28:01  ·  Marked tours are leaves
 
-Remember the second color bit, y? The selection step can change in two different settings of the flag A. Try the ordinary write wiring. Look at the red two. A second loop appears. That's just the false alarm we were trying to prevent.
+Let's put the pieces together. Suppose the hole is on the root path. Every ring is passive. The endpoints fail. At any free command site, the four ends rule tells us exactly what to look for — a change in the global test.
 
-For this one bit, give the storage ring an extra edge. It joins positions nineteen and twenty five. Its ends give up their usual attachments, so both degrees stay three. The base ring still supplies the right signal in both storage states.
+The framing commands and exchanges preserve the test. The private centers can change it, but every one of those sites is a marker. And trying to put the hole in a ring gives several circuits. That leaves just the public center.
 
-But a tour could leave that extra edge out. We have to check both possibilities. Keep the edge, and there are twenty seven possible holes. Omit it, and only three positions work locally. Twenty, twenty two, and twenty four.
+The public center is command sixty two, counting from one. Double that to get its position on the path, one hundred twenty four. Which tapes work here? Exactly one per leaf, with left color zero and code one zero.
 
-Try each of those thirty possibilities against each of the two outside settings. The numbers count connected components. They're always at least two. So none gives a tour. There's just one more issue. How do we supply extra reads of this bit?
+Each such tape determines every phase. With the hole fixed, that gives exactly one marked tour. Going backwards, read edge zero one on each ring. From the first name field on the left, take the first n bits. There's your leaf.
 
-## 25:30  ·  What if we read the selector bit many times?
+## 29:05  ·  Removing the mark
 
-The base ring handles the selection step itself. For each additional read of the bit y, insert the same short section just before the ring closes. Each section adds twenty four positions.
+To remove the mark, use a splice attributed to Leder. Make two disjoint copies of the graph. Remove the two marked edges. Join the hubs to each other, and join the two starting vertices. Every degree stays the same, and now the hubs are neighbors.
 
-We can check one extension at a time. In either storage state, trace the paths through the new section. They supply the requested bit and restore the connections that the old ring needs. No extra loop appears.
+A tour has to visit both halves. Every time it crosses from left to right, it must eventually cross back. There are just two edges across the cut. So the tour uses both. Undo the splice, and you recover one marked tour in each half.
 
-If the hole lies in the old part, those same paths reproduce the old test. We already know it fails. So the only new possibility is a hole inside the section we just added.
+This gives an exact correspondence. A tour of the doubled graph is an ordered pair of marked tours. For the supplied tour, use the zero leaf on both sides. We know its tape, so we can build this tour directly.
 
-There are twelve possible positions for that hole. Checking each one gives two components. This argument works each time we extend the ring. However often we read the bit, no hole in its storage ring can give a tour.
+Now take any other tour. At least one half has changed. That half gives a leaf different from zero. Remember the fallback case. If zero originally had even degree, we used a fixed instance, and we can simply return zero. In either case we've solved LEAF.
 
-## 26:26  ·  What can the solver return?
+## 30:13  ·  Size and efficiency
 
-Let's take stock. The hole can't be at the start, because the first and last tests both fail. It can't be in storage. On the main ring, only center commands can give a change, and every private center is occupied. That leaves the public center.
+How much did the construction cost? Let p be the tape length. The name length, D, is twice the original bit width. Count fifteen commands for an old visit, nineteen for a new one, and five for a center. Altogether, that's thirty nine p, plus ninety five D, plus forty seven.
 
-All storage rings now have their entry links. Read their first edges. At the public step, the only disappearing choice is a leaf's temporary request. Its left tape tells us which leaf. In our example, read the second square.
+Count the positions first. There's the root path. Add thirty four positions per ring, and eight per extra read. That's the number r on the screen. Each free wire end adds a vertex. Add one more for the hub, and you have the size of one half.
 
-Now go the other way. Supply a leaf. It fixes the record, every gate value, and the temporary request. That fixes all the ring patterns. The public change makes the result connected. So each leaf gives exactly one marked tour.
+There are fewer than twice as many blocks as bits, and at most four variable reads per block. So the graph size is linear in the tape length. The hub degree grows without bound, while every other degree stays at three.
 
-In our example, these are the marked tours for zero and one. We can build the first using just the given name. In general, we never need the other leaf to construct the graph or the supplied tour.
+Finally, the tape itself has polynomial length. The lookups use comparisons, masks, and a bounded number of calls to the original circuits. So we can construct the graph, walk the supplied tour, and decode a returned tour, all in polynomial time.
 
-## 27:28  ·  How large is the graph?
+## 31:22  ·  What Lean proves and what remains open
 
-Have we secretly listed all the leaves? No. We use the two input circuits to check just one proposed description at a time. The two tapes, including all the gate values, have polynomial length in the input size.
+How much of the argument is formalized? Lean four checks both directions. Rotations and pivot pairing reduce odd-degree SMITH to LEAF. The construction we just followed takes us from LEAF back to odd-degree SMITH.
 
-For each tape bit, there's one private step. Add the public step. Each checks at most a linear number of conditions. Each condition uses a bounded amount of wiring. That gives a quadratic bound in the combined tape length.
+The formal proof follows the actual wires through the assembled graph. It proves one marked tour per leaf, then one tour per ordered pair of leaves. It checks the size bounds and the running time. The decoder works for every alternative tour, given as a list of vertices.
 
-Polynomial can still be large. For our single edge, the Python implementation uses three hundred and twenty three storage rings. One marked graph has over thirty four million vertices. The separate worked example zooms in on actual edges of that graph.
+Here's the whole idea in one picture. The rings store a tape. A marked tour chooses one hole. Every private change is trapped in a ring, so the only way through is the public change, one per leaf. The splice removes the mark. Odd-degree SMITH is PPA-complete.
 
-Join the two halves, and we're past sixty eight million vertices. Only the hubs have degree above three. They're neighbors, and their degrees are equal and odd. The Python checker verified all four tours against this graph.
-
-## 28:33  ·  From any second tour to another leaf
-
-Here's what the Lean theorem guarantees. For every input, we can construct a graph and a supplied tour in polynomial time. For every returned tour with a different edge set, the decoder gives a valid answer in polynomial time.
-
-Let's follow that decoder one last time. The solver hands us a second tour. Cut the two crossing edges, and restore the mark in each half. We've recovered two marked tours.
-
-If both marked tours were the originals, joining them again would give exactly the supplied edge set. At least one must have changed. Its storage rings tell us a leaf. Uniqueness tells us that leaf must be different.
-
-The rotation argument put SMITH in PPA. The reduction from LEAF proves hardness. Together, they give completeness for odd degrees. Our hubs do real work. Can we make every vertex have degree three? Is cubic SMITH complete for PPA? That question remains open.
+Look once more at the two hubs. They're adjacent, and their degrees can be arbitrarily large. Each one lets a tour select exactly one wire from many. Can we force that choice using only degree three vertices? The question remains open. Is cubic SMITH PPA-complete?
 
 ---
 
-Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/construction.py). The [Lean theorem](../lean/SmithOdd/TwoHubs.lean) quantifies over all answers. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice blend of af_heart and af_kore.
+Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/compact_graph.py). The [Lean guide](../guide/smith-statement.pdf) explains which steps are formalized. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice blend of af_heart and af_kore.

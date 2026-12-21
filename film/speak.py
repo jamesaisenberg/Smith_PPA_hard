@@ -7,6 +7,7 @@ os.environ.update(
     NUMEXPR_NUM_THREADS="1",
 )
 import json
+import re
 import sys
 import time
 import wave
@@ -38,30 +39,39 @@ def narrate(text, fn):
     sentences = [plain(" ".join(x)) for x in groups]
     sounds = [performance(g, k.tokenizer) for g in groups]
     cache = fn.with_suffix(".json")
-    spec = dict(text=plain(text), score=text, phrases=sounds, voice=voice, treatment=2)
+    rates, rests = [], []
+    for sentence, group in zip(sentences, groups, strict=True):
+        # Multi-bit words, indices and counts need distinctly separated syllables.
+        numeric = len(re.findall(r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|hundred|thousand)\b",sentence,re.I))
+        symbols = len(re.findall(r"\b(?:PPA|SMITH|[A-Z]|[bcdfghijklmnpstuvwxyz])\b",sentence))
+        strong = any("*" in chunk for chunk in group)
+        rate = 0.88 if numeric >= 3 or symbols >= 3 else 0.91 if strong or numeric >= 2 or symbols >= 2 else 0.95
+        rest = 0.83 if sentence.endswith("?") else 0.76 if any("^" in chunk for chunk in group) else 0.48 if numeric >= 2 or strong else 0.37
+        rates.append(rate)
+        rests.append(rest)
+    spec = dict(text=plain(text), score=text, phrases=sounds, voice=voice, treatment=3, rates=rates, rests=rests)
     if cache.exists() and fn.exists() and json.loads(cache.read_text())["spec"] == spec:
         return
     clips = []
     lengths = []
-    for line, phrase in zip(sentences, sounds, strict=True):
-        dense = any(
-            x in line.split() for x in ("zero", "one", "PPA", "x", "y", "A", "T")
-        )
-        rate = 0.87 if dense else 0.92
+    for line, phrase, rate, rest in zip(sentences, sounds, rates, rests, strict=True):
         raw, sr = k.create(
             phrase, voice=style, speed=rate, lang="en-us", is_phonemes=True
         )
         assert sr == 24000
         idx = np.flatnonzero(np.abs(raw) > 0.003)
-        trimmed = raw[max(0, idx[0] - 960) : idx[-1] + 1050]
+        trimmed = raw[max(0, idx[0] - 1200) : idx[-1] + 1560]
         assert len(trimmed) > sr * 0.3
         # Separate statements, with an extra beat after a question.
-        pause = int(sr * (0.74 if line.endswith("?") else 0.40 if dense else 0.32))
+        pause = int(sr * rest)
+        # Short fades protect initial consonants and avoid clicks.
+        trimmed[:144] *= np.linspace(0,1,144)
+        trimmed[-240:] *= np.linspace(1,0,240)
         clips.extend([trimmed, np.zeros(pause, dtype="f")])
         lengths.append([len(trimmed), pause])
     lengths[-1][1] = 0
     x = np.concatenate(clips[:-1])
-    level = np.sqrt(np.mean(x * x))
+    level = np.sqrt(np.mean(np.concatenate(clips[::2]) ** 2))
     gain = min(0.11 / max(level, 0.002), 0.95 / max(0.001, np.max(np.abs(x))))
     with wave.open(str(fn), "w") as f:
         f.setparams((1, 2, sr, 0, "NONE", ""))

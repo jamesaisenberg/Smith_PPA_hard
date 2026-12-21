@@ -1,4 +1,8 @@
-import SmithOdd.Half
+module
+
+public import SmithOdd.Half
+
+@[expose] public section
 
 /-! Only the two flag tests can give public changes in one half. -/
 namespace SmithOdd.Pairing.Script

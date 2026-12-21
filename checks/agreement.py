@@ -1,262 +1,242 @@
-"""Check shared facts and detect stale generated files. No network or dependencies."""
+"""Compare the one-edge instance, article, Lean module inventory and film sources.
 
-import hashlib
+Run with Python 3.10+ and assertions on. Pass --media SITE to also verify
+the rendered films in a Pages build with ffprobe.
+"""
+
+import argparse
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-if not __debug__:
-    raise RuntimeError("Run agreement.py with assertions enabled")
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "explorer"))
-from build import document  # noqa: E402
+sys.dont_write_bytecode = True
 
 
-def read(name):
-    return (ROOT / name).read_text(encoding="utf-8")
+def check_graph(compiler, circuit, site):
+    sys.path.insert(0, str(compiler))
+    from compact_graph import compile_packed
+    from darts import normalize, recover
+    from records import EXAMPLE
+    from selector import ShortRoutes as Root
 
-
-def lean_checks():
-    source = ROOT / "lean"
-    modules = {
-        p.relative_to(source).with_suffix("").as_posix().replace("/", ".")
-        for p in (source / "SmithOdd").glob("*.lean")
-    } | {"SmithOdd"}
-    seen = set()
-    stack = ["SmithOdd"]
-    while stack:
-        name = stack.pop()
-        if name not in seen:
-            seen.add(name)
-            data = read("lean/" + name.replace(".", "/") + ".lean")
-            assert not re.search(r"\b(sorry|admit|native_decide|axiom)\b", data), name
-            stack += re.findall(r"^(?:public )?import (SmithOdd\.\w+)", data, re.M)
-    assert (
-        modules
-        == seen
-        == set(re.findall(r"^replaying (\S+)", read("checks/kernel.txt"), re.M))
-    )
-    results = read("checks/lean.txt")
-    for name in [
-        "TwoHubs.all_instances_and_all_tours",
-        "TwoHubs.list_ppaHard",
-        "TwoHubs.ppaHard",
-        "SMITH_odd_ppaHard",
-        "SMITH_odd_list_ppaHard",
-        "CubeFormula.colored_cube_correspondence",
+    js = (site / "explorer/graph.js").read_text().strip()
+    data = json.loads(js.removeprefix("const G=").removesuffix(";"))
+    ref_edges = list(zip(data["edges"][::2], data["edges"][1::2], strict=True))
+    assert len(ref_edges) == 122216
+    for label, spec in [
+        ("explorer", EXAMPLE),
+        ("circuit-code", json.loads(circuit.read_text())),
     ]:
+        p, fallback = normalize(spec)
+        assert fallback is None
+        root = Root(p)
+        g = compile_packed(p)
+        assert p.width == len(g.children) == 127
+        assert (p.A, p.T, p.x, p.y) == (65, 66, 67, 68)
         assert (
-            f"'SmithOdd.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
-            in results
+            list(g.public) == [124]
+            and len(root.moves) == 39 * p.width + 95 * (2 * p.n) + 47 == 5190
         )
+        assert root.read_counts == (508, 10)
+        assert data["rings"] == list(map(list, sorted(g.children)))
+        assert data["rings"][67] == [68, 84, 17635, 17749]
+        assert data["rings"][1][3] - data["rings"][1][2] == 66
+        assert list(g.ports) == data["ports"] and g.ports[17934 - g.hub] == 124
+        assert [(u, v) for u, v in map(sorted, g.edges(False))] == ref_edges
+        assert g.order == 34992 and g.hub == 17749 and len(g.ports) == 17243
+        for name, flags in [("0", (1, 0, 1, 0)), ("1", (1, 1, 1, 0))]:
+            bits = p.endpoint(name)[1]
+            assert tuple(bits[64:68]) == flags
+            assert "".join(map(str, bits)) == data["phases"][name]
+        for pair in ["01", "10", "11"]:
+            tour = g.tour(False, *(p.endpoint(i) for i in pair))
+            assert recover(p, fallback, g.check(False, tour)) == "1"
+        print(label, "— matching graph, tape, ports, rings, and three decodings")
+    for n in (0, 1, 2):
+        spec = {"width": n, "neighbors": [{"outputs": [False] * n}] * 2}
+        p, fallback = normalize(spec)
+        assert fallback == "0" * n
+        g = compile_packed(p)
+        other = g.tour(False, p.endpoint("0"), p.endpoint("1"))
+        assert recover(p, fallback, g.check(False, other)) == "0" * n
+    print("Even-degree fallback passed at widths 0, 1 and 2")
+
+
+def check_tables(site):
+    import joint
+    import selector
+
+    tex = (site / "paper/smith.tex").read_text()
+    for key in "BIJ":
+        row = next(s for s in tex.splitlines() if s.strip().startswith(key + "={}&"))
+        assert getattr(selector, key) == [
+            tuple(map(int, t)) for t in re.findall(r"\((\d+),(\d+)\)", row)
+        ]
+    assert "".join(f"({a},{b})" for a, b in joint.INTERNAL) in tex
+    assert ",\\ ".join(map(str, joint.SITES)) in tex
+    assert ",".join(map(str, joint.READ)) in tex.replace(" ", "")
+    assert "center from old to new is $(4,5)$" in tex and selector.CENTER == (4, 5)
+    assert joint.N == 34 and joint.TIPS == (11, 17)
+    assert "entry $0$ and chord $(11,17)$" in tex
+    for fact in (
+        "p=127",
+        "M=508",
+        "L=5190",
+        "r=17749",
+        "$69984$",
+        "$122216$",
+        "$17243$",
+    ):
+        assert fact in tex, fact
     print(
-        f"Lean import and recorded kernel lists match ({len(seen)} modules). Six recorded axiom lists match."
+        "Article and Python agree on selector words, center, base ring, read order and counts"
     )
 
 
-def numbers(d):
-    paper = read("paper/smith.tex")
-    g = d["graph"]
-    assert d["left"] + d["right"] == d["width"] == g["storage_children"] == 323
-    assert d["events"] == d["width"] + 1
-    assert (
-        g["ordinary_edges"] == 2 * g["marked_edges"]
-        and g["ordinary_vertices"] == 2 * g["marked_vertices"]
-    )
-    assert (
-        2 * g["ordinary_edges"]
-        == 3 * (g["ordinary_vertices"] - 2) + 2 * g["hub_degree"]
-    )
-    assert d["public"] == 2 * 42070 + 1
-    assert sorted(d["coords"]) == list(range(1, 324)) and d["coords"][-1] == 122
-    assert g["chorded_child_vertices"] == [58 + 24 * 11577]
-    for x in [
-        g[key]
-        for key in (
-            "marked_vertices",
-            "ordinary_vertices",
-            "marked_edges",
-            "ordinary_edges",
-            "root_commands",
-            "hub_degree",
-        )
-    ] + [d["public"], *g["chorded_child_vertices"]]:
-        assert f"{x:,}".replace(",", r"\,") in paper, x
-    for row in d["nodes"]:
-        assert '("{}", "{}")'.format(row["name"], row["record"]) in read(
-            "lean/Example.lean"
-        )
-    for i, t in enumerate(d["tapes"]):
-        assert t.startswith("0" + str(i) * 2 + "000" + "0" * 5)
-        assert t[120:] == "1" + "0" * 202
-    for table in ("bd", "cell"):
-        assert " ".join(f"({a},{b})" for a, b in d[table]) in " ".join(paper.split()), (
-            table
-        )
-    for case in d["ring"]["results"]:
-        for key in ("counts", "gaps"):
-            assert ",".join(map(str, case[key])) in paper
-    assert sum(c["omit"] for c in d["cases"]) == 3
-    assert len(d["cases"]) == 30 and min(min(c["loops"]) for c in d["cases"]) > 1
-    report = read("checks/full.txt")
-    assert json.JSONDecoder().raw_decode(report)[0] == g
-    for name in ["0", "1", *d["pairs"]]:
-        variant = "ordinary" if len(name) == 2 else "marked"
-        assert f"Checked {variant} {name} decoded {list(name)}" in report
-    assert "Degree checks passed" in report
-    print(
-        "Shared records, 34 base wires, 15 cell wires, gap counts, tapes and all six recorded tour checks agree."
-    )
+def check_lean(lean):
+    modules = {
+        f.relative_to(lean).with_suffix("").as_posix().replace("/", ".")
+        for f in [*lean.glob("*.lean"), *(lean / "SmithOdd").rglob("*.lean")]
+        if not {"checks", ".lake"} & set(f.relative_to(lean).parts)
+    }
+    log = (lean / "checks/replay-all.log").read_text()
+    assert set(re.findall(r"^replaying (\S+)", log, re.M)) == modules
+    assert len(modules) == 319
+    print("All 319 source modules occur in the recorded replay inventory")
 
 
-def media(d):
-    html = read("explorer/index.html")
-    assert html == document(), "Rebuild the explorer"
-    assert (
-        json.loads(html.split('type="application/json">')[1].split("</script>")[0]) == d
-    )
-    assert "example.json" in read("film/draw.py")
-    print("Offline explorer matches.")
-    for film in [
-        ("story", "Transcript", "Captions", "Speech", "construction", 29, 15),
-        (
-            "example",
-            "Worked-example",
-            "Worked-example",
-            "Worked-example-speech",
-            "worked-example",
-            9,
-            24,
-        ),
-        ("atlas", "Full-graph", "Full-graph", "Full-graph-speech", "full-graph", 5, 20),
-    ]:
-        check_film(*film)
+def words(s):
+    # Compare words after removing script annotations, punctuation and wrapping.
+    return re.findall(r"[A-Za-z0-9]+", s)
 
 
-def check_film(source, transcript, srt, score, stem, chapters, fps):
-    story = read(f"film/{source}.txt").strip().split("\n\n")
-    narration = read(f"film/{transcript}.md")
-    subtitles = read(f"film/{srt}.srt")
-    guide = read(f"film/{score}.html")
-    assert len(story) == chapters
-    texts = []
-    for chapter in story:
-        title, *cues = chapter.splitlines()
-        assert len(cues) == 4 and "·  " + title in narration
-        for cue in cues:
-            line = re.sub(r" [/~] ", " ", cue.split("|")[-1])
-            line = line.translate(str.maketrans("", "", "*[]"))
-            assert line in narration
-            texts.append(line)
-    captions = []
-    end = "00:00:00,000"
-    for i, block in enumerate(subtitles.strip().split("\n\n"), 1):
-        num, time, *lines = block.splitlines()
-        start, finish = time.split(" --> ")
-        assert int(num) == i and end <= start < finish and 1 <= len(lines) <= 2
-        end = finish
-        captions.append(" ".join(lines))
-    words = " ".join(texts).split()
-    assert " ".join(captions).split() == words
-    sentences = sum(len(re.split(r"(?<=[.!?]) ", t)) for t in texts)
-    intervals = re.findall(r'data-t="([.0-9]+)" data-stop="([.0-9]+)"', guide)
-    assert len(intervals) == guide.count("<code>") == sentences
-    last = 0.0
-    for start, stop in intervals:
-        assert last <= float(start) < float(stop)
-        last = float(stop)
-    print(
-        f"{stem} has {len(texts)} cues, {sentences} scored sentences and {len(captions)} captions. All words agree."
-    )
-    mp4 = ROOT / "film" / f"SMITH-{stem}.mp4"
-    assert mp4.name in guide
-    if mp4.exists():
-        h = hashlib.sha256()
-        with mp4.open("rb") as stream:
-            for block in iter(lambda: stream.read(1024 * 1024), b""):
-                h.update(block)
-        print(
-            "MP4 matches recorded render."
-            if h.hexdigest() in read("checks/film.txt")
-            else "Local MP4 differs from the recorded render."
-        )
+def check_film(d, stem, track, score, md, srt, script, fps, media):
+    movie = (media or d) / ("SMITH-" + stem + ".mp4")
+    if media:
         info = json.loads(
             subprocess.check_output(
                 [
                     "ffprobe",
                     "-v",
                     "error",
-                    "-show_streams",
                     "-show_chapters",
-                    "-show_format",
+                    "-show_streams",
                     "-of",
                     "json",
-                    str(mp4),
+                    str(movie),
                 ]
             )
         )
-        duration = float(info["format"]["duration"])
-        assert duration >= last
-        assert abs(float(info["streams"][1]["duration"]) - duration) < 0.01
-        assert [a["codec_name"] for a in info["streams"][:3]] == [
+        assert info["streams"][0]["avg_frame_rate"] == str(fps) + "/1"
+    rows = (d / (script + ".txt")).read_text().strip().split("\n\n")
+    assert len(rows) == (28 if stem == "construction" else 10)
+    assert all(len(row.splitlines()) == 5 for row in rows)
+    lines = " ".join(x.split("|")[1] for row in rows for x in row.splitlines()[1:])
+    text = (d / (md + ".md")).read_text().split("---")[0]
+    body = " ".join(
+        l for l in text[text.index("## 00:00") :].splitlines() if not l.startswith("##")
+    )
+    assert words(lines) == words(body), stem
+    headings = re.findall(r"^## (\d+):(\d+)  ·  (.*)$", text, re.M)
+    assert [row.splitlines()[0].split(" :: ")[1] for row in rows] == [
+        h[2] for h in headings
+    ]
+    html = (d / (score + ".html")).read_text()
+    times = re.findall(r'data-t="([\d.]+)" data-stop="([\d.]+)"', html)
+    assert len(times) == len(re.split(r"(?<=[.?!]) ", lines))
+    end = 0
+    for a, b in times:
+        assert end <= float(a) < float(b)
+        end = float(b)
+    if media:
+        assert end < float(info["streams"][0]["duration"])
+        for chapter, row, (minutes, seconds, _) in zip(
+            info["chapters"], rows, headings, strict=True
+        ):
+            assert int(float(chapter["start_time"])) == 60 * int(minutes) + int(seconds)
+            assert chapter["tags"]["title"] == row.splitlines()[0].split(" :: ")[1]
+    subs = (d / (srt + ".srt")).read_text()
+    assert (d / (track + ".vtt")).read_text() == "WEBVTT\n\n" + re.sub(
+        r"(?<=\d\d:\d\d:\d\d),(?=\d\d\d)", ".", subs
+    )
+    assert words(
+        " ".join(" ".join(s.splitlines()[2:]) for s in subs.strip().split("\n\n"))
+    ) == words(lines)
+    print(
+        stem,
+        len(rows),
+        "titles,",
+        len(times),
+        "sentences. Scripts, transcripts, SRT and VTT agree.",
+    )
+
+    if media:
+        assert [x["codec_name"] for x in info["streams"][:3]] == [
             "h264",
             "aac",
             "mov_text",
         ]
-        assert abs(int(info["streams"][0]["nb_frames"]) / fps - duration) < 0.01
-        assert info["streams"][0]["avg_frame_rate"] == f"{fps}/1"
-        assert [a["tags"]["title"] for a in info["chapters"]] == [
-            c.splitlines()[0] for c in story
-        ]
-        embedded = subprocess.check_output(
-            [
-                "ffmpeg",
-                "-v",
-                "error",
-                "-i",
-                str(mp4),
-                "-map",
-                "0:s:0",
-                "-f",
-                "srt",
-                "-",
-            ],
-            text=True,
+        assert (
+            abs(
+                float(info["streams"][1]["duration"])
+                - float(info["streams"][0]["duration"])
+            )
+            < 0.01
         )
-        assert embedded.strip() == subtitles.strip(), (
-            "Embedded subtitles differ from SRT"
+        assert (info["streams"][0]["width"], info["streams"][0]["height"]) == (
+            1920,
+            1080,
         )
-        print(
-            "Local MP4 duration, streams, frame count, embedded captions and chapters agree."
-        )
-    else:
-        print("Rendered MP4 is absent. Checked film sources only.")
+        print(stem, "media and chapter times checked")
 
 
-def links():
-    for folder in (
-        ".",
-        "lean",
-        "python",
-        "checks",
-        "film",
-        "film/atlas",
-        "paper",
-        "explorer",
-    ):
-        for path in (ROOT / folder).glob("*.md"):
-            for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
-                if "://" not in target:
-                    assert (path.parent / target.split("#")[0]).exists(), (path, target)
-    print("Local Markdown links resolve.")
+def main():
+    if not __debug__:
+        raise RuntimeError("This check requires assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--media", type=Path, help="path to a built site")
+    media = parser.parse_args().media
+    base = Path(__file__).resolve().parents[1]
+    check_graph(base / "python", base / "python/one-edge.json", base)
+    check_tables(base)
+    check_lean(base / "lean")
+    folder = media / "film" if media else None
+    if media:
+        import hashlib
+
+        for line in (base / "film/SHA256SUMS").read_text().splitlines():
+            digest, name = line.split()
+            hasher = hashlib.sha256()
+            with (folder / name).open("rb") as stream:
+                for block in iter(lambda: stream.read(1 << 20), b""):
+                    hasher.update(block)
+            assert digest == hasher.hexdigest(), name
+        print("Both films and the zoom clip match the source manifest.")
+    check_film(
+        base / "film",
+        "construction",
+        "proof",
+        "Speech",
+        "Transcript",
+        "Captions",
+        "story",
+        12,
+        folder,
+    )
+    check_film(
+        base / "film",
+        "worked-example",
+        "example",
+        "Worked-example-speech",
+        "Worked-example",
+        "Worked-example",
+        "example",
+        24,
+        folder,
+    )
 
 
 if __name__ == "__main__":
-    data = json.loads(read("checks/example.json"))
-    lean_checks()
-    numbers(data)
-    media(data)
-    links()
+    main()

@@ -10,6 +10,9 @@ Adaptations from Mohammad Hajiaghayi's Lean sources
 ---------------------------------------------------
 The project grants no license under Apache 2.0 or CC BY 4.0 for the
 following two files or for excerpts from them reproduced elsewhere.
+They are kept in the earlier edition, outside the present source tree.
+Paths in this section refer to revision fa664bf706d38a58a358e248c2e295a9d13b68fb.
+https://github.com/jamesaisenberg/Smith_PPA_hard/tree/fa664bf706d38a58a358e248c2e295a9d13b68fb
 
   lean/SmithOdd/ChevalleyDefs.lean
       Definitions and encoding proofs adapted from UL/Def/def_3_0.lean
@@ -27,9 +30,10 @@ its own proof in lean/SmithOdd/CubeCorrespondence.lean.
 
 CSLib Frontier
 ---------------
-The statement guide includes excerpts from CSLib Frontier at revision
+See lean/NOTICE and lean/CSLib-Frontier-NOTICE.txt for the adapted
+statement and its provenance. The statement guide includes excerpts from CSLib Frontier at revision
 7c25159ebb6c524deab1ccb0128ec99b9b4c1baf.
 Copyright (c) 2026 Samuel Schlesinger. The TFNP file also credits
 Christian Reitwiessner. The upstream Apache 2.0 license and notices are
-included in supplements/smith-statement/CSLib-Frontier-LICENSE.txt and
-supplements/smith-statement/CSLib-Frontier-NOTICE.txt.
+included in guide/CSLib-Frontier-LICENSE.txt and
+guide/CSLib-Frontier-NOTICE.txt.

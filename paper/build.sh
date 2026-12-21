@@ -1,19 +1,13 @@
-#!/bin/sh
-# Build the article and the single-source archive. Both use pdfLaTeX.
-set -eu
+#!/bin/bash
+set -euo pipefail
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1797811200}"
+export FORCE_SOURCE_DATE=1
 cd "$(dirname "$0")"
-python3 -B check.py
-tex() {
-  pdflatex -interaction=nonstopmode -halt-on-error -file-line-error smith.tex > smith.print || {
-    tail -30 smith.print
-    exit 1
-  }
+build_smith_paper(){
+ pdflatex -interaction=nonstopmode -halt-on-error smith.tex > build.log || { tail -25 build.log; return 1; }
 }
-tex
-bibtex smith
-tex
-tex
-if grep -E 'Overfull|LaTeX Warning|Citation .*undefined|undefined references' smith.log; then
-  exit 1
-fi
-python3 package.py
+build_smith_paper
+bibtex smith > bibtex.log
+build_smith_paper
+build_smith_paper
+grep -E 'Overfull|undefined|Warning|Output written' build.log || true

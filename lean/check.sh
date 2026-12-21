@@ -1,8 +1,8 @@
-#!/bin/sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
 cd "$(dirname "$0")"
-export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
-lake build SmithOdd
-lake env lean -DautoImplicit=false Example.lean
-lake env lean -DautoImplicit=false Audit.lean
-lake env leanchecker --verbose SmithOdd
+export LEAN_NUM_THREADS=1
+lake build
+lake env lean -j1 -DautoImplicit=false checks/Check.lean
+python3 -B checks/statement.py
+bash checks/replay.sh "$@"

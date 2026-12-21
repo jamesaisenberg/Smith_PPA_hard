@@ -1,4 +1,8 @@
-import SmithOdd.LeafSteps
+module
+
+public import SmithOdd.LeafSteps
+
+@[expose] public section
 
 /-! The intervals of write targets, including the two selector controls
 and the gate used in the four-clause test. -/

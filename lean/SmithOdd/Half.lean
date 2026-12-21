@@ -1,6 +1,10 @@
-import SmithOdd.GateSafe
-import SmithOdd.HubScript
-import SmithOdd.Logic
+module
+
+public import SmithOdd.GateSafe
+public import SmithOdd.HubScript
+public import SmithOdd.Logic
+
+@[expose] public section
 
 /-! A half of the reversible program first opens the second color bit,
 then imposes two clauses and carries out the triangular writes. -/

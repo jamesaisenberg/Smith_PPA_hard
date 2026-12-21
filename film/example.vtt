@@ -1,0 +1,839 @@
+WEBVTT
+
+1
+00:00:00.520 --> 00:00:03.077
+Let's build a SMITH
+instance from a single edge.
+
+2
+00:00:03.447 --> 00:00:04.916
+Start with just one bit.
+
+3
+00:00:05.396 --> 00:00:07.421
+There are two names, zero and one.
+
+4
+00:00:07.901 --> 00:00:10.646
+The first proposal circuit
+always outputs one.
+
+5
+00:00:11.016 --> 00:00:12.975
+The second always outputs zero.
+
+6
+00:00:14.257 --> 00:00:16.164
+Each name proposes both names.
+
+7
+00:00:16.534 --> 00:00:18.166
+Throw out the self proposals.
+
+8
+00:00:18.926 --> 00:00:22.699
+Zero still proposes one,
+and one still proposes zero.
+
+9
+00:00:23.179 --> 00:00:26.299
+So there's exactly one
+undirected edge between them.
+
+10
+00:00:27.798 --> 00:00:29.282
+Both names have degree one.
+
+11
+00:00:29.652 --> 00:00:32.596
+That makes them both leaves.
+We're given zero.
+
+12
+00:00:32.966 --> 00:00:34.979
+The only possible answer is one.
+
+13
+00:00:35.739 --> 00:00:39.034
+Let's see how a second tour of a
+much bigger graph tells us that.
+
+14
+00:00:40.507 --> 00:00:44.765
+We'll follow the edge through the
+calculation, locate its two leaf tapes,
+
+15
+00:00:44.765 --> 00:00:49.100
+then zoom all the way down to a
+single ring. Watch the numbers.
+
+16
+00:00:49.470 --> 00:00:51.575
+Vertices of the graph start at zero,
+
+17
+00:00:51.575 --> 00:00:54.253
+and we'll give the positions
+in the first half.
+
+18
+00:00:56.687 --> 00:01:00.666
+Imagine drawing an arrow along the edge,
+first one way, then the other.
+
+19
+00:01:01.036 --> 00:01:02.385
+Those are our two darts.
+
+20
+00:01:02.755 --> 00:01:04.739
+Dart zero one starts at zero.
+
+21
+00:01:05.219 --> 00:01:07.054
+Dart one zero starts at one.
+
+22
+00:01:07.814 --> 00:01:11.452
+Each dart belongs both to its
+starting vertex and to the edge.
+
+23
+00:01:12.757 --> 00:01:14.448
+Read the chain from left to right.
+
+24
+00:01:14.818 --> 00:01:19.888
+Vertex zero, dart zero one, the edge,
+dart one zero, and vertex one.
+
+25
+00:01:20.368 --> 00:01:23.334
+Each link is an incidence.
+That's four in all.
+
+26
+00:01:23.814 --> 00:01:25.785
+The vertices get left color zero.
+
+27
+00:01:26.155 --> 00:01:27.850
+The edge gets left color one.
+
+28
+00:01:29.340 --> 00:01:31.032
+What color does each dart get?
+
+29
+00:01:31.862 --> 00:01:34.411
+Dart zero one starts at the smaller end,
+
+30
+00:01:34.411 --> 00:01:36.968
+and it's the only dart leaving that end.
+
+31
+00:01:37.448 --> 00:01:39.304
+Both bits of its color are zero.
+
+32
+00:01:40.064 --> 00:01:42.523
+Dart one zero starts at the larger end.
+
+33
+00:01:43.003 --> 00:01:45.398
+Its high bit is one, so its color is two.
+
+34
+00:01:46.882 --> 00:01:50.588
+Write the low bit first.
+Color zero becomes zero zero.
+
+35
+00:01:51.068 --> 00:01:52.848
+Color two becomes zero one.
+
+36
+00:01:53.608 --> 00:01:56.705
+That leaves code one zero
+unused by either dart.
+
+37
+00:01:57.185 --> 00:02:00.255
+We'll give that code to the
+fictitious option at each leaf.
+
+38
+00:02:02.687 --> 00:02:04.042
+Start at vertex zero.
+
+39
+00:02:04.412 --> 00:02:06.557
+Its one real dart has color zero.
+
+40
+00:02:07.037 --> 00:02:09.296
+Add the fictitious option, of color one.
+
+41
+00:02:09.666 --> 00:02:12.263
+So the first flag is on
+and the second is off.
+
+42
+00:02:13.023 --> 00:02:15.843
+The two codes are zero zero and one zero.
+
+43
+00:02:17.132 --> 00:02:20.019
+Now move to the edge. It sees both darts.
+
+44
+00:02:20.499 --> 00:02:24.283
+Their colors are zero and two,
+so only the second flag is on.
+
+45
+00:02:24.763 --> 00:02:27.546
+The edge offers zero zero and zero one.
+
+46
+00:02:28.026 --> 00:02:29.372
+Both options are real.
+
+47
+00:02:29.742 --> 00:02:31.209
+Both survive the deletion.
+
+48
+00:02:32.673 --> 00:02:35.940
+Finally, vertex one has
+a real dart of color two.
+
+49
+00:02:36.420 --> 00:02:40.033
+Add the fictitious option
+of color one. Both flags are on.
+
+50
+00:02:40.793 --> 00:02:43.288
+This time we have one zero and zero one.
+
+51
+00:02:43.768 --> 00:02:46.888
+At each leaf, erase
+the option with code one zero.
+
+52
+00:02:48.382 --> 00:02:50.365
+Now regroup the survivors by dart.
+
+53
+00:02:50.735 --> 00:02:53.827
+Dart zero one pairs
+vertex zero with the edge.
+
+54
+00:02:54.307 --> 00:02:57.220
+Dart one zero pairs
+the edge with vertex one.
+
+55
+00:02:57.700 --> 00:03:00.913
+In either pair, the left
+color tells the two apart,
+
+56
+00:03:00.913 --> 00:03:03.530
+zero for the vertex and one for the edge.
+
+57
+00:03:05.937 --> 00:03:08.035
+The original names used one bit.
+
+58
+00:03:08.405 --> 00:03:10.121
+For the new objects, we need two.
+
+59
+00:03:10.601 --> 00:03:12.368
+Repeat a bit to name a vertex.
+
+60
+00:03:12.738 --> 00:03:14.798
+Zero zero names vertex zero.
+
+61
+00:03:15.278 --> 00:03:17.008
+One one names vertex one.
+
+62
+00:03:17.488 --> 00:03:19.088
+Zero one names the edge.
+
+63
+00:03:19.848 --> 00:03:23.904
+With the gates included,
+our compiler uses a tape of one hundred
+
+64
+00:03:23.904 --> 00:03:25.156
+twenty seven bits.
+
+65
+00:03:26.465 --> 00:03:28.449
+On the left, the first bit is the color.
+
+66
+00:03:28.819 --> 00:03:30.614
+Then come two fields for the name.
+
+67
+00:03:30.984 --> 00:03:32.900
+For a vertex, the color is zero.
+
+68
+00:03:33.270 --> 00:03:36.294
+The first field holds the name
+and the second is blank.
+
+69
+00:03:36.664 --> 00:03:40.259
+At the public step, the name fields
+on the right are still blank too.
+
+70
+00:03:41.757 --> 00:03:43.993
+Find bits sixty five through sixty eight.
+
+71
+00:03:44.473 --> 00:03:46.643
+The first two are the flags, A and T.
+
+72
+00:03:47.013 --> 00:03:49.780
+Next come the two bits
+of the code, x and y.
+
+73
+00:03:50.540 --> 00:03:53.375
+These are the four inputs
+to the color block, in order.
+
+74
+00:03:53.745 --> 00:03:55.224
+Remember the last one, y.
+
+75
+00:03:55.704 --> 00:03:57.312
+We'll find its ring in the graph.
+
+76
+00:03:58.798 --> 00:04:00.224
+Compare the two leaf tapes.
+
+77
+00:04:00.594 --> 00:04:03.256
+The flags for vertex zero read one zero.
+
+78
+00:04:03.736 --> 00:04:05.937
+For vertex one, they read one one.
+
+79
+00:04:06.697 --> 00:04:08.806
+On both tapes the code is one zero.
+
+80
+00:04:09.286 --> 00:04:11.706
+That's the fictitious choice
+we're about to delete.
+
+81
+00:04:14.103 --> 00:04:17.513
+The public step is command
+sixty two, counting from one.
+
+82
+00:04:17.993 --> 00:04:20.372
+Each command takes two
+positions on the path.
+
+83
+00:04:20.742 --> 00:04:22.147
+So double sixty two.
+
+84
+00:04:22.907 --> 00:04:26.632
+Position one hundred twenty four
+is where the hole has to go.
+
+85
+00:04:27.965 --> 00:04:30.343
+Which tapes change
+the answer at that position?
+
+86
+00:04:31.174 --> 00:04:33.985
+The left record and its
+gates must be correct,
+
+87
+00:04:33.985 --> 00:04:36.508
+and all the forward targets must be zero.
+
+88
+00:04:36.878 --> 00:04:39.386
+Now the deletion picks
+out our two leaf tapes.
+
+89
+00:04:39.866 --> 00:04:41.333
+Each gives one marked tour.
+
+90
+00:04:42.798 --> 00:04:46.301
+With leaf zero, we can calculate
+the tape directly and build the
+
+91
+00:04:46.301 --> 00:04:47.908
+marked tour we already know.
+
+92
+00:04:48.278 --> 00:04:51.139
+The tape for leaf one gives
+us the other marked tour.
+
+93
+00:04:51.509 --> 00:04:53.101
+That's the one we want to recover.
+
+94
+00:04:54.590 --> 00:04:56.021
+Could another position work?
+
+95
+00:04:56.851 --> 00:05:01.051
+All other changes happen at markers,
+where the wire has been replaced by a
+
+96
+00:05:01.051 --> 00:05:02.197
+link to a ring.
+
+97
+00:05:02.567 --> 00:05:06.615
+And if we try to put the hole inside
+that ring, we get several circuits.
+
+98
+00:05:07.095 --> 00:05:08.479
+A tour needs just one.
+
+99
+00:05:10.895 --> 00:05:12.376
+How large is this graph?
+
+100
+00:05:13.206 --> 00:05:17.818
+In this particular run, the compiler
+makes five hundred eight variable reads.
+
+101
+00:05:18.578 --> 00:05:22.278
+The schedule contains five thousand
+one hundred ninety commands.
+
+102
+00:05:22.758 --> 00:05:26.725
+Even with one input bit,
+each of the tests needs its own wiring.
+
+103
+00:05:28.048 --> 00:05:32.182
+The root path runs from zero through
+ten thousand three hundred eighty two.
+
+104
+00:05:32.662 --> 00:05:36.766
+The rings come next. Count the path
+and all the rings together.
+
+105
+00:05:37.136 --> 00:05:40.869
+That's seventeen thousand seven
+hundred forty nine positions.
+
+106
+00:05:42.340 --> 00:05:46.214
+We have seventeen thousand two
+hundred forty two free wire ends.
+
+107
+00:05:46.694 --> 00:05:49.226
+Each gets a middle vertex
+connected to the hub.
+
+108
+00:05:49.596 --> 00:05:54.271
+Add the edge from the hub to the start,
+and the degree goes up by one,
+
+109
+00:05:54.271 --> 00:05:56.816
+to seventeen thousand
+two hundred forty three.
+
+110
+00:05:58.298 --> 00:06:01.647
+Add the positions, the wire
+vertices, and the hub itself.
+
+111
+00:06:02.407 --> 00:06:06.281
+That gives us thirty four thousand
+nine hundred ninety two vertices
+
+112
+00:06:06.281 --> 00:06:10.148
+in one half. Only the hub has
+degree greater than three.
+
+113
+00:06:10.518 --> 00:06:12.534
+The marked edge connects it to the start.
+
+114
+00:06:14.937 --> 00:06:17.341
+Here's the full graph,
+with both halves in view.
+
+115
+00:06:17.711 --> 00:06:21.643
+Find the gold arc on the left
+half. Let's follow it in.
+
+116
+00:06:22.014 --> 00:06:25.647
+These are the positions for bit
+sixty eight, the bit we called y.
+
+117
+00:06:26.017 --> 00:06:30.508
+They run from seventeen thousand six
+hundred thirty five through seventeen
+
+118
+00:06:30.508 --> 00:06:32.825
+thousand seven hundred forty eight.
+
+119
+00:06:33.585 --> 00:06:35.174
+Spread them out into a circle.
+
+120
+00:06:35.544 --> 00:06:39.179
+You're looking at one hundred
+fourteen positions on a single ring.
+
+121
+00:06:40.507 --> 00:06:42.105
+Start at the top of the circle.
+
+122
+00:06:42.475 --> 00:06:44.134
+That's local position zero.
+
+123
+00:06:44.504 --> 00:06:48.303
+Its link goes back to the marker at
+position eighty four on the path.
+
+124
+00:06:49.063 --> 00:06:51.432
+This is the private
+center of the color block.
+
+125
+00:06:51.802 --> 00:06:55.203
+It's well before the public
+site at one hundred twenty four.
+
+126
+00:06:56.673 --> 00:06:59.097
+How does this ring see
+the flag for color one?
+
+127
+00:06:59.927 --> 00:07:02.318
+Four terminals reach
+into the choice block.
+
+128
+00:07:02.688 --> 00:07:05.505
+They split its first signal
+at contacts two and four.
+
+129
+00:07:05.985 --> 00:07:07.938
+A passive ring repairs both cuts.
+
+130
+00:07:08.308 --> 00:07:11.539
+An active ring sees the flag
+through those same connections.
+
+131
+00:07:13.007 --> 00:07:15.249
+Why does the ring need so many positions?
+
+132
+00:07:16.079 --> 00:07:17.735
+We read y eleven times.
+
+133
+00:07:18.105 --> 00:07:20.246
+One read is in the color block itself.
+
+134
+00:07:20.616 --> 00:07:24.242
+That leaves ten extra reads,
+each costing eight positions.
+
+135
+00:07:25.002 --> 00:07:27.057
+Add eighty to the original thirty four.
+
+136
+00:07:27.427 --> 00:07:29.040
+There's our hundred and fourteen.
+
+137
+00:07:31.478 --> 00:07:35.540
+Now imagine someone gives us a marked
+tour. How do we read the tape?
+
+138
+00:07:36.370 --> 00:07:39.140
+On each ring, look at
+the edge from zero to one.
+
+139
+00:07:39.620 --> 00:07:41.290
+If the tour uses it, write one.
+
+140
+00:07:41.660 --> 00:07:45.194
+If the edge is missing, write zero.
+That's one bit per ring.
+
+141
+00:07:46.507 --> 00:07:49.444
+We only need one of those
+bits to recover the answer.
+
+142
+00:07:49.814 --> 00:07:51.251
+Count from one on the tape.
+
+143
+00:07:51.731 --> 00:07:53.201
+Bit one is the left color.
+
+144
+00:07:53.571 --> 00:07:55.621
+Bit two starts the first name field.
+
+145
+00:07:55.991 --> 00:07:58.044
+For a vertex, that's the bit we're after.
+
+146
+00:07:59.507 --> 00:08:03.984
+On the tape for vertex zero,
+the first name field reads zero zero.
+
+147
+00:08:04.464 --> 00:08:06.094
+The highlighted edge is missing.
+
+148
+00:08:06.854 --> 00:08:09.796
+Bit two is zero, so we've
+recovered the known leaf.
+
+149
+00:08:11.298 --> 00:08:13.148
+Switch to the tape for vertex one.
+
+150
+00:08:13.518 --> 00:08:16.905
+The field reads one one,
+and the highlighted edge is present.
+
+151
+00:08:17.665 --> 00:08:19.501
+Now bit two gives us leaf one.
+
+152
+00:08:19.981 --> 00:08:22.748
+A single edge tells these
+two marked tours apart.
+
+153
+00:08:25.145 --> 00:08:27.545
+Now splice two copies of the marked graph.
+
+154
+00:08:27.915 --> 00:08:30.396
+Join the two hubs,
+and join the two starts.
+
+155
+00:08:30.876 --> 00:08:35.196
+The result has sixty nine thousand
+nine hundred eighty four vertices.
+
+156
+00:08:35.956 --> 00:08:40.629
+Counting the edges gives one hundred
+twenty two thousand two hundred sixteen.
+
+157
+00:08:41.109 --> 00:08:45.270
+Each hub still has degree seventeen
+thousand two hundred forty three.
+
+158
+00:08:46.590 --> 00:08:49.910
+Every tour has to cross between
+the two halves and come back.
+
+159
+00:08:50.280 --> 00:08:51.883
+It uses both new edges.
+
+160
+00:08:52.253 --> 00:08:54.200
+So it splits into two marked tours.
+
+161
+00:08:54.570 --> 00:08:57.217
+For the supplied tour,
+use the known leaf twice.
+
+162
+00:08:57.977 --> 00:08:59.546
+That's the pair zero zero.
+
+163
+00:09:01.007 --> 00:09:03.988
+Here's a different tour.
+Keep the first half fixed.
+
+164
+00:09:04.358 --> 00:09:06.208
+Switch the second half to leaf one.
+
+165
+00:09:06.968 --> 00:09:08.513
+Watch the edges that change.
+
+166
+00:09:08.883 --> 00:09:10.800
+Coral marks the ones we've removed.
+
+167
+00:09:11.170 --> 00:09:12.862
+Mint marks the ones we've added.
+
+168
+00:09:13.232 --> 00:09:15.406
+This tour represents the pair zero one.
+
+169
+00:09:16.923 --> 00:09:18.405
+Each half has two choices.
+
+170
+00:09:18.775 --> 00:09:23.507
+So we get four tours — zero zero,
+zero one, one zero, and one one.
+
+171
+00:09:24.267 --> 00:09:25.805
+Set aside the supplied tour.
+
+172
+00:09:26.175 --> 00:09:30.567
+In every remaining pair, at least one
+half tells us the answer — leaf one.
+
+173
+00:09:32.978 --> 00:09:35.053
+Let's run the whole example once more.
+
+174
+00:09:35.423 --> 00:09:38.530
+One edge becomes two
+darts and four incidences.
+
+175
+00:09:39.010 --> 00:09:41.005
+Each leaf gets a fictitious option.
+
+176
+00:09:41.375 --> 00:09:45.114
+The public step deletes those
+two options, one for each leaf.
+
+177
+00:09:46.423 --> 00:09:50.494
+The tape has one hundred twenty
+seven bits, and each bit gets a ring.
+
+178
+00:09:50.974 --> 00:09:53.675
+Every private change is
+hidden inside the rings.
+
+179
+00:09:54.045 --> 00:09:58.608
+The only working hole on the root path
+is position one hundred twenty four.
+
+180
+00:10:00.090 --> 00:10:03.182
+There are exactly two marked
+tours, one for each leaf.
+
+181
+00:10:03.662 --> 00:10:05.668
+Doubling turns them into four tours.
+
+182
+00:10:06.038 --> 00:10:07.813
+One of them is the supplied tour.
+
+183
+00:10:09.298 --> 00:10:11.090
+Take any of the other three tours.
+
+184
+00:10:11.460 --> 00:10:13.377
+Look at ring two in the half that changed.
+
+185
+00:10:13.747 --> 00:10:15.933
+Its edge from zero to one is present.
+
+186
+00:10:16.693 --> 00:10:18.223
+So the bit we read is one.
+
+187
+00:10:18.593 --> 00:10:21.463
+We started at leaf zero,
+and we've found leaf one.

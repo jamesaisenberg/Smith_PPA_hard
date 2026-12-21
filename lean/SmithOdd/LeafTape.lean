@@ -1,5 +1,9 @@
-import SmithOdd.LeafBook
-import SmithOdd.Records
+module
+
+public import SmithOdd.LeafBook
+public import SmithOdd.Records
+
+@[expose] public section
 
 /-! The two tapes occupy disjoint intervals. Three additional gates
 make the selector inputs and their conjunction accessible by wire number. -/

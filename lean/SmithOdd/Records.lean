@@ -1,4 +1,8 @@
-import SmithOdd.RecordField
+module
+
+public import SmithOdd.RecordField
+
+@[expose] public section
 
 /-! Two records. The left record is the source of the forward half.
 The right record is the source of the reversed backward half. -/

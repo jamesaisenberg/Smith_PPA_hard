@@ -1,4 +1,8 @@
-import SmithOdd.LeafScope
+module
+
+public import SmithOdd.LeafScope
+
+@[expose] public section
 
 /-! Fresh targets, including the selector step. The ordinary write in
 the selector slot supplies the boundary description used by the grid.

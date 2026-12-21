@@ -1,13 +1,15 @@
-# Manuscript
+# Odd-degree SMITH is PPA-complete
 
-[Read the PDF](smith.pdf) or edit [smith.tex](smith.tex) and [references.bib](references.bib). The figures are native TikZ. No external figures, network access, custom fonts or shell escape are required.
+[Read the paper](smith.pdf) · [LaTeX](smith.tex) · [Bibliography](references.bib) · [Source notes](../checks/citations/README.md)
 
-Run `sh build.sh` in this directory from a checkout of the full project. The build needs Python 3.10+, Poppler's pdftotext and TeX Live with pdfLaTeX, BibTeX, Latin Modern, TikZ, fancyvrb, xurl, microtype, needspace, tabularx, booktabs, caption and the standard AMS packages.
+This is the simplified construction with a formalization of both directions. The [first version on Hexagon](https://hexagonmath.org/2612.05090v1) describes the earlier construction. The historical reference in the bibliography points to that version of the code. Section 1.3 links to the current repository and website.
 
-The script first runs [check.py](check.py). It compares the printed theorem and 60 cuts with the Lean source, reads both wiring tables, checks the worked selector trace and the obstruction on eight terminals, and reconstructs the selector starting from the 16-cycle in Appendix A. It checks two successive additional reads. These finite checks complement the general proofs. They can also be run separately with `python3 -B check.py` without installing Lean or TeX.
+From this directory, with pdfLaTeX, BibTeX, Poppler and Python 3.10 or later, run
 
-The build checks the LaTeX log, produces `smith.pdf` and writes `smith-hexagon.zip`. This archive contains a single `smith.tex` with the formatted bibliography included. The script unpacks and compiles it in isolation and compares the extracted PDF text against the regular build.
+```sh
+bash build.sh
+python3 -B ../checks/citations/check.py
+python3 -B package.py
+```
 
-Run `python3 -B artifact.py` to recreate the companion proof archive and check its SHA-256 digest against Appendix C. The archive contains the Lean project, the Python implementation and the recorded checks needed for the one-edge example. This step is independent of the TeX build.
-
-The manuscript lists James Aisenberg as the sole author and includes an AI disclosure before Section 1.1. The [Hexagon submission instructions](https://hexagonmath.org/about) specify pdfLaTeX, contributor details and a license choice at deposit. This build only prepares the manuscript files.
+The build uses Latin Modern, TikZ and the packages listed in the preamble. The second command checks citation keys, bibliography numbers, source lines and printed pages. The last creates a local `smith-hexagon.zip` with one self-contained TeX file, compiles it in an empty directory and compares its extracted PDF text with the regular build. It does not submit anything.

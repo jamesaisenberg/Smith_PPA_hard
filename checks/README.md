@@ -1,35 +1,37 @@
-# Verification notes
+# Verification
 
-The formal result concerns the existence and correctness of uniform polynomial-time maps. Performance numbers for the demonstration describe the Python implementation on a particular input.
+## From a source checkout
 
-## Reproduce the checks
+Run `bash checks/check.sh` at the repository root with Bash and Python 3.10 or later. No movies, third-party Python packages or compiled Lean objects are required for these tests.
 
-From the repository root, run `python3 -B python/check.py` and `python3 -B checks/agreement.py`. The second compares recorded Lean and Python results with sources and generated artifacts. It does not rerun the kernel or generate the large graph. A local MP4, if present, is inspected with ffprobe and FFmpeg.
+* [Python log](python.log) covers 378 proposal instances, 3,008 incidences in both directions, 14,184 open centers, 348 assembled active holes in the y ring, and round trips of eight marked and 24 doubled tours in three examples. The CLI tests exercise both input formats, the zero-width fallback, both graph exports and candidate rejection. The final obstruction check is a separate restricted result described [here](../python/obstruction.md).
+* [verify.py](verify.py) checks the graph data independently of the compiler. It tests all 122,216 edges, degrees, connectivity of each of the four tours, two vertex lists, the public gap and all 1,016 phase readings.
+* [agreement.py](agreement.py) compares the selector commands and ring tables with the article, recompiles both descriptions of the example, checks the phases and decodings, checks the recorded module inventory, and compares scripts, transcripts, sentence players and subtitles. With `--media PATH_TO_SITE`, it also checks the published film hashes, audio and video durations, chapters and encoding with ffprobe.
 
-| Evidence | Scope | Reproduction |
-|---|---|---|
-| [Lean declarations and axioms](lean.txt) | Graph promise, solution predicate, maps on all inputs and tours, six axiom lists | [Lean instructions](../lean/README.md) |
-| [Kernel replay](kernel.txt) | 229 modules under SmithOdd plus the umbrella import | `cd lean && lake env leanchecker --verbose SmithOdd` |
-| [Example](../lean/Example.lean) | Both directions of each incidence, left flags, width zero | `cd lean && lake env lean -DautoImplicit=false Example.lean` |
-| [Colored-cube source comparison](../lean/ColoredCube.md) | Pinned archive digest, ported declarations, statement of Lemma 4.1 | Run the linked comparison script with the upstream archive |
-| [Local tables and examples](quick.txt) | Finite traces, two input formats, gate updates, decoder and K4 | `python3 -B python/check.py` |
-| [Statement checks](../supplements/smith-statement/README.md) | Lean definition tests, dependency inventory and the CSLib Frontier appendix | Run the guide’s commands after building the project |
-| [Lean and Python comparison](../supplements/smith-test-audit/README.md) | Normalization, lookups, wire lists and K₄ on common inputs | `python3 -B supplements/smith-test-audit/compare.py` |
-| [Article checks](../paper/check.py) | Theorem statement, cut certificates, selector trace, eight-terminal obstruction and selector construction | `python3 -B paper/check.py` |
-| [Shared data](example.json) | Concrete example used by the films and explorer | `python3 -B python/example.py` |
-| [Large graph](full.txt) | Two marked tours, four doubled tours, streamed degrees and edges, alternative decoding, cyclic shift on 10 | `python3 -B python/full_check.py` |
-| [Film](film.txt) | Format, duration, chapters, complete audio/video decode and digests for all three films | [Film instructions](../film/README.md) |
-| [Browser checks](../explorer/check.cjs) | Offline Chromium at widths 1360 and 390, option table, pairing controls, all ten ring comparisons, both exteriors for 30 holes, four splices and K4 | [Explorer instructions](../explorer/README.md) |
+To check the worked example against a fresh export, run `python3 -B explorer/build.py` and `git diff --exit-code -- explorer`. The graph files should remain unchanged.
 
-The Lean project was rebuilt from its source modules with cached external dependencies. The six exported results report only `propext`, `Classical.choice` and `Quot.sound`. The kernel replay covers the project's modules. The upstream dependencies are pinned in the manifest. The supplementary archive comparison matched the selected definitions and statement with the edits documented in the Lean guide.
+## With Lean installed
 
-## Cross-checks and reviews
+Run these commands from the repository root.
 
-Four completed read-only Fable reviews used Claude Code with the Fable 5.2 model and extra-high effort. They were editorial and technical checks of selected source files. The computations and kernel checks were run separately.
+```sh
+(cd lean && bash check.sh)
+(cd lean && bash checks/replay.sh --all)
+python3 -B python/compare.py
+python3 -B python/compare_records.py
+```
 
-1. **Scope and example.** The review distinguished the formal hardness theorem from the membership argument, and the two adjacent equal-degree vertices from a cubic guarantee. The release uses the undirected LEAF program throughout, explains the already-solved case and checks all three alternatives to 00.
-2. **Proof and implementation.** The review compared the masks, event order, program allocation, visits, child wiring, bit order and decoder in the paper, selected Lean files and Python. File names and links were aligned. The finite-table checker also tests an alternative cell orientation, explicitly identified as unused by the construction.
-3. **Film.** The review caught a wrong path label for signal 1 and a mistaken description of selection at positions 4 and 6. The corrected path is 1–4–5–2–3–6. At position 4 selection replaces color 0 by 2. At position 6 it admits 0 and 2 together. The schematic splice now forms one tour. The revised narration also distinguishes the hub's start neighbor, the name prefix and the clock incidences. The audit now prints the input promise, and the large graph report states the degree checks explicitly.
-4. **Explorer.** The focused review checked the selector formula, the records at 4–5, both exteriors and the decoding text against Lean example rows and article excerpts. The explicit guard J is retained so the diagram follows the article even where it is redundant. Separate tests check the numerical data and the ten-position ring added to the explorer.
+[Lean verification](../lean/checks/README.md) covers the pinned statement, imports, allowed axioms and kernel replay. [The guide checks](../guide/README.md) include the membership example on four vertices. The [cross-language log](lean-python.log) records two further comparisons.
 
-The example contains all four doubled tours by the article's bijection. The Python checker constructs and verifies these tours using supplied leaves. It does not enumerate Hamiltonian cycles or prove that there are no others. The executable and the media have no claimed formal refinement proof.
+1. [Compare.lean](../python/Compare.lean) evaluates the routes, ports, controls, folds, splits, eight local and extended exteriors, sixteen data matchings and the ring tables with 0, 1, 2, 3, 10 and 21 additional reads. [compare.py](../python/compare.py) evaluates the Python functions on the same arguments.
+2. [Oracle.lean](../python/Oracle.lean) and [compare_records.py](../python/compare_records.py) check all 24 presentations of tours of the complete graph on four vertices. The verifier accepts 16 and rejects the eight rotations or reversals of the supplied tour. They also compare normalization, neighbors, parity and recovery on eight circuit inputs with 25 names. The lookup tests exhaust all records for widths zero and one. For the larger fixtures they include all candidate canonical records and sampled bit strings.
+
+### What agrees on a rejected record?
+
+The compact Python gates use the validity check to save gates. For example, an isolated vertex is invalid. Once rejected, its leaf flag has no effect on an accepted assignment. In the invalid width-zero left record `0`, Lean returns `0000` and the compact circuit returns `0101`. The leading validity bit is zero in both.
+
+Across 2,954 tested lookups the compact circuit agrees with Lean on every validity bit and every output of all 26 accepted records. Unused outputs differ on 131 rejected records. The separate `total_fields=True` comparison in [darts.py](../python/darts.py) evaluates the rank and leaf flags with Lean’s defaults even on invalid data. It matches all output bits of all 2,954 rows. The worked graph uses the compact gates. These are finite tests. Lean proves correctness of its own construction independently of the Python implementation.
+
+## Article, guide and site
+
+The [paper build](../paper/README.md) checks the [citation ledger](citations/README.md) and single-file package. The [guide build](../guide/README.md) checks the dependency inventory, declaration ranges and PDF destinations. The [site tests](../pages/README.md) cover video playback, links and interactive controls.

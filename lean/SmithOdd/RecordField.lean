@@ -1,4 +1,8 @@
-import SmithOdd.RecordFunction
+module
+
+public import SmithOdd.RecordFunction
+
+@[expose] public section
 
 /-! A field of the destination name is the conjunction of a destination
 color literal and a vector of outputs from the source circuit. -/

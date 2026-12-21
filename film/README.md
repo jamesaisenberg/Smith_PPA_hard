@@ -1,54 +1,31 @@
-# Films about the SMITH reduction
+# Films for the four-input proof
 
-| Film | Runtime | Chapters | Materials |
-|---|---:|---:|---|
-| How a second tour reveals a leaf | 29:40 | 29 | [Transcript](Transcript.md) · [Captions](Captions.srt) · [Sentence guide](Speech.html) · [Script](story.txt) |
-| From one edge to a second tour | 7:23 | 9 | [Transcript](Worked-example.md) · [Captions](Worked-example.srt) · [Sentence guide](Worked-example-speech.html) · [Script](example.txt) |
-| Inside the full SMITH graph | 5:09 | 5 | [Transcript](Full-graph.md) · [Captions](Full-graph.srt) · [Sentence guide](Full-graph-speech.html) · [Script](atlas.txt) |
+Chapter 3 follows the pivot pairing used in the [membership proof](../lean/Membership.lean). Chapter 28 explains what [Lean checks](../guide/smith-statement.pdf) and ends with the cubic case.
 
-The main film starts with a Hamiltonian cycle, parity and the problem of recovering a leaf from *any* answer. Chapters 4–8 explain the proof strategy before the details. Chapters 9–16 follow an input edge through the records and the changing predicate. Chapters 17–26 turn these changes into tours and rule out unintended solutions. Chapters 27–29 decode the answer, account for the size of the graph and return to cubic SMITH.
+The [full explanation](https://jamesaisenberg.github.io/Smith_PPA_hard/film/SMITH-construction.mp4) starts from the problem, the theorem and the parity argument. The reduction overview is chapter 5. The [worked example](https://jamesaisenberg.github.io/Smith_PPA_hard/film/SMITH-worked-example.mp4) can be watched separately. Both MP4s contain audio, chapter markers and optional English subtitles. The adjacent .srt and .vtt files support players that do not display embedded subtitles.
 
-The worked example first uses an eight-vertex shortcut for the particular input whose two leaves we already know. At 03:05 it switches to the general reduction on the [same input](../python/one-edge.json). Run `python3 verify_example.py` to check all four small tours. Add `--full` to compile the general instance and check the [zoom coordinates](zoom.json).
+Opus 5.5 prepared the first drafts of the [explainer script](story.txt) and [example script](example.txt). Both scripts have since been revised to match the full proof and timed for the diagrams. The first line of each scene gives the scene type and title. Each of the next four lines pairs the diagram caption with its narration. Read [the explainer transcript](Transcript.md) and [the example transcript](Worked-example.md) or open the sentence players [here](https://jamesaisenberg.github.io/Smith_PPA_hard/film/Speech.html) and [here](https://jamesaisenberg.github.io/Smith_PPA_hard/film/Worked-example-speech.html) for timing and phonemes. The synthetic voice uses Kokoro, 40 percent af_heart and 60 percent af_kore.
 
-The final film draws every edge in the large graph. At 02:05 it finds the public position. At 03:08 it zooms into storage ring 2 to read the answer. The [full graph guide](atlas/README.md) gives the scaling argument, exact counts and commands to reproduce the graph, tours, images and offline interactive viewer.
+## Narration
 
-## Spoken mathematics
+The voice receives phonemes for letter names, PPA, technical terms and words such as “copies”. The narrator slows for dense counts and sequences of symbols. Asterisks mark emphasis. A spaced tilde adds a breath, a spaced slash groups words, and a caret before punctuation extends the pause between sentences. The players show the phonemes, intended emphasis and recorded timing for each sentence. Subtitles omit the editing marks.
 
-The [pronunciation rules](pronounce.py) distinguish letter names from articles, mark the stress of acronyms and supply pronunciations for words such as “copies”. The narrator uses Kokoro with 40% af_heart and 60% af_kore. We synthesize each sentence separately, slow down lines with mathematical labels and add pauses after questions. The caption file uses measured audio lengths. Breaks inside long sentences are estimates.
+## Following one ring
 
-Each sentence guide opens locally in a browser. Keep the matching MP4 beside the HTML or choose it with the file picker. Click a timestamp to hear a single sentence or open its phonemes to see what the synthesizer received. The guides show editorial phrase groupings and emphasis. They do not attempt a full syntactic analysis or prescribe the exact pitch.
+At 06:14 of the worked example, watch the gold arc on the left. The opening view uses the entire exported graph at reduced scale. It fades out before magnification. The camera follows the same 114 vertex identifiers in a new vector drawing at each frame, with fewer surrounding wires at low magnification. The ring opens into a circle. Its link goes to marker 84. For a closer look, open [the same ring](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/#y) or choose **Full graph** and **Find the y ring**. Each vertex has the same number in the film, explorer and edge list.
 
-In the scripts, the left side of a vertical bar is the visual cue. The right side is spoken. A slash groups words, a tilde requests a breath, asterisks mark focus, and brackets show where a modifier attaches. [script.py](script.py) removes the marks for the transcript and subtitles. [speech_map.py](speech_map.py) displays them alongside the audio.
+The example runs at 24 frames per second and the proof at 12. Both are 1920 by 1080. The MP4s have fixed resolution. The graph in the explorer redraws when you zoom.
 
-## Render from source
+## Rebuild
 
-Run from this directory. Choose one row and export its SMITH_FILM value. Each film has a separate build directory. Use an absolute SMITH_BUILD to override that directory. Prepare the [graph data](atlas/README.md) before rendering the atlas, and use SMITH_DATA if the data are outside build-atlas/data.
+Use Python with Pycairo for drawing, DejaVu Sans, FFmpeg with libx264 and ffprobe. For speech use a separate Python environment with kokoro-onnx 0.6.1, onnxruntime 1.32.0 and numpy 2.5.5. Provide the [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx) weights kokoro-v1.0.int8.onnx and voices-v1.0.bin outside this package. The films, captions and reading scores work without the models.
 
-| SMITH_FILM | Default build folder | Last chapter | Local MP4 |
-|---|---|---:|---|
-| main | build | 29 | SMITH-construction.mp4 |
-| example | build-example | 9 | SMITH-worked-example.mp4 |
-| atlas | build-atlas | 5 | SMITH-full-graph.mp4 |
+From this directory, with SMITH_MODELS set to the absolute model directory and VOICE_PYTHON set to its environment's Python executable, run the following.
 
-The narration environment used Python 3.12, kokoro-onnx 0.6.1, ONNX Runtime 1.32.0 and NumPy 2.5.5. The graphics environment used Python 3.14, Pycairo 1.27, Pillow 12.1, Lato, DejaVu Sans Mono and FFmpeg 8 with ffprobe, libx264 and AAC. Put the two files from the [Kokoro ONNX release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in a models subdirectory of the selected build directory. The voice and model files are external dependencies.
+    bash build.sh example
+    bash build.sh main
+    python3 extras.py
 
-~~~sh
-export SMITH_FILM=main
-last=29
-# Narration environment
-python3 speak.py
-# Graphics environment, with the same exported variables
-python3 timing.py
-python3 render.py check 1 5
-python3 render.py render 1 "$last"
-python3 finish.py
-~~~
+The build streams frames to FFmpeg in chapters. For previews set SMITH_FILM and SMITH_BUILD to the same values used for a build and run python3 render.py --preview. The checked graph export in ../explorer/graph.js is required. Diagrams with a small number of positions illustrate the local rules. The dense overview uses the full edge list and the worked ring views use phase information from the actual cycles.
 
-The preview command is optional. The renderer draws the diagrams from the scripts and [shared data](../checks/example.json). The final command checks chapters, muxes the captions and audio and decodes the entire file before installing it here. Run [agreement.py](../checks/agreement.py) to compare scripts, transcripts, caption text, sentence counts, timing and chapter titles. See the [render record](../checks/film.txt) for frame counts and digests. Clean builds are advisable after engine or timing changes. Different versions of the voice model, fonts and encoder can change the exact output.
-
-The model files used for the recorded render had these SHA-256 digests.
-
-```text
-6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb  kokoro-v1.0.int8.onnx
-bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
-```
+The [25.75-second zoom excerpt](https://jamesaisenberg.github.io/Smith_PPA_hard/film/smith-ring-zoom.mp4) starts in chapter 7 of the worked example. The [release manifest](SHA256SUMS) identifies the rendered MP4 files. See the [site build](../pages/README.md) for distribution and playback checks.

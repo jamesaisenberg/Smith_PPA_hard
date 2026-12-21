@@ -4,7 +4,11 @@ __pycache__/
 .ruff_cache/
 film/build/
 film/build-example/
-film/build-atlas/
+film/build-main/
+*.olean
+*.olean.*
+*.ilean
+/site/
 film/*.mp4
 paper/*.aux
 paper/*.bbl

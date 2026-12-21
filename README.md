@@ -1,67 +1,61 @@
 # Odd-degree SMITH is PPA-complete
 
-Given an explicit finite simple graph with odd degrees and a Hamiltonian cycle, find a cycle with a different **undirected edge set**. A cyclic shift or reversal does not count.
+**James Aisenberg** · [Paper](paper/smith.pdf) · [Project website](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Interactive explorer](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/) · [Lean guide](guide/smith-statement.pdf)
 
-The reduction from circuit LEAF outputs two adjacent vertices of equal odd degree. Every other vertex is cubic. The solver gets the graph and the supplied tour, with no marked edge and no specified hubs. **Every valid alternative tour decodes to a LEAF answer.** The hub degrees can grow. This leaves cubic SMITH open.
+Given a Hamiltonian cycle in a finite simple undirected graph in which every vertex has odd degree, find a second Hamiltonian cycle. Two tours describe the same cycle if they use the same undirected edges. Changing the starting point or reversing the traversal does not count.
 
-[Project website](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Read the paper](https://jamesaisenberg.github.io/Smith_PPA_hard/smith.pdf) · [Browse the Lean statement](lean/SmithOdd/TwoHubs.lean) · [Read the narrated walkthrough](film/Transcript.md)
+We prove PPA-completeness even when every vertex has degree three except two adjacent vertices of equal odd degree greater than three. That common degree can be arbitrarily large. The input does not identify the two vertices. **Is cubic SMITH PPA-complete?** This remains open.
 
-[Proof film](https://jamesaisenberg.github.io/Smith_PPA_hard/#film) · [Worked example](https://jamesaisenberg.github.io/Smith_PPA_hard/#worked-example) · [Full graph film](https://jamesaisenberg.github.io/Smith_PPA_hard/#full-graph) · [Graph map](https://jamesaisenberg.github.io/Smith_PPA_hard/graph.html)
+## Follow the construction
 
-## Start with one edge
+[Watch the proof](https://jamesaisenberg.github.io/Smith_PPA_hard/#film) or [work through one input edge](https://jamesaisenberg.github.io/Smith_PPA_hard/#worked-example). The proof film takes about 33 minutes. The example takes about 10.
 
-Open the [interactive construction explorer](https://jamesaisenberg.github.io/Smith_PPA_hard/) and start at positions 4 and 5. Then try a leaf in **Selector**. Under **Four ends**, compare the exteriors in the ten-position ring. In **Storage**, display the wires and move through all 30 holes. **Decode** lets you inspect both halves of all four tours. **Rotation** explains membership on four vertices.
+1. Replace each edge of a circuit LEAF instance by a five-position path. The two darts are incident with their tails and with the edge. A fictitious choice at each leaf completes the pairs of options.
+2. Delete those fictitious choices in one public step of a Boolean calculation. Each leaf loses exactly one assignment. Other changes write or erase individual tape bits.
+3. A tour chooses a hole on a path. A block with four inputs and 26 contacts implements the Boolean tests. One ring per bit hides each private change. Two neighboring blocks share a read, so the only possible public hole is at position 124.
+4. Splice two copies of the marked graph. The cycles now correspond to **ordered pairs of leaves** of the normalized instance. The known pair uses zero twice. A second cycle changes at least one half and reveals an answer.
+5. For membership, rotate spanning paths starting with a fixed oriented edge. Pair legal pivots from the outside in. The unpaired middle pivots correspond to closing paths.
 
-Two short companion films follow [a worked example](https://jamesaisenberg.github.io/Smith_PPA_hard/#worked-example) and [the entire output graph](https://jamesaisenberg.github.io/Smith_PPA_hard/#full-graph). The [full graph guide](film/atlas/README.md) explains how to generate the edge list, tours, zoomable maps and size estimates.
+In the [one-edge example](python/one-edge.json), the Python compiler uses 127 tape bits, 508 reads and 5,190 commands. Each half has 34,992 vertices. The final graph has **69,984 vertices, 122,216 edges and two hubs of degree 17,243**. The supplied tour represents 00. All three alternatives, 01, 10 and 11, decode to leaf 1. [Follow the ring for bit 68](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/#y) or [download the edge list](explorer/edges.csv).
 
-The one-bit circuits always propose 1 and 0, so the only edge joins 0 to 1. Seven internal vertices make eight incidences. On the completed tapes there is one public change per leaf. A marked tour chooses a gap realizing this change. The final two-edge cut gives ordered pairs of marked tours. We supply `00`. All three possible answers `01`, `10` and `11` reveal leaf 1.
+## From the article to Lean
 
-| Article | What to compare | Lean entry points in [SmithOdd](lean/SmithOdd) | Explorer | Main film chapters |
-|---|---|---|---|---|
-| 1 | Edge sets, odd degrees, zero as an answer | [Problem](lean/SmithOdd/Problem.lean), [LeafSource](lean/SmithOdd/LeafSource.lean) | Rotation | 1–3 |
-| 2–3 | [Records and predicates](python/records.py) | [LeafTables](lean/SmithOdd/LeafTables.lean), [LeafSteps](lean/SmithOdd/LeafSteps.lean), [Example](lean/Example.lean) | Incidence, Selector | 9–16 |
-| 3.1 | [Colored-cube lemma](lean/ColoredCube.md) | [CubeCorrespondence](lean/SmithOdd/CubeCorrespondence.lean) | Selector gives the marks | See article |
-| 4–6 | [Wiring and visits](python/construction.py) | [HubGraph](lean/SmithOdd/HubGraph.lean), [RingExit](lean/SmithOdd/RingExit.lean), [MixedPlan](lean/SmithOdd/MixedPlan.lean) | Four ends | 6, 17–21 |
-| 7–8 | [Read and chord checks](python/tables.py) | [LeafRegular](lean/SmithOdd/LeafRegular.lean), [SelectorJoint](lean/SmithOdd/SelectorJoint.lean), [ReadChain](lean/SmithOdd/ReadChain.lean) | Four ends, Storage | 22–26 |
-| 9 | [Tour verification](python/full_check.py) and doubling | [DoubleTour](lean/SmithOdd/DoubleTour.lean), [PPAHardness](lean/SmithOdd/PPAHardness.lean), [TwoHubs](lean/SmithOdd/TwoHubs.lean) | Decode | 4–5, 27–29 |
-| 10 | Thomason's rotation argument for membership | Mathematical proof in the article | Rotation | 2 |
+The [standalone Lean project](lean/README.md) proves both directions, including polynomial time. Start with the [statement guide](guide/README.md) for a breadth-first account of the definitions and the CSLib Frontier boundary.
 
-## What has been verified
+| Article | Lean entry point |
+|---|---|
+| Main theorem and corollary | [Completeness.lean](lean/Completeness.lean), especially `SmithOdd.list_corollary` for vertex-list answers |
+| §§2–4 · Darts, records and calculation | [ShortIncidence](lean/ShortIncidence.lean), [ShortRecords](lean/ShortRecords.lean), [ShortTape](lean/ShortTape.lean) |
+| §§5–7 · The path and its blocks | [PathMain](lean/PathMain.lean), [Routes](lean/Routes.lean), [Products](lean/Products.lean) |
+| §§8–10 · Shared read and storage | [Share](lean/Share.lean), [FullPassive](lean/FullPassive.lean), [Openings](lean/Openings.lean) |
+| §11 · Recovery, doubling and bounds | [ShortComplete](lean/ShortComplete.lean), [PairedTours](lean/PairedTours.lean), [MainTheorem](lean/MainTheorem.lean) |
+| §12 · Membership and totality | [Membership](lean/Membership.lean), [PathLeaf](lean/PathLeaf.lean) |
+| §13 · Concrete implementation | [Python](python/README.md), [graph and tours](explorer/README.md), [Lean comparison](checks/README.md) |
 
-* **Lean 4** proves uniform polynomial-time hardness, including normalization for all circuit inputs, the output promise, existence of an alternative in each output graph and decoding for every alternative. It also proves the [colored-cube correspondence](lean/ColoredCube.md) with Hajiaghayi's statement. The graph proof has no dependency on that lemma.
-* **The article** gives a self-contained construction, the marked-tour bijection and the classical membership proof. Membership on arbitrary odd-degree instances and exact tour counts are outside the main Lean statement.
-* **Python** chooses specific lookup circuits. Their measured sizes, the implementation and the illustrations are checked examples. There is no verified code extraction claim. The full example has **68,046,004 vertices and 119,080,180 edges**. Test the local pieces first.
+The strict two-hub result requires both exceptional degrees to exceed three. The auxiliary `SmithOdd.TwoHubs.ppaComplete` allows degree three at the chosen pair. The size theorem bounds vertices by 1,040p and edges by 1,820p for normalized tape length p. Exact example counts depend on the Python gate layout.
 
 ## Reproduce the results
 
-From the repository root, with Python 3.10+ and assertions enabled, run the light checks.
+Use Python 3.10 or newer with assertions enabled. The Python checks use the standard library. For the formalization install elan and Bash. Lake reads the pinned toolchain and dependencies from [lean](lean/).
 
 ```sh
-python3 -B python/check.py
-python3 -B paper/check.py
-python3 -B checks/agreement.py
+python3 -B python/construction.py python/one-edge.json --variant ordinary --candidate explorer/tour-01.txt
+bash checks/check.sh
+(cd lean && bash check.sh)
+python3 -B python/compare.py
+python3 -B python/compare_records.py
 ```
 
-| Task | Command or guide |
-|---|---|
-| Lean build, example, axiom audit and kernel replay | [Lean guide](lean/README.md) and `sh lean/check.sh` |
-| PDF and single-file pdfLaTeX ZIP | [Paper guide](paper/README.md) and `sh paper/build.sh` |
-| Rebuild the shared data and offline page | `python3 -B python/example.py` then `python3 -B explorer/build.py` |
-| Verify the large streamed graph and all six tours | [Python guide](python/README.md) and `python3 -B python/full_check.py` |
-| Read the Lean theorem and recursively inspect its definitions | [Statement guide](supplements/smith-statement/smith-statement.pdf) and [companion checks](supplements/smith-statement/README.md) |
-| Compare Lean and Python on shared test inputs | [Comparison scope](supplements/smith-test-audit/README.md) and `python3 -B supplements/smith-test-audit/compare.py` |
-| Reproduce the public site | [Pages build and browser tests](pages/README.md) |
-| Three narrated films, diagrams and captions | [Rendering instructions](film/README.md) |
+[Verification notes](checks/README.md) explain the finite comparisons and full kernel replay. The Lean and Python compilers may choose different lookup circuits. The finite checks do not prove their equivalence.
 
-The [verification notes](checks/README.md) explain the checks, reviews and limitations. The [shared data](checks/example.json) record the concrete circuits' output sizes, records, ring examples, tapes and component counts. Generated graph streams, dependency caches and speech models stay local. The rendered movies are on the Pages branch.
+[Article sources and build](paper/README.md) · [Citation notes](checks/citations/README.md) · [Guide sources](guide/README.md) · [Film scripts, captions and production](film/README.md) · [Pages build and tests](pages/README.md)
+
+## Earlier edition
+
+The [first manuscript](https://hexagonmath.org/2612.05090v1), [original source tree](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/fa664bf706d38a58a358e248c2e295a9d13b68fb) and [earlier site](https://jamesaisenberg.github.io/Smith_PPA_hard/earlier/) use a larger construction. That tree also contains the [colored-cube correspondence](https://github.com/jamesaisenberg/Smith_PPA_hard/blob/fa664bf706d38a58a358e248c2e295a9d13b68fb/lean/ColoredCube.md). The [Palomar reference revision](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/3760210dac31da73c08c032327bc171448562a6c) concerns the earlier hardness proof. The [statement check](lean/checks/statement.py) compares the raw definitions and theorem type. It confers no external verification status on this edition.
 
 ## License
 
-The following licenses cover original work in this repository and on the [project website](https://jamesaisenberg.github.io/Smith_PPA_hard/).
+Original Lean and Python code, tests, website code, build scripts and rendering tools are licensed under [Apache 2.0](LICENSE). The paper, documentation, figures, narration, films, transcripts and captions are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). Credit James Aisenberg, *Odd-degree SMITH is PPA-complete*, link to the [project](https://github.com/jamesaisenberg/Smith_PPA_hard) and [license](https://creativecommons.org/licenses/by/4.0/), and indicate changes.
 
-* **Code** is licensed under the [Apache License 2.0](LICENSE). This includes the original Lean formalization, Python and C++ implementations, tests, build scripts, website and visualization code, and film rendering tools.
-* **Paper, documentation and media** are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0). This includes the LaTeX manuscript, PDF, figures, explanatory text, videos, narration, transcripts and captions. For CC BY attribution, credit James Aisenberg, *Odd-degree SMITH is PPA-complete*, link to the [project](https://github.com/jamesaisenberg/Smith_PPA_hard) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
-
-**Exception for Hajiaghayi’s Lean sources.** Both [ChevalleyDefs.lean](lean/SmithOdd/ChevalleyDefs.lean) and [ChevalleyStatement.lean](lean/SmithOdd/ChevalleyStatement.lean) are excluded in full from both project licenses. This exclusion follows the adapted definitions and theorem statements wherever reproduced. Our independent [proof of the colored-cube correspondence](lean/SmithOdd/CubeCorrespondence.lean) is covered by Apache 2.0.
-
-Third-party materials retain their own terms. See [NOTICE](NOTICE), the [source comparison](lean/ColoredCube.md#source-correspondence) and the [CSLib Frontier notices](supplements/smith-statement/CSLib-Frontier-NOTICE.txt).
+The earlier edition’s ChevalleyDefs.lean and ChevalleyStatement.lean and their adapted content wherever reproduced are excluded from both project licenses. The independent proof of the colored-cube correspondence remains under Apache 2.0. Third-party material retains its own terms. See [NOTICE](NOTICE), [Lean attribution](lean/NOTICE) and [CSLib Frontier notices](guide/CSLib-Frontier-NOTICE.txt).

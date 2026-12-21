@@ -1,5 +1,9 @@
-import SmithOdd.Problem
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Plain
+module
+
+public import SmithOdd.Problem
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Plain
+
+@[expose] public section
 
 /-!
 Normalize Frontier's circuit EndOfLine to instances where zero is a known source.

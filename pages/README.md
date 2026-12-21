@@ -1,22 +1,25 @@
-# Public site
+# GitHub Pages
 
-[GitHub Pages](https://jamesaisenberg.github.io/Smith_PPA_hard/) serves the root of the separate branch named codex/pages. The landing page joins the construction explorer, the paper and the three films. Each film has chapter links, a poster, an English WebVTT track and an MP4 download. The full graph viewer is a separate page so its 27 MiB of data load only on request.
+[The site](https://jamesaisenberg.github.io/Smith_PPA_hard/) is served from the root of `codex/pages`. Build from a clean, committed checkout of the source branch. The project path is `/Smith_PPA_hard/`. The page links to the source revision recorded in `revision.txt`.
 
-## Build
+## Reproduce this edition
 
-Start in the repository root with the [paper](../paper/README.md), the [three MP4 files](../film/README.md) and the [full graph viewer](../film/atlas/README.md) built. Install FFmpeg and ffprobe. The output must be a separate directory. A fresh empty directory works for previewing the site.
+Use Git, Python 3.10+, ffprobe, Node.js, Playwright and Chrome with H.264/AAC support. The earlier site is read from the pinned Pages commit `8ed3f2bd7f14f61bcc6b5a6ccf7353d77ec6672d`. A full clone includes it. In a shallow clone, fetch the Pages history first.
 
-~~~sh
-python3 -B explorer/build.py
-python3 -B checks/agreement.py
-python3 -B pages/build.py ../public-site film/build-atlas/data/Explore.html
-python3 -m http.server --bind 127.0.0.1 --directory ../public-site 8080
-~~~
+Provide the two MP4s and the short zoom clip in a directory named by `MEDIA`. They can be taken from the [published film folder](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/codex/pages/film) or extracted from a local checkout of the Pages branch. [SHA256SUMS](../film/SHA256SUMS) identifies this release’s files. From the source root run
 
-In another terminal, with Node.js, Playwright and Chromium installed, run the following from the repository root. Set SMITH_CHROME to a local Chrome executable to override the Playwright default.
+```sh
+python3 -B pages/build.py site/Smith_PPA_hard --media "$MEDIA"
+python3 -B checks/agreement.py --media site/Smith_PPA_hard
+(cd site/Smith_PPA_hard && sha256sum -c SHA256SUMS)
+```
 
-~~~sh
-node pages/check.cjs http://127.0.0.1:8080/
-~~~
+Use an empty output directory. The builder copies a fixed list of files, writes the Lean archive from tracked sources, and builds the chapter links from the embedded MP4 chapters. To publish newly rendered films, update the media hashes and corresponding scripts, captions, transcripts and posters in the source commit.
 
-The test checks chapter navigation, caption counts, seeking and playback, mobile and desktop layouts, the PDF response and the full graph inspector. Without an argument it checks the public site. The builder copies only the paper PDF, graph viewer and film assets and generates the public home page. Keep the working sources and test fixtures on the main branch.
+Serve the directory `site` with HTTP byte-range support and JavaScript MIME types. With Playwright available to Node, set `SMITH_CHROME` to your Chrome executable and run
+
+```sh
+node pages/check.cjs http://127.0.0.1:8080/Smith_PPA_hard/
+```
+
+Omit the URL to check the public site. The test exercises both films and sentence players, the six construction stages, all four tour choices, the ring zoom and archived links. The current films use `#proof-N` and `#example-N` chapter links. Earlier numbered links lead to the archived films. The old graph map and third film remain available, labeled as earlier work. The worked example’s seventh chapter contains the new zoom.

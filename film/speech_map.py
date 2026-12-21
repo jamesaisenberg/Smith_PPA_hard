@@ -9,7 +9,7 @@ from script import D, F, FPS, phrases, scenes, score, title, stem
 
 def marked(group):
     return (
-        re.sub(r"\*([^*]+)\*", r"<strong>\1</strong>", escape(group))
+        re.sub(r"\*([^*]+)\*", r"<strong>\1</strong>", escape(group.replace("^","")))
         .replace("[", "<em>")
         .replace("]", "</em>")
     )
@@ -45,7 +45,7 @@ code{overflow-wrap:anywhere;font-size:1rem}a{color:#136452}nav{columns:2;font-si
         + title
         + '''</h1>
 <p>Each row is one spoken sentence. A top rule groups words read together.
-<strong>Highlights</strong> mark intended emphasis and <em>underlines</em> attach a detail to the phrase containing it. A diamond marks a breath added to the spoken text. Ordinary commas keep their usual role.</p>
+<strong>Highlights</strong> mark intended emphasis and <em>underlines</em> attach a detail to the phrase containing it. A diamond marks a phrasing break. The pause after each sentence is timed separately. Ordinary commas keep their usual role.</p>
 <p>Open a row’s phonemes to see the input to the voice model. The phrase groups guide pronunciation. They are editorial choices and do not specify exact pitch or timing.</p></header>
 <section class=player><audio id=track controls preload=none src="'''
         + stem
@@ -81,7 +81,7 @@ code{overflow-wrap:anywhere;font-size:1rem}a{color:#136452}nav{columns:2;font-si
                 elif g == "~":
                     out.append("<b>◆</b>")
             out.append(
-                f"</div><details><summary>Phonemes · {n / 24000:.2f} s</summary><code>{escape(ipa)}</code></details></article>"
+                f"</div><details><summary>Phonemes · {n / 24000:.2f} s · {f"{pause / 24000:.2f} s pause" if pause else "diagram transition"}</summary><code>{escape(ipa)}</code></details></article>"
             )
             t += (n + pause) / 24000
     out.append("""<script>

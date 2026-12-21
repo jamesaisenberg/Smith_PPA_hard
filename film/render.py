@@ -1,90 +1,31 @@
-import json
-import subprocess as sp
-import sys
-import time
-
-from draw import H, W, frame
-from PIL import Image
-from script import example, atlas, FPS, D
-
-if example:
-    from worked import frame
-elif atlas:
-    from full_view import frame
-
-
-def preview(lo, hi, suffix=""):
-    thumb = 480
-    sheet = Image.new("RGB", (thumb * 4, (hi - lo + 1) * thumb * 9 // 16))
-    for i in range(lo, hi + 1):
-        for j in range(4):
-            fr = frame(i, j, 0.72)
-            im = Image.frombuffer("RGB", (W, H), fr.get_data(), "raw", "BGRX", 0, 1)
-            sheet.paste(
-                im.resize((thumb, thumb * 9 // 16)),
-                (j * thumb, (i - lo) * thumb * 9 // 16),
-            )
-    sheet.save(D / f"previews/sheet{lo}{suffix}.jpg", quality=93)
-
-
-def render(lo, hi):
-    start = time.monotonic()
-    timing = json.loads((D / "timing.json").read_text())
-    for i in range(lo, hi + 1):
-        dest = D / "segments" / f"{i:02d}.mp4"
-        proc = sp.Popen(
-            [
-                "ffmpeg",
-                "-nostdin",
-                "-loglevel",
-                "error",
-                "-y",
-                "-filter_threads",
-                "1",
-                "-f",
-                "rawvideo",
-                "-pixel_format",
-                "bgr0",
-                "-s",
-                f"{W}x{H}",
-                "-framerate",
-                str(FPS),
-                "-i",
-                "pipe:0",
-                "-an",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-threads",
-                "3",
-                "-crf",
-                "16",
-                "-g",
-                str(FPS * 4),
-                "-pix_fmt",
-                "yuv420p",
-                str(dest),
-            ],
-            stdin=sp.PIPE,
-        )
-        for n, j, a, b in timing:
-            if i != n:
-                continue
-            for k in range(b - a):
-                surf = frame(n, j, (k + 0.5) / (b - a))
-                proc.stdin.write(surf.get_data())
-        proc.stdin.close()
-        assert proc.wait() == 0
-        print(
-            "Completed",
-            dest,
-            "in",
-            round(time.monotonic() - start, 1),
-            "seconds cumulative",
-            flush=True,
-        )
-
-
-if __name__ == "__main__":
-    (preview if sys.argv[1] == "check" else render)(*map(int, sys.argv[2:]))
+"""Low-memory streaming renderer. Each chapter is independently reproducible."""
+from paint import *
+import subprocess as sp,sys,time
+def sample():
+ for i,scene in enumerate(scenes,1):
+  for j in range(4):
+   a=frame(i,j,.6,.5)
+   o=cairo.ImageSurface(cairo.FORMAT_RGB24,768,432);ct=cairo.Context(o);ct.scale(.4,.4);ct.set_source_surface(a,0,0);ct.paint();o.write_to_png(str(D/'previews'/f'{i:02d}{j}.png'))
+if '--preview' in sys.argv:sample();exit()
+T=json.loads((D/'timing.json').read_text())
+for i,scene in enumerate(scenes,1):
+ if len(sys.argv)>1 and str(i) not in sys.argv[1:]:continue
+ start=time.time()
+ tmp=D/'segments'/f'{i:02d}.working.mp4';final=D/'segments'/f'{i:02d}.mp4'
+ p=sp.Popen(['ffmpeg','-nostdin','-loglevel','error','-y','-threads','1','-filter_threads','1','-f','rawvideo','-s','1920x1080','-r',str(FPS),'-pixel_format','bgr0','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','15' if example else '18','-g',str(4*FPS),'-tune','animation','-pix_fmt','yuv420p','-video_track_timescale','24000',str(tmp)],stdin=sp.PIPE)
+ prev=None
+ for _,j,a,b in [v for v in T if v[0]==i]:
+  for n in range(a,b):
+   u=(n-a)/(b-a)
+   q=u if example and i==7 and j==0 else ease(min(1,u*1.15))
+   moving=tags[i-1] in ('problem','darts','member','hole','cuts','sharing','phase','ring','decode','recap','public','root','finish','open','framed','visit')
+   if n==a or n-a<7 or (n-a)%6==0 or (moving and (example or (n-a)%2==0)):
+    pic=frame(i,j,q,(i-1+(j+u)/4)/len(scenes))
+    if n-a<6 and prev is not None:
+     ct=cairo.Context(pic);ct.set_source_surface(prev,0,0);ct.paint_with_alpha(1-ease((n-a+1)/6));pic.flush()
+    buf=pic.get_data()
+   p.stdin.write(buf)
+  prev=pic
+ p.stdin.close()
+ if p.wait():raise RuntimeError(i)
+ tmp.replace(final);print(i,scene[0],round(time.time()-start,1),flush=True)

@@ -1,4 +1,8 @@
-import SmithOdd.Source
+module
+
+public import SmithOdd.Source
+
+@[expose] public section
 
 /-! Directed logical stage, on the actual predecessor and successor flags
 in Frontier's endOfLineRel. A key is a color and a name. -/

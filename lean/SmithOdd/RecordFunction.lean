@@ -1,5 +1,9 @@
-import SmithOdd.HalfPoly
-import SmithOdd.HubNetUniform
+module
+
+public import SmithOdd.HalfPoly
+public import SmithOdd.HubNetUniform
+
+@[expose] public section
 
 /-! The lookup circuit for a colored key. One of its two name fields is
 active. The other must contain the zero name. -/

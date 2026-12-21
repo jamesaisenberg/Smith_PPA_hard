@@ -5,41 +5,35 @@ import re
 from pathlib import Path
 
 F = Path(__file__).resolve().parent
-atlas = os.environ.get("SMITH_FILM") == "atlas"
+
 example = os.environ.get("SMITH_FILM") == "example"
 D = Path(
     os.getenv(
         "SMITH_BUILD",
-        F / ("build-atlas" if atlas else "build-example" if example else "build"),
+        F / ("build-example" if example else "build-main"),
     )
 ).resolve()
 for sub in ["segments", "audio", "previews"]:
     (D / sub).mkdir(parents=True, exist_ok=True)
-FPS = 24 if example else 15
+FPS = 24 if example else 12
 title = (
-    "From one edge to a second tour" if example else "How a second tour reveals a leaf"
+    "From one edge to a second tour" if example else "Odd-degree SMITH is PPA-complete"
 )
 stem = "SMITH-worked-example" if example else "SMITH-construction"
 transcript = "Worked-example.md" if example else "Transcript.md"
 captions = "Worked-example.srt" if example else "Captions.srt"
 score = "Worked-example-speech.html" if example else "Speech.html"
 source = "example.txt" if example else "story.txt"
-if atlas:
-    FPS = 20
-    title = "Inside the full SMITH graph"
-    stem = "SMITH-full-graph"
-    source = "atlas.txt"
-    transcript = "Full-graph.md"
-    captions = "Full-graph.srt"
-    score = "Full-graph-speech.html"
 scenes = [i.splitlines() for i in (F / source).read_text().strip().split("\n\n")]
+tags=[s[0].split(" :: ")[0] for s in scenes]
 for scene in scenes:
+    scene[0] = scene[0].split(" :: ")[-1]
     assert len(scene) == 5 and all(c.count("|") == 1 for c in scene[1:]), scene
 
 
 def plain(line):
     return (
-        re.sub(r" [/~] ", " ", line).replace("*", "").replace("[", "").replace("]", "")
+        re.sub(r" [/~] ", " ", line).replace("^", "").replace("*", "").replace("[", "").replace("]", "")
     )
 
 

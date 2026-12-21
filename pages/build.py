@@ -1,239 +1,148 @@
-"""Build the public site in a separate GitHub Pages checkout or empty directory."""
+"""Build the Pages branch from a committed source tree, two films and a zoom clip."""
 
 import argparse
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
+from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-FILM = ROOT / "film"
-
-# Hash, navigation label, file stem, captions, poster time, explorer stage by chapter.
-# Stage 6 is the ten-position ring in the four-ends panel.
-FILMS = [
-    (
-        "film",
-        "Proof",
-        "construction",
-        "Captions",
-        34,
-        [
-            5,
-            5,
-            0,
-            4,
-            4,
-            2,
-            1,
-            3,
-            0,
-            0,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            6,
-            6,
-            2,
-            2,
-            6,
-            3,
-            3,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4,
-        ],
-    ),
-    (
-        "worked-example",
-        "Worked example",
-        "worked-example",
-        "Worked-example",
-        155,
-        [0, 4, 4, 4, 0, 1, 2, 3, 4],
-    ),
-    ("full-graph", "Full graph", "full-graph", "Full-graph", 9, [4, 3, 6, 4, 4]),
-]
+root = Path(__file__).resolve().parents[1]
+earlier = "8ed3f2bd7f14f61bcc6b5a6ccf7353d77ec6672d"
+repo = "https://github.com/jamesaisenberg/Smith_PPA_hard"
+media_names = (
+    "SMITH-construction.mp4",
+    "SMITH-worked-example.mp4",
+    "smith-ring-zoom.mp4",
+)
 
 
-def stamp(seconds):
-    return f"{int(seconds) // 60:02d}:{int(seconds) % 60:02d}"
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=root).decode().strip()
 
 
-def film_files(out, key, label, stem, captions, frame, stages):
-    movie = FILM / f"SMITH-{stem}.mp4"
-    subtitle = FILM / f"{captions}.srt"
-    poster = "poster.jpg" if key == "film" else f"{key}.jpg"
-    track = "captions.vtt" if key == "film" else f"{key}.vtt"
-    data = json.loads(
+def chapters(movie, prefix, count):
+    info = json.loads(
         subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_chapters",
-                "-show_format",
-                "-of",
-                "json",
-                movie,
-            ]
+            ["ffprobe", "-v", "error", "-show_chapters", "-of", "json", str(movie)]
         )
     )
-    chapters = data["chapters"]
-    assert len(chapters) == len(stages)
-    transcript = FILM / ("Transcript.md" if key == "film" else captions + ".md")
-    title = transcript.read_text().splitlines()[0].removeprefix("# ")
+    assert len(info["chapters"]) == count
     links = []
-    for i, (ch, stage) in enumerate(zip(chapters, stages, strict=True), 1):
-        t = float(ch["start_time"])
-        text = escape(ch["tags"]["title"])
+    for i, ch in enumerate(info["chapters"], 1):
+        start = float(ch["start_time"])
+        m, s = divmod(int(start), 60)
+        title = escape(ch["tags"]["title"])
+        slug = f"{prefix}-{i}"
         links.append(
-            f'<li><a href="#{key}-{i}" data-time="{t}" data-chapter="{i}" data-stage="{stage}"><time>{stamp(t)}</time><span>{text}</span></a></li>'
+            f'<li><a id="{slug}" href="#{slug}" data-start="{start}"><time>{m:02d}:{s:02d}</time>{title}</a></li>'
         )
-    shutil.copyfile(movie, out / movie.name)
-    subprocess.run(
-        ["ffmpeg", "-loglevel", "error", "-y", "-i", subtitle, out / track], check=True
+    return "<ol>" + "\n".join(links) + "</ol>"
+
+
+def archive(out):
+    # Pin the earlier site so bookmarks with old chapter numbers keep their meaning.
+    folder = out / "earlier"
+    folder.mkdir()
+    for name in git("ls-tree", "--name-only", earlier).splitlines():
+        if name == ".nojekyll":
+            continue
+        with (folder / name).open("wb") as f:
+            subprocess.run(
+                ["git", "show", f"{earlier}:{name}"], cwd=root, stdout=f, check=True
+            )
+    for p in [folder / "index.html", folder / "graph.html"]:
+        label = '<div style="padding:10px 16px;background:#fff1ce;color:#163746;font:16px system-ui">Earlier construction · 68,046,004 vertices · <a style="color:#006458" href="../">See the simplified proof</a></div>'
+        p.write_text(p.read_text().replace("<header>", label + "<header>", 1))
+    # Keep the original atlas and third film at the original paths too.
+    for name in ("full-graph.vtt", "full-graph.jpg", "SMITH-full-graph.mp4"):
+        shutil.copyfile(folder / name, out / name)
+    (out / "graph.html").write_text(
+        (folder / "graph.html").read_text().replace('href="../"', 'href="./"')
     )
-    assert (out / track).read_text().count(" --> ") == subtitle.read_text().count(
-        " --> "
-    )
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-loglevel",
-            "error",
-            "-y",
-            "-threads",
-            "1",
-            "-ss",
-            str(frame),
-            "-i",
-            movie,
-            "-filter_threads",
-            "1",
-            "-vf",
-            "scale=1280:-2",
-            "-frames:v",
-            "1",
-            "-q:v",
-            "2",
-            out / poster,
-        ],
-        check=True,
-    )
-    length = stamp(round(float(data["format"]["duration"])))
-    tab = f'<a href="#{key}" data-film="{key}">{label} <time>{length}</time></a>'
-    chlinks = "\n".join(links)
-    section = f'''<section class="cut" id="cut-{key}" data-title="{escape(title)}" hidden>
-  <div class="cinema">
-    <div class="screen">
-      <video playsinline controls preload="none" poster="{poster}" aria-label="{escape(title)}" width="1920" height="1080">
-        <source src="{movie.name}" type="video/mp4">
-        <track kind="captions" label="English" src="{track}" srclang="en">
-        <a href="{movie.name}">Open the film</a>
-      </video>
-      <div class="filmmeta"><span>{length} &nbsp; · &nbsp; English captions</span><a href="{movie.name}" download>Download MP4 ↓</a></div>
-    </div>
-    <div class="contents">
-      <h2>Chapters</h2>
-      <ol aria-label="Jump to a chapter">{chlinks}</ol>
-    </div>
-  </div>
-</section>'''
-    return tab, section
 
 
-def build(out, atlas):
-    if out.resolve().is_relative_to(ROOT):
-        raise ValueError("Choose a separate directory for the public site.")
-    out.mkdir(parents=True, exist_ok=True)
-    src = (ROOT / "explorer/index.html").read_text()
-
-    def edit(a, b):
-        nonlocal src
-        assert src.count(a) == 1, a
-        src = src.replace(a, b)
-
+def build(out, media):
+    rev = git("rev-parse", "HEAD")
+    if git("status", "--porcelain", "--untracked-files=no"):
+        raise SystemExit("Use a clean commit for a versioned site.")
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit("Choose an empty output directory.")
+    out.mkdir(exist_ok=True, parents=True)
     (out / ".nojekyll").touch()
-    shutil.copyfile(ROOT / "paper/smith.pdf", out / "smith.pdf")
-    shutil.copyfile(atlas, out / "graph.html")
-    tabs, sections = zip(*(film_files(out, *film) for film in FILMS))
-    edit("</style>", (HERE / "screen.css").read_text() + "\n</style>")
-    edit(
-        '<button id="reset">Reset example ↻</button>',
-        """<div class="switch" aria-label="View" role="navigation">
- <a id="exploreNav" href="#explore" aria-current="page">Explorer</a>
- <a id="filmNav" href="#film">Films</a>
- <a href="graph.html">Graph map</a>
- <a href="smith.pdf" id="paper">Paper <small>PDF</small> ↗</a>
- <a href="https://github.com/jamesaisenberg/Smith_PPA_hard" id="repository" aria-label="GitHub repository">GitHub ↗</a>
- </div>""",
+    files = """
+      LICENSE LICENSE-CC-BY-4.0 NOTICE
+      paper/smith.tex paper/smith.pdf paper/references.bib
+      guide/smith-statement.pdf guide/dependencies.jsonl
+      guide/CSLib-Frontier-LICENSE.txt guide/CSLib-Frontier-NOTICE.txt
+      explorer/index.html explorer/graph.js explorer/show.js
+      explorer/tour-00.txt explorer/tour-01.txt explorer/edges.csv
+      film/proof.jpg film/example.jpg film/proof.vtt film/example.vtt
+      film/Speech.html film/Worked-example-speech.html film/Captions.srt film/Worked-example.srt
+      film/Transcript.md film/Worked-example.md checks/python.log checks/lean-python.log
+    """.split()
+    for name in files:
+        (out / name).parent.mkdir(exist_ok=True)
+        shutil.copyfile(root / name, out / name)
+    for name in ("style.css", "player.js"):
+        shutil.copyfile(root / "pages" / name, out / name)
+    for name in media_names:
+        shutil.copyfile(media / name, out / "film" / name)
+    for dest, src in {
+        "smith.pdf": "paper/smith.pdf",
+        "smith-statement.pdf": "guide/smith-statement.pdf",
+        "SMITH-construction.mp4": "film/SMITH-construction.mp4",
+        "SMITH-worked-example.mp4": "film/SMITH-worked-example.mp4",
+        "poster.jpg": "film/proof.jpg",
+        "worked-example.jpg": "film/example.jpg",
+        "captions.vtt": "film/proof.vtt",
+        "worked-example.vtt": "film/example.vtt",
+    }.items():
+        shutil.copyfile(out / src, out / dest)
+    # Only tracked Lean sources, the manifest, checks, and notices are distributed.
+    sources = git("ls-tree", "-r", "--name-only", rev, "lean").splitlines()
+    assert sum(p.endswith(".lean") and "/checks/" not in p for p in sources) == 319
+    with ZipFile(out / "smith-lean-complete.zip", "w") as z:
+        for name in sources:
+            assert ".lake/" not in name and not name.endswith((".olean", ".ilean"))
+            member = ZipInfo(name.replace("lean/", "smith-lean-complete/", 1))
+            member.external_attr = (
+                0o100755 if name.endswith(".sh") else 0o100644
+            ) << 16
+            z.writestr(member, (root / name).read_bytes(), compress_type=ZIP_DEFLATED)
+    page = (root / "pages/index.html").read_text()
+    page = page.replace(
+        "@@PROOF@@", chapters(out / "film" / media_names[0], "proof", 28)
     )
-    edit(
-        '<p class="dek">',
-        '<section id="explore" aria-label="Interactive construction">\n <p class="dek">',
+    page = page.replace(
+        "@@EXAMPLE@@", chapters(out / "film" / media_names[1], "example", 10)
     )
-    edit(
-        '<span id="position"></span>',
-        '<div class="positionReset"><span id="position"></span><button id="reset">Reset example ↻</button></div>',
-    )
-    edit(
-        " <details>",
-        """ </section>
- <section id="film" aria-label="Narrated films" hidden>
-  <div id="films" role="navigation" aria-label="Choose a film">"""
-        + "\n".join(tabs)
-        + """</div>
-  """
-        + "\n".join(sections)
-        + """
-  <div class="related"><a id="try" href="#stage-5">Explore rotation →</a><a href="graph.html">Inspect all 68,046,004 vertices →</a></div>
- </section>
- <details>""",
-    )
-    edit(
-        "Standalone edition",
-        '<a href="smith.pdf">Odd-degree SMITH is PPA-complete</a> &nbsp; · &nbsp; James Aisenberg',
-    )
-    edit(
-        "$('where').textContent=where;",
-        """const [article,film]=where.split('  /  ');
- const chapterLink=document.createElement('a');
- chapterLink.href='#film-'+parseInt(film.slice(5),10);
- chapterLink.textContent='▶  '+film;
- $('where').replaceChildren(article+' / ',chapterLink);""",
-    )
-    edit(
-        "</script>\n</html>",
-        "</script>\n<script>\n"
-        + (HERE / "player.js").read_text()
-        + "\n</script>\n</html>",
-    )
-    (out / "index.html").write_text(src)
-    print(
-        "Built",
-        out,
-        "with",
-        len(sections),
-        "films and",
-        src.count('data-chapter="'),
-        "chapters.",
-    )
+    page = page.replace("@@GIT@@", f"{repo}/tree/{rev}").replace("@@SHORT@@", rev[:7])
+    page = re.sub(r'/tree/([a-f0-9]{40})/([^"]+\.(?:md|lean))"', r'/blob/\1/\2"', page)
+    assert "@@" not in page
+    (out / "index.html").write_text(page)
+    archive(out)
+    (out / "revision.txt").write_text(rev + "\n")
+    with (out / "SHA256SUMS").open("w") as f:
+        for p in sorted(out.rglob("*")):
+            if p.is_file() and p.name != "SHA256SUMS":
+                assert p.stat().st_size < 100 * 2**20, p
+                digest = sha256()
+                with p.open("rb") as stream:
+                    for block in iter(lambda: stream.read(1 << 20), b""):
+                        digest.update(block)
+                print(digest.hexdigest(), p.relative_to(out), sep="  ", file=f)
+    print("Built", out, "from", rev)
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Use assertions")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="Separate output directory")
-    parser.add_argument(
-        "atlas", type=Path, help="Prebuilt offline Explore.html for the full graph"
-    )
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--media", type=Path, default=root / "film")
     args = parser.parse_args()
-    build(args.output, args.atlas)
+    build(args.output.resolve(), args.media.resolve())

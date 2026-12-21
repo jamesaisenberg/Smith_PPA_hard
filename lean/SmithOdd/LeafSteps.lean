@@ -1,5 +1,9 @@
-import SmithOdd.LeafCopy
-import SmithOdd.SelectorBlock
+module
+
+public import SmithOdd.LeafCopy
+public import SmithOdd.SelectorBlock
+
+@[expose] public section
 
 /-! Ordinary transitions around the selector. The extra A test in
 the left boundary of the selector belongs only to that boundary.

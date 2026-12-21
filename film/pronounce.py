@@ -41,11 +41,18 @@ LETTERS = dict(
 
 # "Record" is a noun in the exposition. "Read" is always in the present.
 WORDS = {
+    "PPA": "pˌiː pˌiː ˈeɪ",
+    "Papadimitriou": "pˌɑːpədɪmˈiːtɹiuː",
+    "Hamiltonian": "hˌæmɪltˈoʊniən",
+    "NOR": "nˈɔːɹ",
+    "AND": "ˈænd",
+    "NOT": "nˈɑːt",
+    "OR": "ˈɔːɹ",
     "LEAF": "lˈiːf",
     "SMITH": "smˈɪθ",
     "Lean": "lˈiːn",
-    "copies": "kˈɑːpiz",
-    "copy": "kˈɑːpi",
+    "copies": "kˈɑːpiːz",
+    "copy": "kˈɑːpiː",
     "Thomason": "tˈɑːməsən",
     "vertices": "vˈɜːɹtɪsiːz",
     "record": "ɹˈɛkɚd",
@@ -85,6 +92,7 @@ def phones(sentence, tokenizer):
 
     def mark(match):
         word = match[0]
+        if match.start() and match.string[match.start()-1] in ("'","’"): return word
         if word in WORDS:
             ipa = WORDS[word]
         elif word.lower() in WORDS:
@@ -100,7 +108,7 @@ def phones(sentence, tokenizer):
             if not (flag or vertex):
                 return word
             ipa = LETTERS["A"]
-        elif len(word) == 1 and word in "xywpCT":
+        elif len(word) == 1 and word not in ("I", "a", "A"):
             ipa = LETTERS[word.upper()]
         else:
             return word
@@ -118,12 +126,14 @@ def phones(sentence, tokenizer):
 
 def check_pronunciation(tokenizer):
     """Catch the weak vowel in a letter name before building the narration."""
-    assert "kˈɑːpiz" in phones("Two copies.", tokenizer)
+    assert "kˈɑːpiːz" in phones("Two copies.", tokenizer)
     assert phones("A equals one.", tokenizer).startswith("ˈeɪ ")
     assert not phones("A leaf.", tokenizer).startswith("ˈeɪ ")
     assert "ˈeɪ" in phones("The flag A is set.", tokenizer)
     assert "ˈeɪ" in phones("Take vertex a.", tokenizer)
     assert "pˌiː pˌiː ˈeɪ" in phones("Complete for PPA.", tokenizer)
+    assert "lˈiːn" in phones("Lean four.", tokenizer)
+    assert "ˈeɪ ænd tˈiː" in phones("A and T.", tokenizer)
     assert "ˈeɪ dˈiː" in phones("The letters CAD.", tokenizer)
 
 

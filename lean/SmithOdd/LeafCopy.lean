@@ -1,4 +1,8 @@
-import SmithOdd.LeafTape
+module
+
+public import SmithOdd.LeafTape
+
+@[expose] public section
 
 /-! Copy the selected column of the incidence table, then fill the
 unique circuit trace on the destination. -/

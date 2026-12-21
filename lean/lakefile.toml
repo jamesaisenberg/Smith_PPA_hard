@@ -1,6 +1,6 @@
-name = "smith-odd"
+name = "smith-four-read"
 version = "0.1.0"
-defaultTargets = ["SmithOdd"]
+defaultTargets = ["SmithFourRead"]
 
 [leanOptions]
 autoImplicit = false
@@ -11,4 +11,6 @@ git = "https://github.com/cslib-community/cslib-frontier"
 rev = "7c25159ebb6c524deab1ccb0128ec99b9b4c1baf"
 
 [[lean_lib]]
-name = "SmithOdd"
+name = "SmithFourRead"
+roots = ["Completeness", "RawStatement", "ListVersion", "PairedTours", "Products", "EightMinimum"]
+globs = ["SmithOdd.+", "DartColor", "SmithSelector", "ShortIncidence", "ShortRecords", "ShortReduction", "ShortUniform", "ShortTape", "ShortOrder", "ShortPublic", "OddPath", "PathPhysical", "Eight", "EightMinimum", "EightPassive", "EightActive", "EightChain", "PathCost", "Routes", "Products", "Outside", "Compact", "CompactChain", "Share", "ShortSteps", "ShortIsolation", "ShortPoly", "ShortHard", "ShortAdapter", "ShortVisits", "ShortSchedule", "ShortLength", "ShortLocal", "ShortTrace", "ShortCommands", "ShortCost", "ShortSlots", "ShortOccupancy", "ShortAddresses", "ShortCell", "ShortDelta", "ShortPlaced", "ShortTest", "ShortExecution", "ShortLine", "ShortGlue", "ShortStart", "ShortGlobal", "ShortLabelCost", "ShortRootCost", "ShortMain", "PathTrace", "PathEmit", "PathMain", "SharedLayout", "TapeTransport", "GraphEncoding", "MarkedTapes", "RingRules", "MarkerIndex", "ReadInventory", "Dimensions", "OpenCore", "PortSet", "HubExpansion", "Unspliced", "ExpansionCost", "LocalCover", "HoleRules", "RootMoves", "PhaseIO", "HubPromise", "PortCount", "Interface", "PathNatural", "CoreColors", "RowNormal", "RingColors", "WireNames", "EndpointSets", "Skeleton", "RootPorts", "SocketColors", "PathLift", "Shrink", "Bridges", "PassiveTest", "ActivePath", "ActiveTest", "Writers", "ReadOrder", "Patch", "ReadCost", "PatchCost", "DataTable", "PatchPorts", "Coverage", "CableColors", "TieSpec", "PassiveData", "FullPassive", "AtCenter", "CenterView", "ReturnWindow", "Trail", "SplitLine", "Boundaries", "IdleRead", "Borrowed", "BlocksOpen", "Paste", "ViewCover", "ProgramLocal", "ProgramOpen", "DataOpen", "OpenPins", "Openings", "ShortComplete", "DirectMaps", "EdgeCount", "ArbitraryDegree", "MainTheorem", "RawStatement", "ListVersion", "PairedTours", "Rotation", "PivotCount", "PathCode", "PathLeaf", "RotationCost", "Membership", "PlainTour", "StrictHubs", "Completeness"]

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odd-degree SMITH is PPA-complete | James Aisenberg</title>
+<meta name="description" content="A proof in Lean 4, two narrated films and an interactive reduction from one LEAF edge to a graph on 69,984 vertices.">
+<link rel="stylesheet" href="style.css">
+<script src="player.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="byline"><span>James Aisenberg</span><a href="https://github.com/jamesaisenberg/Smith_PPA_hard">GitHub ↗</a></div>
+  <h1>Odd-degree SMITH is <span>PPA-complete</span></h1>
+  <p class="lead">You know one Hamiltonian cycle in a graph where every vertex has odd degree. How hard is it to find a second one?</p>
+  <p>We prove PPA-completeness even when only two adjacent vertices have degree greater than three. They have the same odd degree, which can be arbitrarily large. <strong>The cubic case remains open.</strong></p>
+  <nav aria-label="Project materials">
+    <a href="smith.pdf">Read the paper <small>PDF</small></a>
+    <a href="explorer/">Explore the graph</a>
+    <a href="guide/smith-statement.pdf">Lean guide <small>PDF</small></a>
+    <a href="smith-lean-complete.zip">Lean project <small>ZIP</small></a>
+  </nav>
+</header>
+<section aria-label="Films" class="films">
+  <article id="film">
+    <small>The proof &nbsp; / &nbsp; 32 min 38 s</small>
+    <h2>From leaves to tours</h2>
+    <video aria-label="Proof film" preload="metadata" controls playsinline poster="film/proof.jpg" src="film/SMITH-construction.mp4">
+      <track kind="captions" src="film/proof.vtt" srclang="en" label="English">
+    </video>
+    <p class="links"><a download href="film/SMITH-construction.mp4">MP4 ↓</a><a href="@@GIT@@/film/Transcript.md">Transcript</a><a href="film/Speech.html">Sentence by sentence</a></p>
+    <details><summary>28 chapters</summary>@@PROOF@@</details>
+  </article>
+  <article id="worked-example">
+    <small>Worked example &nbsp; / &nbsp; 10 min 23 s</small>
+    <h2>One edge, four tours</h2>
+    <video aria-label="Worked example film" preload="metadata" controls playsinline poster="film/example.jpg" src="film/SMITH-worked-example.mp4">
+      <track kind="captions" src="film/example.vtt" srclang="en" label="English">
+    </video>
+    <p class="links"><a download href="film/SMITH-worked-example.mp4">MP4 ↓</a><a href="@@GIT@@/film/Worked-example.md">Transcript</a><a href="film/Worked-example-speech.html">Sentence by sentence</a></p>
+    <details><summary>10 chapters</summary>@@EXAMPLE@@</details>
+  </article>
+</section>
+<aside id="full-graph">
+  <div><small>Inside the example</small><h2>Follow one ring</h2>
+    <p>Our Python program turns one edge into a graph with 69,984 vertices and 122,216 edges. The supplied tour encodes the pair 00. Each of the other three tours reveals leaf 1.</p>
+    <p>At <a href="#example-7">06:14 in the example</a>, the camera follows 114 vertices into the ring for bit 68. <a href="film/smith-ring-zoom.mp4">Watch the clip</a> or <a href="explorer/#y">inspect the same ring</a>.</p>
+  </div>
+  <div><small>Graph data</small><h2>Check the answer</h2>
+    <p><a href="explorer/edges.csv" download>All edges with four tour flags</a><br>
+    <a href="explorer/tour-00.txt" download>Supplied tour 00</a> &nbsp; <a href="explorer/tour-01.txt" download>Second tour 01</a></p>
+    <p><a href="@@GIT@@/python">Run the Python construction</a><br>
+    <a href="@@GIT@@/checks">See the comparison tests</a></p>
+  </div>
+</aside>
+<section class="reading">
+  <article><small>Formalization</small><h2>Both directions in Lean 4</h2>
+    <p>The formal proof constructs the graph, proves the correspondence between tours and pairs of leaves, and bounds the running time. The reverse reduction uses path rotations to prove membership in PPA.</p>
+    <p class="links"><a href="@@GIT@@/lean/Completeness.lean">Main theorem</a><a href="@@GIT@@/guide/Guide.md">Guide in Markdown</a><a href="guide/dependencies.jsonl">Definition inventory</a></p>
+  </article>
+  <article><small>Paper and sources</small><h2>The simplified construction</h2>
+    <p>The new proof replaces each edge by a path with five positions. A single block with four inputs implements every operation. A shared read lets a storage ring hide changes to a private bit.</p>
+    <p class="links"><a href="paper/smith.tex">LaTeX</a><a href="paper/references.bib">Bibliography</a><a href="@@GIT@@/checks/citations">Source notes</a></p>
+  </article>
+</section>
+<footer>
+  <p><strong>Earlier edition</strong> &nbsp; The <a href="https://hexagonmath.org/2612.05090v1">original manuscript</a>, <a href="earlier/">three earlier films and explorer</a> and <a href="graph.html">68-million-vertex graph map</a> use the first construction.</p>
+  <p>James Aisenberg · <a href="@@GIT@@">Source @@SHORT@@</a> · Paper and media <a href="LICENSE-CC-BY-4.0">CC BY 4.0</a> · Original code <a href="LICENSE">Apache 2.0</a> · <a href="NOTICE">Notices and exclusions</a></p>
+</footer>
+</main>
+</body>
+</html>

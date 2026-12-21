@@ -1,0 +1,781 @@
+SmithOdd.list_corollary Odd-degree SMITH is PPA-complete with ordinary lists as answers, even on the strict two-hub subclass.|The conjunction gives separate completeness results. Both use ListAnswer, the second by restriction to inputs with two adjacent vertices of equal odd degree above three.
+SmithOdd.SMITH_odd_ppaComplete Odd-degree SMITH is PPA-complete with square-length answer strings.|SearchComplete combines membership and hardness for the same instance encoding and answer relation. The list version follows by changing representations.
+SmithOdd.StrictHubs.ppaComplete Completeness persists when exactly two adjacent vertices have the same odd degree greater than three and every other degree is three.|Input carries this promise as a proof. The relation still accepts square-length answers.
+SmithOdd.TwoHubs.ppaComplete Completeness also holds for the weaker two-hub promise allowing degree three at the distinguished vertices.|The existential in Shape allows both degrees to be three. This distinction matters for the cubic open question.
+SmithOdd.Short.Geometry.main A polynomial-time builder and decoder reduce LEAF to odd-degree SMITH with linear size in the tape parameter and unbounded common hub degree.|Read the conjunction from top to bottom. B and D are the concrete functions for a single network choice. The bounds concern the normalized tape. The last clause covers every valid second tour.
+SmithReduction.leaf_to_odd_smith There is a polynomial-time reduction between problems stated entirely with raw lists, functions and graph predicates.|The functions are chosen before the input. The output satisfies the graph promise and comes with a tour. A second one exists, and any such answer decodes to a solution. This isolates the hardness construction.
+SmithOdd.Short.Geometry.leaf_reduces LEAF reduces to odd-degree SMITH.|SearchReducible bundles the polynomial-time map on instances with the polynomial-time way back on solutions. Here the target uses square-length answers.
+SmithOdd.Rotate.to_circuit_leaf Odd-degree SMITH reduces to circuit LEAF.|This is the membership direction. The path search is first expressed with two neighbor functions, which are then compiled into circuits.
+SmithOdd.another_tour Every promised input admits another Hamiltonian cycle.|The existential returns a vertex list whose unordered edges differ from those of the supplied tour. It gives no time bound for finding the list.
+SmithOdd.Rotate.reduction The path-rotation search reduces SMITH to an implicit graph of maximum degree two.|The intermediate problem still takes a SMITH instance. Width and the two functions describe a LEAF graph specific to that instance.
+SmithOdd.Rotate.answer Every solution of the intermediate search yields a different Hamiltonian cycle.|The first component of the decoded port is the path. The pivot is useful in the proof but absent from the answer.
+SmithOdd.Rotate.parity The number of legal rotations of a rooted Hamiltonian path is odd exactly when the path closes.|Count the neighbors of its last vertex, omitting the predecessor and also the first vertex if adjacent. The odd degree assumption gives the equivalence.
+SmithOdd.Short.otherPathHard Every PPA search relation reduces to finding a different successful tape.|Read SearchHard from left to right. M supplies uniform networks. The relation on output strings is OtherPathTape M. No graph appears in the conclusion.
+SmithOdd.Short.path_exact A free hole succeeds exactly at position 124 with the prescribed omissions and a tape deleted at the public test.|The equivalence determines the hole, rules out the loop, constrains s only through the end, and exhibits u. The two literals true and false give code 10. Existence alone would leave room for extra tapes.
+SmithOdd.Short.Geometry.graph_exact Valid graph states are exactly the encodings of accepted words.|The equality is between interpreted states. Many edge lists can describe the same missing edges.
+SmithOdd.Short.Geometry.marked_equiv The true leaves correspond bijectively to marked Hamiltonian cycles in one copy.|The right side records edge sets. Thus reversing a tour or moving its start does not multiply the count. The left side includes the known leaf.
+SmithOdd.Short.Geometry.doubled_equiv Hamiltonian cycles of the final graph correspond bijectively to ordered pairs of true leaves.|The splice separates the labeled sides. The proof transports the single-copy correspondence on both factors. Noncomputable permits a mathematical inverse here. The efficient decoder is proved separately.
+SmithOdd.Short.Geometry.full_test With the hole in ring zero and its bit fixed, the connectivity test forces the public opening and acceptance of the recovered word, and conversely.|The hypotheses describe a compatible opening and a normalized representation. Negation converts physical ring bits back into tape bits.
+SmithOdd.Short.Geometry.openings Every marker and assignment of bits has an exposed local chain compatible with the bridge wiring.|The Openings certificate lets the diagram proof apply local switch behavior inside the full graph.
+SmithOdd.Short.Geometry.decode_ok Any second tour produced on input a decodes to a LEAF solution for a.|The hypotheses express Hamiltonicity and genuine edge-set difference. No particular starting point or orientation is imposed.
+SmithOdd.Rotate.A_cost The rotation neighbor can be computed in polynomial time.|The input encoding pairs an instance with a proposed port string. This cost includes legality checks.
+SmithOdd.Rotate.B_cost Pairing pivots along a fixed path is polynomial-time computable.|The same encoding is used for both neighbor functions, so the circuit compiler can take them together.
+SmithOdd.SMITH_odd_mem_PPA Odd-degree SMITH belongs to PPA.|Membership applies to a search relation at a specified input encoding. An efficient reduction to LEAF supplies this half of completeness.
+SmithOdd.Short.Geometry.ppaHard Odd-degree SMITH is PPA-hard.|Unfold the named goal to see the universal quantification over problems in PPA. The reduction from LEAF supplies the key instance.
+SmithOdd.Plain.check_iff The executable list-answer checker recognizes precisely the intended relation.|The equivalence connects a proposition containing an existential list to a Boolean computation. Re-encoding rules out noncanonical strings.
+SmithOdd.Plain.bound A valid list answer uses at most as many bits as the encoded input.|The tours permute the same labels. The input already includes the supplied tour, paying for the length of its replacement.
+SmithOdd.Short.Geometry.counts The doubled graph has 2(r + f + 1) distinct vertices and 3r + 4f + 1 edges.|The first count uses the vertex list, the middle clause excludes repetitions, and the last uses the underlying simple graph.
+SmithOdd.Short.Geometry.degrees Both hubs have degree f + 1. They are adjacent and all remaining degrees are three.|The graph predicate records their locations existentially. The formula counts surviving spokes and the new linking edge.
+SmithOdd.Short.Geometry.unbounded The common odd degree exceeds every prescribed bound on a suitable input.|Fix the networks and a threshold first, then choose the instance. This is unboundedness across instances.
+SmithOdd.Rotate.odd_iff A legal port has odd degree precisely when the local pairing fixes it.|Rotation always gives one neighbor. A second distinct neighbor occurs exactly when the pivot has a different partner.
+SmithOdd.Rotate.canonical A rooted Hamiltonian path using the supplied cycle's edges must be the supplied list itself.|Fixing the first two entries breaks cyclic and reversal symmetries. Excluding the origin therefore excludes every representation of the known cycle.
+SmithOdd.Short.Geometry.size_formula Ring and auxiliary counts are explicit functions of the command, tape and read counts.|Each tape cell contributes 34 positions before repeated reads. Each extra read adds eight. The second equality expresses f without subtraction.
+SmithOdd.Short.Geometry.commands_eq The command list has length 39p + 95d + 47 for p tape cells and width d.|This identity measures a compiled program. The input bit length and program length are different quantities.
+SmithOdd.Instance A SMITH input is an odd-degree graph with a specified Hamiltonian cycle.|The subtype pairs the data with proofs of both promises. Its value projection retrieves the graph and list.
+SmithOdd.encSMITH Encode the graph and supplied tour together.|Subtype extensionality says identical data suffice for equality of promised inputs.
+SmithOdd.ListAnswer The answer string is the ordinary encoding of a second tour.|The existential supplies a list. The equality requires this precise representation, down to the last bit.
+SmithOdd.StrictHubs.Input Restrict the input to two adjacent exceptional vertices of common odd degree above three.|The outer subtype adds a proof about an already valid instance. The inner predicate fixes all other degrees.
+SmithOdd.StrictHubs.enc Encode a strict input like an ordinary instance.|The extra promise changes the domain while leaving every bit intact.
+SmithOdd.StrictHubs.plain Accept ordinary list answers on the strict subclass.|The projection forgets the extra promise. The resulting function still awaits a string.
+SmithOdd.SMITH_odd Accept a square-length string if its decoded list is another tour.|The square uses the length of the listed vertices. The condition is on the decoded list, so strings need not be canonical list encodings.
+SmithOdd.StrictHubs.problem Use square-length certificates under the strict promise.|Partial application leaves the answer as the remaining argument.
+SmithOdd.TwoHubs.Restricted Take the subclass satisfying the weaker shape condition.|The instance already ensures odd degrees. The designated pair may also be cubic.
+SmithOdd.TwoHubs.enc Encode a weakly restricted input by its ordinary SMITH encoding.|The value projection erases the shape proof.
+SmithOdd.TwoHubs.Problem Test a square-length answer on the underlying instance.|This restricts the ordinary predicate to the domain with the weak promise.
+SmithOdd.Short.Networks A pair of uniform circuit families performs the two lookups.|The two fields carry correctness and cost certificates via Uniform. The theorem short_program supplies such networks, so the universal binder M has concrete inhabitants.
+SmithOdd.Undirected.Input A source instance gives a width and two proposal circuits.|The nested product is right associated. The graph on all names stays implicit.
+SmithOdd.Short.Geometry.build Normalize the source input, build the marked graph with its known route and double it.|The result type Instance carries the proof that the builder meets the target promise.
+SmithOdd.Short.Geometry.decode Extract a word from the normalized construction and recover an answer to the original input.|Keeping the original input allows the decoder to detect the case where zero was already an answer.
+SmithOdd.Short.Tape.size The tape ends after the two stamped flags and the entire right side.|T here is a tape address. It differs from OddPath.T, which counts positions on the root path.
+SmithOdd.Undirected.normalize Use the given LEAF instance if zero is a leaf and a fixed single-edge instance otherwise.|The dependent conditional packages a proof of the known-leaf property in either branch.
+SmithOdd.AllOdd Every listed vertex has odd degree in the induced simple graph.|The subtype ranges over listed labels. Repeated occurrences represent the same vertex.
+SmithOdd.IsTour A tour visits exactly the listed vertices once, has at least three entries and follows edges cyclically.|Nodup excludes repetitions. Cycle.Chain checks the closing edge too.
+SmithOdd.Short.Geometry.Hubs Some adjacent pair has degree k at both ends, with every other vertex cubic.|Simple adjacency forces distinct endpoints. The theorem using this predicate constrains k separately.
+SmithOdd.Another A second tour must change the unordered edge set.|This excludes rotation and reversal, even when they give unequal Lean lists.
+SmithOdd.tourEdges Collect unordered edges between consecutive labels, including last to first.|Zip with the cyclic shift. Sym2 forgets orientation and toFinset forgets the order of edges.
+SmithReduction.Input A raw LEAF input comprises a bit width and two circuit descriptions.|The right-associated product stores two circuits nominating potential neighbors.
+SmithReduction.Output The raw output contains graph data and the supplied cycle.|The theorem states validity separately since this product carries no promises.
+SmithReduction.PolyTime The function has a machine implementation with polynomial resource bounds.|The embeddings specify what the machine reads and writes. The witnesses give uniform bounds.
+SmithReduction.encodeInput Combine a unary width with encodings of two circuits.|The product mirrors the input type. Unary width charges for the entire vertex name.
+SmithReduction.encodeOutput Encode vertex labels, ordered edge records and the given tour as lists.|The product separates the lists. Graph semantics later forget edge orientation.
+SmithReduction.shape All degrees are odd with an adjacent equal-degree pair and all other degrees three.|This raw shape allows a cubic pair. The stronger bound belongs to the quantitative construction.
+SmithReduction.GraphData Present a graph by vertex and edge lists.|Natural numbers label endpoints. The simple graph interpretation imposes the graph conventions.
+SmithReduction.tour A raw tour enumerates the listed vertices once and follows edges around the cycle.|The length guard eliminates degenerate cycles. The chain is cyclic despite the linear presentation.
+SmithReduction.another A replacement tour must change the unordered edges.|The projections retrieve the graph and supplied tour from the output pair.
+SmithReduction.solves A legal answer has the requested width and is either a nonzero leaf or zero when zero fails to be a leaf.|The Boolean equality makes leaf status agree with being nonzero. This gives totality without an input promise.
+SmithOdd.Rotate.width A port name has one tag bit, a square array for the path and one row for the pivot.|The sum gives the common width for both neighbors.
+SmithOdd.Rotate.A The first neighbor rotates the path at the named pivot.|The anonymous function ignores the instance after the wrapper checks validity.
+SmithOdd.Rotate.B The second neighbor pairs pivots of the same path.|Passing pair to step gives the same behavior on invalid strings.
+SmithOdd.Rotate.read Decode zero specially and split other names into path and pivot.|This total parser is followed by a guard checking the resulting port has that name.
+SmithOdd.Rotate.Path A rooted Hamiltonian path visits every vertex once, starts with the given directed edge and has at least three vertices.|IsChain checks successive pairs only. A separate predicate tests the wraparound edge.
+SmithOdd.Rotate.pivots Pivots are internal neighbors of the last vertex other than its predecessor.|The zero-based lower bound preserves the initial edge. The upper bound ensures a nontrivial reversal.
+SmithOdd.Rotate.closes The path closes if its last vertex is adjacent to its first.|The default value makes indexing total. Legal paths always supply the entry.
+SmithOdd.Undirected.Known The normalized domain consists of instances with zero a leaf.|A subtype pairs an input with a proof. The projection .val forgets the proof. Normalization of other cases takes place earlier.
+SmithOdd.Undirected.encKnown Encode a normalized input by its underlying LEAF code.|The injection proof uses injectivity of encLeaf and extensionality of subtypes. No bits are needed for the proof.
+SmithOdd.Short.OtherPathTape A valid output is a successful tape other than the designated one.|Inequality compares all bits. Canonicity makes a different tape certify a different leaf even when internal gate values are included.
+SmithOdd.Pairing.Schedule.Setting A setting assigns a Boolean to every natural address.|Only a finite window is visible. Theorems fix address zero to false to provide constants.
+SmithOdd.Short.PathOK A free hole succeeds when the path test passes against the supplied passive matching.|Read the let bindings as the span, initial matching and command list. The last argument of pins is calculated directly from v. The predicate does not derive that matching from a tour.
+SmithOdd.OddPath.T The final path index for m commands is 2m + 2.|Both endpoints count. There are T m + 1 path vertices.
+SmithOdd.Pairing.Wire One wire is a pair of natural labels.|The ordered representation lets a command name its first endpoint even when edges are ultimately undirected.
+SmithOdd.Short.Slots.commands Compile the framed visits into concrete pair commands.|Compilation starts at the instance-specific matching because some operations ask for a current mate.
+SmithOdd.OddPath.omitEdge The omitted edges alternate on both sides of j with opposite parity.|Index i names the edge from i to i+1. At j both neighboring edges are kept when j is an interior even gap.
+SmithOdd.Undirected.Name Names are finite bit strings.|The list type does not enforce width. Record and circuit predicates supply length checks.
+SmithOdd.Short.change A change is a left record accepted just before deletion and rejected afterward.|Conjunction and propositional negation specify the direction. This is where the dummy option disappears.
+SmithOdd.Undirected.known Test whether zero has odd degree.|At degree at most two this is precisely the promised leaf condition.
+SmithOdd.Pairing.Net.bits Read k successive bits after offset o.|Mapping v over window preserves address order and excludes the offset.
+SmithOdd.Short.Tape.publicTape The public tape fixes the left side, chooses 10 and clears the rest.|The leading true is x. The next zero is y. The remaining suffix contains the third bit, names and right gates.
+SmithOdd.Hub.Code A code selects a port and lists missing edges.|The ordered records acquire undirected meaning through state.
+SmithOdd.Hub.State.Valid A valid state selects an available port, omits a matching except at its attachment and leaves the core joined.|The conjunction separates local degrees from global connectivity.
+SmithOdd.Hub.Wiring.layout Extract the abstract layout from concrete wiring.|The port and core lists become finite sets.
+SmithOdd.Short.Geometry.wires Obtain physical wiring from the compiled diagram.|The coupled construction supplies compatibility proofs.
+SmithOdd.Hub.state Interpret a code as a port and a symmetric missing-edge relation.|Only the edge records matter to simple adjacency here.
+SmithOdd.Short.Accepted A word is accepted if it is the visible tape of a setting with bit zero false and a passing center of target zero.|The existential setting gives all cells. Reading the specified interval extracts the visible word.
+SmithOdd.Hub.State A state remembers the port and which core edges are absent.|The second field is a predicate. State equality ignores list order.
+SmithOdd.Short.Geometry.place Place a word on the frame with the public end, designated move and induced flags.|The input contains the normalized instance and word. The output is a concrete code.
+SmithOdd.Short.goodLeaf A true leaf has the right width and odd degree.|This includes zero if it is a leaf, whereas a solution must then differ from zero.
+SmithOdd.Short.Layout.markedEdges Represent marked tours by their unordered edge sets.|The existential list witnesses realizability without recording orientation.
+SmithOdd.Short.Geometry.realization Interpret the diagram as a layout.|The argument supplies the compatible links and local openings.
+SmithOdd.Short.Geometry.leafTours Compose the leaf-to-tape and tape-to-cycle bijections.|Equiv.trans identifies the intermediate types in the two steps.
+SmithOdd.Short.Geometry.diagram Build the diagram from links and local openings.|Both certificates refer to the same networks and input.
+SmithOdd.Double.cycles Represent Hamiltonian cycles by realized edge sets.|The subtype forgets the list used as a witness.
+SmithOdd.Short.Geometry.outputGraph Take the graph obtained by splicing the two marked copies.|Project M before doubling to separate the graph from its known route.
+SmithOdd.Double.Input Doubling requires a marked graph, odd degrees and a known tour through the mark.|The dependent fields certify properties of the preceding data.
+SmithOdd.Hub.Family.input Obtain a doubling input from the initial valid state.|The family supplies a witness uniformly for each source input.
+SmithOdd.Short.Geometry.family Extract the family of marked instances from the realization.|Two projections pass through its compiler.
+SmithOdd.Double.markedCycles Keep only cycles containing the marked edge.|Membership is checked on unordered edge sets.
+SmithOdd.Double.Input.M Select the marked graph to splice.|The other fields of Input refer to this graph.
+SmithOdd.Double.Marked.graph Forget the designated endpoints.|The graph retains the marked edge as an ordinary edge.
+SmithOdd.Double.Marked.mark Form the unordered pair of marked endpoints.|Sym2 identifies both orientations.
+SmithOdd.Hub.Layout.Tour Require a Hamiltonian tour to use the marked edge.|The two named fields are the validity and usage proofs.
+SmithOdd.Short.Layout.wires Assign concrete wiring to every normalized input.|The function takes the known-leaf proof with the input.
+SmithOdd.Double.Marked.doubled Label two copies separately, delete the marks and join corresponding endpoints.|The Boolean tags distinguish the sides even when their chosen tours coincide.
+SmithOdd.Double.Input.splice_equiv A doubled cycle splits uniquely into one marked cycle per side.|The proved bijectivity supplies the inverse in this equivalence.
+SmithOdd.Hub.Move Locate a move by ring and slot.|The data alone carry no legality proof.
+SmithOdd.Short.Geometry.Frame.Hole A compatible hole is an available end whose attachment matches the free position.|The label equality relates core numbering to ring coordinates.
+SmithOdd.Short.Geometry.frame Construct the frame for the compiled instance.|The structure fields package its shape and separation facts.
+SmithOdd.Hub.Move.Valid A move is free and uses slot zero or an odd slot.|The disjunction expresses two possible parity cases.
+SmithOdd.Short.Geometry.board Take the board underlying the frame.|The projection hides extra geometric information.
+SmithOdd.Hub.Move.ring Read the selected ring.|The slot field chooses the location within it.
+SmithOdd.Short.Geometry.Frame.Test Every compatible coloring of retained core edges and wires is constant across both parts.|The premise redirects the hole. The conclusion pins all colors to the core reference, expressing connectivity by a cut test.
+SmithOdd.Short.Geometry.blockGraph Combine internal block edges with all bridges.|List concatenation preserves both sources of wires.
+SmithOdd.Hub.State.missing Test whether a given edge is omitted.|The state field is a binary predicate on labels.
+SmithOdd.Short.Geometry.Frame.write Write the chosen port and omitted edges.|The move supplies the edge list, while the chosen end supplies the port.
+SmithOdd.Short.Geometry.publicEnd Fix slot 123 in ring zero as the public opening.|The board converts these coordinates into a label.
+SmithOdd.Short.Geometry.publicMove Fix the corresponding move.|The constructor lists ring first and slot second.
+SmithOdd.Short.Geometry.markers Enumerate the physical marker for each tape cell.|Mapping over a window preserves the order needed for decoding.
+SmithOdd.Short.Geometry.Openings Every marker and flag assignment admits a compatible exposed exterior.|The existential witnesses may depend on the marker and bit.
+SmithOdd.Short.Geometry.bridges Collect the ground wiring and each marker's harness.|FlatMap concatenates the local edge lists.
+SmithOdd.Rotate.encInput Pair the SMITH encoding with the port string.|Both neighbor computations use this product.
+SmithOdd.PPAHardnessGoal Require hardness for the square-length relation.|The abbreviation fixes the class and the input encoding.
+SmithOdd.Plain.check Decode a tour, verify its exact re-encoding and test it.|The first check rejects extra bits the decoder could discard.
+SmithOdd.Short.Geometry.r Count the ring positions.|A base contribution and the sum of lengths account for all rings.
+SmithOdd.Short.Geometry.f Define f by subtracting four per cell from r + 1.|Natural subtraction truncates. The size identity verifies the exact balance.
+SmithOdd.Rotate.Port A port consists of a path and a pivot index.|Legality is checked separately.
+SmithOdd.Rotate.legal A port is legal if the path is rooted and its index is a pivot.|The two projections access the two data components.
+SmithOdd.Rotate.name Give the distinguished port the all-zero name.|Every other port uses the ordinary tagged encoding.
+SmithOdd.Rotate.pair Pair the pivot with its mirror in the list of pivots.|The path remains unchanged.
+SmithOdd.Rotate.G Extract the input graph.|The subtype value is a pair whose first component is the graph.
+SmithOdd.Rotate.Q Extract the given tour.|The second component provides the reference orientation.
+SmithOdd.Short.Geometry.L Count compiled commands.|Length counts repetitions as separate instructions.
+SmithOdd.Short.Geometry.reads List all nonzero slot reads.|Filtering removes the distinguished zero and preserves repeated reads.
+SmithOdd.Short.width A name for an object needs twice the vertex width.|It is the concatenation of two vertex names even when they agree.
+SmithOdd.encRaw Encode the graph and tour as a pair.|The second component is the list encoding of natural numbers.
+SmithOdd.Double.encTour Use the standard encoding of a list of labels.|It is the representation required by ListAnswer.
+SmithOdd.TwoHubs.Shape Require an adjacent pair of equal degree with everyone else cubic.|There is no strict lower bound on the selected degree in this predicate.
+SmithOdd.Short.LeftNet The left network computes leftOut at the prescribed raw input width.|Uniform ties the encoded instance and record to a specific output function.
+SmithOdd.Short.RightNet The right network computes rightOut at its own input width.|Changing the input width and output function gives the second lookup under the same uniformity contract.
+SmithOdd.Double.build Build a promised SMITH instance from a marked input.|The oddness and route proofs justify the output promises.
+SmithOdd.Undirected.recover Return the recovered word if zero is a leaf, and zero otherwise.|The branch depends on the original instance.
+SmithOdd.Short.Geometry.decodeKnown Recover a changed side, decode its state and unpack the original vertex.|The supplied marked path determines which side counts as changed.
+SmithOdd.Short.Tape.T Address T follows the last left gate by two places.|The two added bits carry A and T even if the circuit already exposes those flags.
+SmithOdd.Short.Tape.spanR The right span contains its record and its extension.|k depends on the normalized input, so a single formula handles all circuit sizes.
+SmithOdd.Undirected.edgeInstance Use a single edge on one-bit vertices as the fallback instance.|The closed term checks the known leaf by evaluation.
+SmithReduction.Code Store circuit instructions and output indices.|Each instruction contains an operation and its input indices.
+SmithReduction.unary Encode a natural by that many true bits.|Length recovers the number, proving injectivity.
+SmithReduction.encodeCode Encode both instruction records and output indices.|Nested products and lists preserve the circuit's structure.
+SmithReduction.degree Count distinct neighbors in the induced graph.|The cardinality concerns a set, so duplicate records add nothing.
+SmithReduction.graph Restrict adjacency to the listed vertices.|Induce changes the vertex type to the indicated subtype.
+SmithReduction.simple Turn the recorded pairs into a simple undirected graph.|FromRel symmetrizes and drops loops.
+SmithReduction.edges Collect the cyclic unordered edges of a list.|The shift includes the edge returning to the start.
+SmithReduction.isLeaf Count parity among the distinct mutual proposals.|The inequality is exclusive or. The extra test avoids counting the same proposal twice.
+SmithOdd.Rotate.m Count entries of the graph's vertex list.|This size controls the available certificate space.
+SmithOdd.Rotate.step Apply the neighbor operation to a valid name and leave all other strings fixed.|Both functions use this wrapper, keeping malformed names isolated.
+SmithOdd.Rotate.flip Rotate a path and retain its pivot index.|Repeating the same suffix reversal undoes the move.
+SmithOdd.Rotate.origin Pair the given tour with the middle pivot.|Odd pivot count ensures a unique middle element on that tour.
+SmithOdd.Rotate.last Return the last path label with a default of zero.|The index uses truncated natural subtraction on empty input.
+SmithOdd.Short.PathTape A successful word is the visible part of some successful setting.|Existential witnesses for the hole and the omission data are hidden. Different settings outside the window count as the same word.
+SmithOdd.Short.knownKey The distinguished key represents the all-zero vertex.|The input comes with a proof that this vertex is a leaf.
+SmithOdd.Short.Slots.span The matching space uses 26 contacts per block and four framing labels.|This counts matching labels. Path vertices and ring positions are counted separately.
+SmithOdd.Short.Slots.input The initial program is the assembled matching in the initial modes.|The data assignment is absent here. Only the program and its layout determine this side.
+SmithOdd.Short.Visits.free A free position cannot be a marker for a positive target.|Implication matters. Unmarked positions qualify automatically. The separate path theorem excludes the spurious free positions.
+SmithOdd.Short.Visits.script The schedule starts the choices, writes forward, changes checks and unwinds the reverse computation.|List concatenation fixes execution order. Reversal also inverts each action.
+SmithOdd.OddPath.Success Success requires feasible omissions, a restriction at the return end and connectivity.|The loop flag can be true only at the last position. Physical enforces the connectivity condition independently.
+SmithOdd.Pairing.pin Reduce a natural label to a finite pin.|NeZero ensures the target finite type is inhabited. Correct address bounds prevent unintended wraparound.
+SmithOdd.Short.nonemptySpan The framing labels make the span nonzero.|A local instance supplies the evidence needed by Fin.ofNat without passing it at each call.
+SmithOdd.Pairing.target Read the first endpoint of command i.|A default pair makes the operation total even past the end of the list.
+SmithOdd.Pairing.pins Convert every endpoint to a finite pin.|The same renaming is applied to both ends of every wire.
+SmithOdd.Pairing.stateAt The matching after i commands is the fold over their prefix.|At zero the initial matching remains unchanged. A step updates the current matching before the next step.
+SmithOdd.Short.Slots.data The passive exterior consists of two end connections and all data chunks.|The list includes the closing wrap to zero. Each block receives its four read values from v.
+SmithOdd.Pairing.Schedule.compile Resolve all symbolic operations into commands.|The accumulator contains a matching and a reversed output list. Only the second component is returned, restored to forward order.
+SmithOdd.Short.Slots.framed Expand each addressed action into a framed visit.|flatMap concatenates whole words in temporal order.
+SmithOdd.Short.publicSource Before deletion require a valid left record and an offered choice.|Comparisons to true lift Boolean tests into propositions.
+SmithOdd.Short.publicTarget After deletion require validity and an offer surviving the veto.|The same record is used on both sides of change.
+SmithOdd.Undirected.oddAt Compute degree parity from the two proposals.|The imported predicate confirms reciprocity and avoids counting a repeated neighbor twice.
+SmithOdd.Pairing.Net.window The window comprises o+1 through o+k.|The second parameter of range' is a length.
+SmithOdd.Short.Tape.leftTape Form the left tape from a record, its unique gate extension and two flags.|The list order agrees with the address arithmetic for A and T.
+SmithOdd.Short.Tape.tailR The portion after x and y holds one indicator, three fields and right gates.|The three fields have the doubled name width.
+SmithOdd.Hub.Layout A layout gives the marked graph, core, ports and connections needed for state validity.|Finite sets describe vertices. Maps specify the pairing and attachments.
+SmithOdd.Hub.Layout.ports Collect the available ports.|Membership here is the first requirement on a valid state.
+SmithOdd.Hub.State.port Read which port the state uses.|This natural number refers to a graph label.
+SmithOdd.Hub.Layout.MatchingExcept Missing edges form a matching of the core leaving exactly z uncovered.|Symmetry handles orientation. Unique existence gives every other vertex exactly one missing neighbor.
+SmithOdd.Hub.Layout.attach Map each port to its attachment in the core.|The selected attachment is the exceptional vertex of the missing matching.
+SmithOdd.Hub.Layout.CoreJoined Every Boolean coloring respecting the remaining connections is constant on the core.|A disconnection would give a nonconstant coloring by component.
+SmithOdd.Hub.Wiring Store the core graph, hub, marked neighbor, ports and their wiring invariants.|The structure bundles data and proofs needed to expand a simple graph.
+SmithOdd.Hub.Wiring.marked Mark the edge from the hub to the start vertex.|The constructor checks that both endpoints and their edge exist.
+SmithOdd.Hub.Wiring.G Extract the core before the hub and ports are added.|The wiring proof later controls the expanded graph.
+SmithOdd.Hub.Wiring.P Enumerate ports in the wiring.|The list supports direct traversal and filtering.
+SmithOdd.Hub.Wiring.mate Read a port's paired neighbor.|The pairing links port vertices in the expanded graph.
+SmithOdd.Hub.Wiring.attach Read where a port attaches.|This function lands in the core on legal ports.
+SmithOdd.Hub.Wiring.hub_neighbors Hub neighbors are precisely the start vertex and the port set.|The finite-set equality supports counting distinct neighbors.
+SmithOdd.Short.Geometry.Frame.PairedEnds.wiring Convert paired ends into concrete wiring.|Expansion uses the certified cover after projection.
+SmithOdd.Short.Geometry.coupled Couple the skeleton and bridges into paired ends.|The construction provides a cover and proves cleanliness using the supplied state.
+SmithOdd.Short.Steps.Center A center bundles target, guard, selector and direction.|This record describes a logical transition before translating it to a visit.
+SmithOdd.Short.Steps.run Enumerate candidate centers in the compiled walk.|Concatenation records forward steps and the reversed steps that undo work.
+SmithOdd.Short.Steps.Center.target Project the address assigned to the center.|Zero indicates the public test. Positive targets are private.
+SmithOdd.Short.Steps.passes A center passes when its guard is ready and its main block produces the designated observation.|The conjunction distinguishes surrounding conditions from the local read.
+SmithOdd.Short.Geometry.flags Set flag zero to true and negate the word bit indexed by each marker.|The index lookup converts a physical label back into cell order.
+SmithOdd.Short.Layout A layout relates normalized inputs, codes and visible words.|Its fields describe the maps and the evidence needed to classify states.
+SmithOdd.Short.Geometry.layout Build that layout from a family of diagrams.|Each diagram supplies wiring and classification at one input.
+SmithOdd.Short.Geometry.Diagram A diagram certifies both possible locations of the hole.|Passive handles ring zero through a path test. Active supplies a lift for a child ring, which lets a local obstruction rule it out.
+SmithOdd.Short.Geometry.leafTapes Identify true leaves with accepted tape words.|The two implications along the path and transport correspondences build the forward witness.
+SmithOdd.Short.Layout.bijection Identify accepted words with marked cycle edge sets.|The forward map traverses the selected graph. The inverse reads phases from a representative tour.
+SmithOdd.Short.Geometry.assemble Assemble a diagram from bridge links and local openings.|The record assigns the passive and active arguments to their respective fields.
+SmithOdd.Short.Geometry.links The chosen bridges satisfy the required link conditions.|This theorem discharges the wiring hypothesis for assembly.
+SmithOdd.Double.Marked Mark one actual edge of a graph by its two endpoints.|The proofs constrain the endpoints and certify adjacency.
+SmithOdd.Double.Marked.Route A route lists a Hamiltonian tour from u to v with the mark used at closure.|The internal chain explicitly excludes the mark on all ordinary steps.
+SmithOdd.Hub.Family Supply a wiring and a valid initial code for every parameter.|The last field refers to the first two, tying the witness to this wiring.
+SmithOdd.Hub.Wiring.input Turn a valid code into a marked graph with a known route.|The order algorithm supplies the list. Its correctness proof certifies the route.
+SmithOdd.Hub.Family.wires Choose wiring at a parameter value.|The domain is abstract so several constructions can use the same interface.
+SmithOdd.Hub.Family.initial Choose the supplied code at each input.|Validity is a separate field.
+SmithOdd.Hub.Family.valid Certify that each supplied code gives a valid state.|The state and layout come from the same parameter.
+SmithOdd.Short.Realization.family Generate the initial code from the known key.|Exact classification proves its validity from the starting witness.
+SmithOdd.Short.Layout.compiler Turn a tape layout into an encoder and reader of source keys.|The reader takes the relevant prefix of the recovered phases.
+SmithOdd.Double.Marked.u Select the start endpoint of the mark.|Route uses it as the head of the list.
+SmithOdd.Double.Marked.v Select the end endpoint of the mark.|Route uses it as the last label.
+SmithOdd.Hub.Layout.M Read the marked graph underlying the layout.|This is the graph in the marked-tour predicate.
+SmithOdd.Hub.Uses Test whether a tour uses a given edge.|Unordered membership treats both directions alike.
+SmithOdd.Double.tag Encode a side and a vertex as one label.|Parity records the side, while division by two recovers the label.
+SmithOdd.Double.Marked.inside Retain and retag the edges other than the mark on one side.|Filtering precedes relabeling both endpoints.
+SmithOdd.Double.Input.split Split a doubled cycle into its two side cycles.|The Boolean order fixes which member of the pair comes first.
+SmithOdd.Double.Input.split_bijective Splitting is a bijection.|Injectivity gives uniqueness and surjectivity ensures every ordered pair occurs.
+SmithOdd.Short.Geometry.Frame A frame specifies the ring shape with room for the required openings.|The parent end is clear and each child has at least 34 positions.
+SmithOdd.Short.Geometry.Frame.ends Enumerate ends available for wiring.|The specially treated labels precede the free positions with chord tips removed.
+SmithOdd.Hub.Move.Free A move must lie in range and avoid reserved attachments.|Slot zero is confined to the parent. Child labels occupy special slots there.
+SmithOdd.Short.Geometry.Frame.B Take the board determined by the frame shape.|The projection adds the shape's canonical numbering.
+SmithOdd.Hub.Move.label Translate a move into a vertex label.|Slot zero has the special label zero.
+SmithOdd.Short.Geometry.Frame.atCore Attach end one at the final vertex and every other end at its own label.|This exceptional case accommodates the opened parent ring.
+SmithOdd.Short.Geometry.shape Construct a shape with one child per marker.|The remaining fields certify the required arithmetic and disjointness.
+SmithOdd.Hub.Board A board lays out rings and assigns positions to coordinates.|The structure stores lengths, numbering and their consistency conditions.
+SmithOdd.Hub.Move.slot Read the position within the chosen ring.|Together with the ring index this locates the move.
+SmithOdd.Pairing.Wiring Concrete wiring is a list of pairs of labels.|Matching conditions are proved separately. List representation retains repeated connections.
+SmithOdd.Network.Color A two-coloring assigns a Boolean to each site.|The site type is generic. This provides a connectivity test without graph traversal.
+SmithOdd.Short.Geometry.Frame.kept A permissible coloring agrees along every retained core edge.|The implication excludes edges in the missing matching.
+SmithOdd.Network.Respects An admissible coloring agrees across each wire.|The universal quantifier checks both endpoints of every occurrence.
+SmithOdd.Short.Geometry.Frame.redirect Redirect the chosen end to zero.|Other ends keep their usual core attachments.
+SmithOdd.Pairing.Within All labels in a list have color c.|The universal statement is vacuous for an empty list.
+SmithOdd.Short.Geometry.Frame.core Open the parent ring and insert the child chords.|The vertex list stays fixed while the closing edge is filtered out.
+SmithOdd.Network.ends List both ends of every wire.|FlatMap retains multiplicity for disjointness checks.
+SmithOdd.Network.Wires Abstract wires are pairs of sites, stored with multiplicities.|The polymorphic site type supports both finite pins and the larger space containing path legs.
+SmithOdd.Short.Geometry.skeleton Join the parent loom to all child pieces.|Mapping over markers creates the local copies.
+SmithOdd.Short.Geometry.Frame.port Assign an odd port label to each end.|The offset separates these labels from the hub.
+SmithOdd.Hub.Move.write Write the missing edges corresponding to a move and flags.|The board receives the chosen label and ring marks.
+SmithOdd.Hub.Board.pos Assign a positive even label to a board coordinate.|The successor leaves zero available for the special vertex.
+SmithOdd.Short.Geometry.mark Assign an odd marker to a cell position.|Doubling and adding one makes the reserved parity explicit.
+SmithOdd.Short.Geometry.Exposure Local colorings of the exposed window extend to the surrounding program and remaining rings.|The final implication reflects constancy back to the window. A nonconstant local witness therefore gives a global obstruction.
+SmithOdd.Hub.SmallChain.exterior Select the exterior window from three Boolean parameters.|This field packages the finitely many local environments.
+SmithOdd.Short.Geometry.chain Choose the child chain for a marker.|The number of extra reads determines its length.
+SmithOdd.Short.Geometry.ground Wire the spacers and fixed data on channel zero.|Rename moves this local description to physical labels.
+SmithOdd.Short.Geometry.harness Join the lead, ties and extensions of one cell.|Cons adds one wire before the other lists.
+SmithOdd.Short.Geometry.ids List tape cell indices in order.|A window of the tape length starts at zero.
+SmithOdd.Plain.D Use the decoder for a list of natural numbers.|The two constructors specify container and element type.
+SmithOdd.Plain.test Check a proposed replacement tour by Boolean tests.|The checks cover enumeration, length, adjacency and edge difference.
+SmithOdd.Short.Geometry.R Reserve two parent positions per command plus two.|This gives the size of ring zero.
+SmithOdd.Short.Geometry.n Give each child 34 positions plus eight per extra read.|The argument identifies a tape cell.
+SmithOdd.Rotate.raw Encode a non-special port by a tag, a path certificate and a padded unary pivot.|The leading true bit separates every such name from zero.
+SmithOdd.Rotate.mate Return the element in the reflected list position.|If the rank is j, its partner has rank length minus one minus j.
+SmithOdd.Short.Geometry.slots Collect the first coordinates of block inputs.|Repeated entries retain the multiplicity of reads.
+SmithOdd.Pairing.Net.Uniform A uniform network has efficient size, description and extension algorithms plus exact semantics.|Read the first three fields as data and the remaining four as obligations. Realizes checks every permitted offset.
+SmithOdd.Short.leftSize A left record uses one color and two name fields.|The width in this formula is twice the vertex width.
+SmithOdd.Short.leftOut The left outputs are validity, flags A, T and D, then three possible dart names.|The three calls correspond in order to 00, 10 and 01. The validity bit protects the meaning of the other outputs.
+SmithOdd.Short.rightSize A right record uses three indicators and three names.|The first two bits specify a color. The third is fixed by them.
+SmithOdd.Short.rightOut The right outputs give validity and two recoverable left names.|False selects the tail. True selects the ordered edge.
+SmithOdd.Double.Marked.output Package the doubled graph and spliced tour as a valid instance.|The proofs certify odd degrees and the supplied tour.
+SmithOdd.Double.Input.p Take the given marked route's vertex list.|This field supplies the data for splicing.
+SmithOdd.Double.Input.odd Certify that the graph before doubling is odd throughout.|The predicate applies to the underlying graph.
+SmithOdd.Double.Input.route Certify that the list crosses the mark at closure.|The proof refers to the stored graph and list.
+SmithOdd.Double.Marked.recover Project the side selected by comparison with the given route.|The chosen side provides a changed marked cycle on valid answers.
+SmithOdd.Short.unpack Read an original vertex from the key.|Drop its leading bit and retain the input width when enough bits are present.
+SmithOdd.Short.Realization.read Read a name from a state code.|The accompanying known instance specifies the wiring.
+SmithOdd.Hub.Wiring.decode Decode the chosen port and missing core edges from a tour.|Filtering detects the hub neighbor and absent core edges.
+SmithOdd.Short.Tape.stop The last left gate lies after the raw record and its extension.|The offset starts at zero, so the final occupied address equals the length.
+SmithOdd.Pairing.Net.Uniform.k The gate count is a function of the instance.|This projection belongs to Uniform. Its polynomial bound is expressed with unary output.
+SmithOdd.Short.Networks.right Project the right lookup family.|This is a field of Networks. It is specialized to right records.
+SmithReduction.encodeOp Encode an operation by its unary tag.|The finite injectivity check separates different operations.
+SmithReduction.adjacent Connect distinct names if each proposes the other.|Both disjunctions are required, ruling out unilateral proposals.
+SmithReduction.left Compute the first proposed neighbor.|The width and first circuit specify the proposal.
+SmithReduction.right Compute the second proposed neighbor.|The second circuit receives the same word and width.
+SmithOdd.Rotate.guard Accept a port string only if legal and equal to its re-encoding.|The round trip also rules out an ordinary name for the reserved origin.
+SmithOdd.Rotate.turn Reverse the suffix strictly after the pivot.|Take retains the pivot. The old endpoint becomes its next vertex.
+SmithOdd.Rotate.center Select the entry at half the list length, rounded down.|For an odd list this is exactly the fixed point of reflection.
+SmithOdd.Short.key The key encodes a vertex as a left record.|This combines the canonical vertex representation with its masked serialization.
+SmithOdd.Short.Slots.Node A node pairs a persistent identifier with a selector.|An identifier need not equal the physical index.
+SmithOdd.Short.Slots.table Physical order starts with Y and then X.|The first two keys are 4 and 0. Visit order still begins at X. This placement makes the shared read available.
+SmithOdd.Short.Slots.build Assemble the two outer program pairs and the stored local pieces.|The outer pairs differ from the end pairs on the data side. Together these connect the chain.
+SmithOdd.Short.Slots.modes Initial modes come from the initial cell list.|This converts an explicit finite list to a lookup by key.
+SmithOdd.Short.Visits.Action An action either traverses a route or crosses a center.|The Boolean in route says whether to enter. The center Boolean gives direction and the natural records its target.
+SmithOdd.Short.Visits.target Find the target of a command in the concatenated action words.|Subtract the length of a whole visit when skipping it. Within it, consult marker.
+SmithOdd.Short.Visits.front Visit X, hand off to Y, then run the public veto.|X becomes idle before Y turns. The intermediate routes keep the same relevant constraints.
+SmithOdd.Short.Visits.writesV Each write enters a writer, retires a blank test and fires the center.|The gate target is the address of the bit being written.
+SmithOdd.Short.Tape.F The forward list builds the right record then computes its lookup gates.|Concatenation is in dependency order.
+SmithOdd.Short.Visits.middle Switch descriptions by adding checks before releasing old ones.|The two descriptions agree on genuine incidences. The order protects all intermediate states.
+SmithOdd.Short.Visits.reverse Reverse a schedule and invert each action.|Reversing the list alone would leave entry and exit pointing the wrong way.
+SmithOdd.Short.Visits.fire A center record supplies a selector, target and direction.|Guards justify the surrounding calculation and are not part of the emitted action.
+SmithOdd.Short.Steps.cc The closing choice targets the left color at address one.|The guard fixes right gates and blanks the reverse targets. The script traverses this choice in reverse.
+SmithOdd.Short.Tape.G The backward list reconstructs the left record and its gates.|This is the forward description of the list that will later be undone.
+SmithOdd.OddPath.FitsPath Every vertex except j is incident to exactly one skipped path edge.|The boundary terms remove fictitious edges outside the path. At j the required sum is zero.
+SmithOdd.OddPath.Physical Connectivity means every compatible two-coloring is constant.|The quantified c colors the wire network and q colors path positions. A detached circuit could take a different color.
+SmithOdd.Tape.rename Relabel both endpoints of every edge.|Mapping preserves the number and order of edges.
+SmithOdd.Pairing.step A pivot exchanges the connections at zero and the requested label.|The two new pairs use the old mate of zero. removeAt deletes the displaced pairs.
+SmithOdd.Short.Slots.chunk Embed one local data matching into its assigned interval.|The far convention sends local zero to the far end of this interval.
+SmithOdd.Short.Steps.Sel A selector consists of four signed literals.|The tuple is ordered a, t, x, y. Physical read order is t, x, a, y.
+SmithOdd.Pairing.Schedule.Script A symbolic script is a finite list of operations.|Commands become concrete only after resolving any mate references.
+SmithOdd.Pairing.Schedule.Op Each operation gives two reference flags and a pair of labels.|Each flag independently chooses a label or its current mate.
+SmithOdd.Pairing.Schedule.push One compiler step resolves, executes and saves a command.|The same current matching is used to resolve both endpoints before updating it.
+SmithOdd.Short.Visits.emit Translate and frame the local word in its 26-contact interval.|The offset p comes from the block address. The other endpoint is p+26.
+SmithOdd.Short.Slots.indexed Convert persistent job keys to physical offsets.|The action is retained as the second component.
+SmithOdd.Short.checkL Validate the left object and require exact canonical spelling.|Re-encoding catches illegal unused bits as well as length discrepancies.
+SmithOdd.Short.before Test whether the chosen two-bit color is among the offers.|The selector uses the two local dart colors rather than enumerating neighbors globally.
+SmithOdd.Short.getL Decode a left record by selecting a field with the color bit.|After dropping the header, select one name of double width and split it in half.
+SmithOdd.Short.after Remove the leaf choice whose x bit is set.|Given an allowed code, x being true means precisely color one. Real leaf darts never have that color.
+SmithOdd.Undirected.fstN Evaluate the first neighbor proposal at the requested width.|The paired input supplies the instance and the current name.
+SmithOdd.Undirected.sndN Evaluate the second proposal in exactly the same format.|The two projections select different circuits from the source triple.
+SmithOdd.Pairing.Net.Uniform.extend The extension algorithm computes all intermediate gate values.|The fixed input is followed by the raw bit string. Realizes determines the extension uniquely at the correct width.
+SmithOdd.Short.Networks.left Project the left lookup family.|This field is used to construct the prefix of each public tape.
+SmithOdd.Short.flagA Flag A reports whether color one is offered.|The disjunction checks both possible slots. At a leaf it sees the artificial option.
+SmithOdd.Short.flagT Flag T reports whether color two is offered.|The same two slots are compared with a different value in Fin 3.
+SmithOdd.Hub.neighborhood Form the finite set of listed neighbors.|Converting to a set prevents double counting.
+SmithOdd.Hub.Layout.core Extract the set of core vertices.|This domain bounds the connectivity and matching quantifiers.
+SmithOdd.Hub.Layout.CoreRespects Require a color to be constant along surviving core connections.|The clauses cover ordinary edges and connections through ports.
+SmithOdd.Hub.Wiring.expanded Expand the core by the hub, its marked edge and ports.|The constructed lists record all new incidences.
+SmithOdd.Hub.Wiring.h Read the hub label.|It is the common endpoint of the spokes.
+SmithOdd.Hub.Wiring.s Read the start vertex.|The edge from the hub to this vertex is marked.
+SmithOdd.Short.Geometry.Frame.PairedEnds A paired frame supplies wire lists, coverage and cleanliness.|These conditions justify turning pairings into a graph.
+SmithOdd.Short.Geometry.Frame.expand Realize a pairing by physical hub wiring.|Each end becomes a port. Partner and attachment determine its two non-hub neighbors. The proof fields certify the required graph invariants.
+SmithOdd.Short.Geometry.Frame.PairedEnds.pairs Compress alternating paths to pairs of exposed ends.|The two lists play different roles in compression.
+SmithOdd.Short.Geometry.assembled The skeleton and bridges have precisely the required boundary.|The layout theorem counts endpoint occurrences by a permutation.
+SmithOdd.Short.Steps.Guard A guard is a list of armed constraints.|Semantically the constraints must hold simultaneously.
+SmithOdd.Short.Steps.cx The first private center targets x.|It uses the source guard and the X block in the forward direction.
+SmithOdd.Short.Steps.cy The second private center targets y.|Its guard is the same source guard as for X.
+SmithOdd.Short.Steps.cv The public center has target zero.|The guard adds the new Y test to the source constraints. Zero is reserved and names no stored ring.
+SmithOdd.Short.Steps.writes Produce write centers for a list of gates.|Recursion processes the list under the accumulated condition.
+SmithOdd.Short.Steps.away Form the outward guard from control tests and left-side main blocks.|Each pair specifies a test and required truth value.
+SmithOdd.Short.Steps.undo Undo operations in reverse order.|Reverse changes order and map flips each center.
+SmithOdd.Short.Steps.back Form the return guard.|The finish test precedes the right-side main tests.
+SmithOdd.Short.Steps.ready Require every signed guard condition to hold.|Universal membership makes the empty guard succeed.
+SmithOdd.Short.Steps.Center.guard Read the surrounding conditions of a center.|Its main test is stored separately.
+SmithOdd.Short.Steps.seen Judge a block from four input reads and the prescribed observation.|Nested projections unpack the arguments.
+SmithOdd.Short.Steps.Center.main Project the selector that actually changes.|This field separates the active block from the surrounding guard.
+SmithOdd.Fast.thirdRow Specify the observation used at the third row.|The step formula acts on the indicated ordered pair.
+SmithOdd.Short.Geometry.Diagram.paired Extract paired ends from a diagram.|The supplied placement provides the cleanliness proof.
+SmithOdd.Short.Geometry.phases Decode the visible phases of a code.|Omit the parent and negate the remaining bits to recover tape convention.
+SmithOdd.Pairing.Layout Skeleton ends are distinct and consist of bridge ends and exposed ends.|Permutation equality counts occurrences, strengthening set equality.
+SmithOdd.Short.Geometry.runPath Interpret a frame opening as the corresponding path test.|The call translates flags, the hole and the omitted edge into path parameters.
+SmithOdd.Short.Geometry.Frame.Matching Require the omitted edges to match all but the selected attachment.|This isolates the degree requirement before checking connectivity.
+SmithOdd.Short.Geometry.Lift Compatible local and exterior colorings lift to a global coloring.|If the global coloring is constant, both inputs must have been constant. This implication lets local disconnection survive assembly.
+SmithOdd.Hub.SmallChain.ring Read the chorded ring belonging to a chain.|The ring carries the local wiring used by the obstruction.
+SmithOdd.Short.Geometry.activeW Compute the wires surviving in an active ring.|The board reads the code at the chosen slot with the chord information.
+SmithOdd.Short.Transport.tape Encode a leaf as a public tape via its key.|The known instance fixes the compiler.
+SmithOdd.Short.Transport.vertexOf Recover a vertex from the left prefix of a tape.|Unpack strips the extra key information.
+SmithOdd.Short.Layout.tour Traverse the state obtained by placing a word.|Order turns a selected graph into a vertex list.
+SmithOdd.Short.Layout.readTour Read the visible word of a tour.|First decode the wiring, then extract phases.
+SmithOdd.Short.Geometry.Links Links specify the boundary and behavior of bridges.|The read and write clauses transfer colorings. Uniformity rules out a separate component hidden among the pins.
+SmithOdd.Short.Geometry.passive_test For a parent hole the physical connectivity test agrees with the path computation.|Links and the normalized flag let one replace the other rings by their signals.
+SmithOdd.Hub.Wiring.order Traverse the selected graph starting with the marked edge.|The hub and start determine the orientation.
+SmithOdd.Hub.Wiring.odd Every vertex of the expanded wiring has odd degree.|The wiring invariants imply the SMITH degree promise.
+SmithOdd.Short.Realization A realization turns names into graph codes and reads names back.|The record ties these operations to the validity predicate.
+SmithOdd.Short.Realization.wires Read the concrete wiring of a realization.|It varies with the normalized instance.
+SmithOdd.Short.Realization.emit Encode a name as a graph code.|The compiler chooses the code for the specified input.
+SmithOdd.Short.Layout.place Place a tape word on the graph.|The result is a port with an omitted-edge list.
+SmithOdd.Short.Layout.phases Read the word stored by a code.|The normalized input determines how to decode phases.
+SmithOdd.Double.Marked.unmarked Keep an edge if it differs from the mark.|Unordered comparison catches both orientations.
+SmithOdd.Double.Input.sideCycle Project a doubled cycle onto one side and restore the mark in its cyclic order.|A representative tour witnesses the projected edge set.
+SmithOdd.Hub.Shape Describe the ring dimensions before assigning labels.|Proof fields constrain attachment parity and sizes.
+SmithOdd.Hub.Shape.children Enumerate child ring indices.|These indices double as locations on the parent.
+SmithOdd.Hub.Shape.size Read the size of any ring.|Only the values on actual rings are constrained.
+SmithOdd.Short.Geometry.Frame.first Locate the first position on the parent.|Both coordinates are zero.
+SmithOdd.Short.Geometry.Frame.tipList List each child's two chord tips.|Slots 11 and 17 are reserved and excluded from ordinary ends.
+SmithOdd.Hub.Board.free Enumerate positions available for a hole.|The exceptional zero precedes the filtered board positions.
+SmithOdd.Hub.Board.rings List the parent followed by its children.|Zero is the parent index.
+SmithOdd.Hub.Board.size Recover a ring's size from a board.|The function takes a ring index.
+SmithOdd.Hub.Board.children Read the child labels on a board.|Their order also controls phase decoding.
+SmithOdd.Hub.Shape.board Number the shape's coordinates in list order.|Index lookup supplies a location for each slot.
+SmithOdd.Short.Geometry.Frame.S Take the shape stored in a frame.|The other fields add geometric constraints.
+SmithOdd.Short.Geometry.Frame.last Locate the last parent position.|The end slot is converted to a physical label.
+SmithOdd.Short.Geometry.extent Use the parent length at zero and the proper child length elsewhere.|The child index converts a marker to a tape cell.
+SmithOdd.Short.Geometry.markers_nd Markers occur without repetition.|This permits unambiguous indexing by physical label.
+SmithOdd.Hub.Board.core Make the core from board edges and ring links.|The label zero is listed alongside the ordinary positions.
+SmithOdd.Short.Geometry.Frame.chords Give each child a chord.|Map produces one extra edge per child.
+SmithOdd.Short.Geometry.loom Place the command word on the parent ring.|Its endpoints depend on the first input and frame geometry.
+SmithOdd.Short.Geometry.piece Insert the body wiring of one local ring.|Renaming places its coordinates in the shared graph.
+SmithOdd.Hub.Board.write Write a code by collecting marked position edges and ring links.|Filtering turns the local decisions into an explicit list.
+SmithOdd.Hub.Move.marks Translate the move and phases to edge marks.|The two functions decide position edges and links separately.
+SmithOdd.Hub.Board.loc Read the location assigned to ring and slot.|This number precedes conversion to an even label.
+SmithOdd.Short.Geometry.index Find the command row labeled by a tape cell.|Adding one to the cell index reserves tag zero for ordinary rows.
+SmithOdd.Hub.Window Model the rest of a ring by a finite window of pins with allowed colorings.|A function locates each terminal. A predicate specifies admissibility.
+SmithOdd.Hub.Window.allows Decide mathematically which window colorings are admissible.|This is a proposition, so it carries no algorithmic requirement.
+SmithOdd.Short.Geometry.Palette Assign each ring its own coloring of the pins.|Two arguments select a ring and a pin.
+SmithOdd.Short.Geometry.program Impose the fixed command constraints on data and parent colors.|The target and successive states come from the same command list.
+SmithOdd.Short.Geometry.Punctured Allow one puncture at an odd parent position.|The neighboring even positions agree and Rest enforces the untouched pairs.
+SmithOdd.Short.Geometry.Bridges Require every coloring implementing the given data to respect the bridges.|Access translates between physical labels and local color functions.
+SmithOdd.Short.Geometry.signals Combine the basic chord response with all further read signals.|The same inverted flag supplies the whole chain.
+SmithOdd.Short.Geometry.feed Use the parent value at pin zero and the palette elsewhere.|The conditional specifies the distinguished contact.
+SmithOdd.Hub.Window.port Map a local pin into the exterior window.|The readiness proof bounds these indices.
+SmithOdd.Hub.positive List strictly positive indices less than n.|Tail removes zero when present.
+SmithOdd.Hub.ChordRing.r Read the terminal count of a chorded ring.|Those terminals occupy its initial range of labels.
+SmithOdd.Hub.Window.width Read the number of exterior positions.|Window colorings are inspected only on this range.
+SmithOdd.Hub.SmallChain Package a ring with its passive response and active obstruction.|The response handles intact storage while the exterior windows certify cuts.
+SmithOdd.Hub.CompactChain.build Start with the compact ring and add one cell per extra read.|Structural recursion builds the full chain.
+SmithOdd.Short.Geometry.extra Count occurrences beyond the first.|Subtraction on naturals gives zero when there are no extra reads.
+SmithOdd.Short.Geometry.child Recover the tape cell from a marker.|The marker list is indexed from zero and cells here start at one.
+SmithOdd.Short.Geometry.dataSide Route data pins through the distinguished shared marker.|Partial application fixes which marker supplies borrowed pins.
+SmithOdd.Short.Geometry.spacers Add the two boundary spacers and one per block key.|These pairs fill the specified unused positions.
+SmithOdd.Short.Geometry.Read A read records an offset and a literal.|The literal supplies its cell and polarity.
+SmithOdd.Short.Geometry.fixedData Emit a constant signal at the given offset.|The literal's Boolean component determines the signal.
+SmithOdd.Short.Geometry.channel Group reads using a given cell.|Selection keeps the original order.
+SmithOdd.Short.Geometry.lead Connect the parent marker to terminal one of the child.|The two coordinate systems meet in this lead wire.
+SmithOdd.Short.Geometry.ties Install the primary connections for one tape cell.|The tie construction distinguishes the shared cell and supplies the fixed control bit.
+SmithOdd.Short.Geometry.extensions Install connections for all additional reads.|The cable list depends on the other uses of this same cell.
+SmithOdd.certificate Represent a tour by a square array of bits in unary blocks.|Each row encodes the position of a label in the original vertex list. Rows beyond the tour do not affect decoding.
+SmithOdd.Pairing.Block.Lit A literal contains an address and a sign.|The sign is true precisely for a complemented read.
+SmithOdd.Short.Steps.inputs Arrange four literals in physical read order.|The permutation puts the second and third arguments before the first and fourth.
+SmithOdd.Short.Visits.blocks The selector list has the same order as the node table.|Dropping the identifiers exposes the sequence used for lookup and data assembly.
+SmithOdd.Pairing.Net.Data A network description contains gates followed by output literals.|Outputs can refer directly to inputs, constants or computed gates.
+SmithOdd.Pairing.Net.encData Encode a network by encoding both lists.|The product construction keeps the two components recoverable.
+SmithOdd.Pairing.Net.Realizes The extension is exactly the gate assignment and gives the specified outputs.|Length and addresses come first, followed by order and bounds. The iff in exact gives uniqueness. The final clause checks what is read at the ports.
+SmithOdd.Short.flagD D indicates a leaf on the left.|The record must be checked separately before relying on this bit.
+SmithOdd.Short.outL Compute the candidate dart name for a selected code.|readL chooses an object. Concatenation followed by fit gives the promised field width.
+SmithOdd.Short.checkR Validate a dart and require its canonical record with the actual color.|This rejects incorrect colors and stray nonzero fields together.
+SmithOdd.Short.outR Compute the requested left name from a dart.|The second projection discards the already known left color.
+SmithOdd.Double.splice Traverse the supplied path on one side and its reverse on the other.|Concatenating the tagged lists places the new cross edges at the join and closure.
+SmithOdd.Double.Marked.project Project a list onto one side and remove its tags.|Filtering preserves the relative order of retained vertices.
+SmithOdd.Double.Marked.select Choose the second side exactly when the first recovers the given cycle.|Comparing unordered edge sets makes this independent of orientation.
+SmithOdd.Hub.tourGraph Form a graph with the cyclic pairs of a list as edge records.|Only adjacency is needed, so the stored vertex list may be empty.
+SmithReduction.tag Give each gate operation a distinct numeric tag.|Pattern matching covers both constants and the logical operations.
+SmithReduction.proposal Evaluate a circuit and adjust its proposed word to the input width.|A fold computes values. Output indices select bits with a false default.
+SmithOdd.Rotate.test Check legality of a proposed port by executable tests.|The conjunction tests the path and its pivot before using them as a neighbor.
+SmithOdd.Short.formL A left record has one header and two complementary masked fields.|Only the field indexed by the header can carry the name.
+SmithOdd.Short.vertex Encode vertex u by the left color zero and the pair (u,u).|The repeated word gives vertices the same field width as edges.
+SmithOdd.Short.Steps.chooseY The Y block takes A, T, x and y.|All signs are positive. Its center switches from the shared predicate to the two-option test.
+SmithOdd.Short.Steps.beginX X uses zero, A, y and x.|This makes its new test coincide with the old test of Y. Its first physical read carries A.
+SmithOdd.Short.Steps.check The left check tests the validity output.|These constant arguments make the new state equal to the final input.
+SmithOdd.Short.Steps.finishC C ends with a choice of the left color.|The validity bit comes from the right network and the fourth literal targets address one.
+SmithOdd.Short.Steps.veto V vetoes the dummy option on leaves.|The third argument is complemented x. The selector change consequently depends on D times x.
+SmithOdd.Pairing.Net.Gate A gate specifies a destination and two signed inputs.|The semantic operation is always conjunction. Signs allow negations.
+SmithOdd.Short.Slots.writer A writer node stores the gate test at its stable key.|The first projection of a gate supplies its target address.
+SmithOdd.Short.Slots.blanker A blanker is the zero test for that same address.|It has a separate key so both constraints can be present during a handoff.
+SmithOdd.Short.Slots.Modes A mode assigns idle, old or new to each key.|Option Bool has exactly the three states required.
+SmithOdd.Short.Slots.pool Concatenate one contribution per key in table order.|Each key is passed to the supplied list-valued function.
+SmithOdd.Short.Slots.piece Place the stored program at the physical block.|Relabel its pivot at the left boundary after moving the other contacts.
+SmithOdd.Short.Slots.modesOf Look up a mode by the position of its key.|A missing key defaults to idle. The proofs of allocation control actual accesses.
+SmithOdd.Short.Slots.initList The initial constraints arm X, the left tests and the forward zero tests.|Follow the state on each group of writers and blankers. Initial order here need not be the spatial order.
+SmithOdd.Short.Steps.Armed An armed selector specifies its old or new side.|A Boolean is sufficient once the block is known to be active.
+SmithOdd.Short.Visits.enter Enter the specified armed state from idle.|The last true indicates travel direction, independent of which endpoint is selected.
+SmithOdd.Short.Visits.leave Leave an armed state for idle.|The direction flag is false. The selected endpoint is unchanged.
+SmithOdd.Short.Steps.wr The write block tests a gate equation in its new state.|The negation on the second literal cancels the complement inside the product gate.
+SmithOdd.Short.Steps.zr The blanker tests that address i is zero.|Three true constants suppress the changing term and leave the negated target.
+SmithOdd.Short.Tape.F0 The forward record list computes the third indicator and fills three masked fields.|Its offset leaves space for the header. Order of the three sources matches the color codes.
+SmithOdd.Short.Tape.RG RG is the list of right lookup gates.|Project the first component of the relocated right description.
+SmithOdd.Short.Visits.addChecks Arm right validity and the reconstruction equations.|Their presence will justify dropping the earlier description of an incidence.
+SmithOdd.Short.Visits.removeChecks Release the forward record equations and earlier tests.|These are redundant only after the replacement checks have been installed.
+SmithOdd.Short.Visits.inv Invert the direction of a visit.|Pattern matching preserves the selector and any target. It flips the final direction bit.
+SmithOdd.Short.Steps.Center.rev Read the traversal direction of a center.|The visit constructor copies this flag.
+SmithOdd.Short.Steps.mains Replace each gate by its armed equation test.|The true component indicates the new endpoint of the writer.
+SmithOdd.Short.Steps.zeros Replace each gate target by an armed zero test.|Only destination addresses are needed to build these blankers.
+SmithOdd.Short.Tape.G0 Rebuild both left name fields under complementary masks.|Address one controls both writes. The two offsets put them next to each other.
+SmithOdd.Short.Tape.LG Left gates include the extra two flag writes.|Appending stamp makes these copies actual destinations in the tape partition.
+SmithOdd.OddPath.Site Sites are program pins together with internal path legs.|The sum type keeps these labels disjoint even when their numeric indices coincide.
+SmithOdd.OddPath.wires Combine the cut program with the passive exterior.|Both use the left injection for original pins. Path legs use the other injection.
+SmithOdd.OddPath.Routed The routed colors agree on the return, redirected leg and kept path edges.|At the last site the two wire choices differ. Elsewhere the leg at the hole is identified with the start.
+SmithOdd.OddPath.leg Embed a leg index into the finite site set.|Modulo gives a total function. The intended indices already lie in range.
+SmithOdd.Network.Constant A coloring is constant if every pair of sites agrees.|This conclusion excludes any disconnected component that could be colored independently.
+SmithOdd.Pairing.partner Return the mate of k in a matching.|The two tests allow either endpoint order. The fallback k applies if no pair is found.
+SmithOdd.Pairing.removeAt Delete pairs meeting a specified label.|The conjunction retains only pairs avoiding that label at both ends.
+SmithOdd.SelectorBlock.Interval.far Translate a local data contact to a global label.|Local zero connects at the far end. Other labels use their offset.
+SmithOdd.Short.Slots.left Each block begins two positions past a multiple of 26.|Use the table index rather than the persistent key.
+SmithOdd.Short.Slots.localData Evaluate four signed inputs before building the data matching.|The tuple projections supply a,t,x,y. Fast.data then orders the physical groups.
+SmithOdd.Short.Slots.resolve Look up the selector at a node address.|The default X ensures totality. The address lemma establishes the intended lookup for actual jobs.
+SmithOdd.Pairing.Schedule.resolve Resolve each reference against the current matching.|A true flag requests a mate. False leaves the endpoint as written.
+SmithOdd.Pairing.Schedule.visit A visit surrounds a local word by two entry and two exit commands.|The two boundary labels control the framing. Its four extra steps enter the cost formula.
+SmithOdd.SelectorBlock.Interval.shift Shift positive contacts and keep the global pivot at zero.|This convention is used while visiting a block.
+SmithOdd.Short.Visits.localWord A route uses an outward or return word. A center uses one link.|The action constructor selects between those cases and the Boolean chooses direction.
+SmithOdd.Short.Slots.Job An addressed job combines a key and an action.|The key survives schedule reversal.
+SmithOdd.Short.Slots.program The physical program assigns persistent keys to every logical visit.|Compare script after erasing the first component. The order of actions agrees.
+SmithOdd.Short.validL Valid left objects are ordered edges or repeated names of nonisolated vertices.|The first Boolean selects the case. The second case requires both equality and a live neighbor.
+SmithOdd.Short.Point A point records a left color and an object.|The tag distinguishes vertex and edge before serialization.
+SmithOdd.Dart.allowed Two offer flags select the allowed color codes by exclusive or.|Evaluate on 00, 10, 01 and 11 to get A xor T, A, T and zero. This is the new Y predicate.
+SmithOdd.Short.opt1 The first offer is the color of the first dart.|Both coordinates of the chosen ordered pair go into tag.
+SmithOdd.Short.opt2 The second offer is color one at a leaf and the second dart color elsewhere.|The leaf branch deliberately fills the otherwise unused slot.
+SmithOdd.Short.Obj An object is a pair of names.|This same type represents an ordered edge, a repeated vertex or an oriented dart.
+SmithOdd.Short.getC Read the first bit as the left color.|The false fallback defines behavior on short input. Validation handles such strings.
+SmithOdd.Short.peel Split a word into two n-bit names.|The second take limits how much of a longer list is observed.
+SmithOdd.Short.leaf A left leaf is a vertex with odd degree.|The negated tag excludes edge objects before applying the degree test.
+SmithOdd.Hub.Layout.tie Attach the selected port to the marked endpoint in the compressed view.|Every other port retains its own attachment.
+SmithOdd.Hub.Layout.mate Read the pairing map on layout ports.|The mate participates in the core connectivity condition.
+SmithOdd.Pairing.Detached A component is detached if a respecting coloring vanishes on the boundary but is true somewhere on a wire.|The existential supplies a Boolean witness to separation.
+SmithOdd.Short.Geometry.Frame.ports Convert the frame ends to port labels.|Map preserves their list order.
+SmithOdd.Short.Geometry.Frame.decode Invert the frame's port numbering.|Subtract the offset and divide by two on valid labels.
+SmithOdd.Short.Geometry.Frame.one_out Label one is absent from the board core.|This frees the label for the hub.
+SmithOdd.Short.Geometry.Frame.endpoints Every core edge has both endpoints in the core.|Membership of an edge record implies membership of each component.
+SmithOdd.Short.Geometry.Frame.degree The core degree plus attached ports and the marked incidence totals three.|The last term counts a single extra edge only at zero.
+SmithOdd.Pairing.compress Splice all bridges into the wiring.|The left fold contracts them in list order.
+SmithOdd.Short.Geometry.Frame.PairedEnds.W Extract the first wiring of paired ends.|This supplies the pairs to be compressed.
+SmithOdd.Short.Geometry.Frame.PairedEnds.D Extract the bridges of paired ends.|Their endpoints are consumed during compression.
+SmithOdd.Short.Tape.x x immediately follows T.|This is the first right header bit. It is set on a public tape.
+SmithOdd.Short.Steps.source The source guard requires left validity, correct left gates and zero forward targets.|The guard prevents a private change from depending on unrelated unconstrained values.
+SmithOdd.Short.Tape.y y is the second bit after T.|This bit is zero in a public tape and is the target of the Y center.
+SmithOdd.Short.Steps.flip Reverse a center's direction.|Record update preserves all other fields.
+SmithOdd.Short.Steps.eval Evaluate either the old or the new selector condition.|The new side uses four reads while the old uses only the outer two.
+SmithOdd.Fast.judge Test connectivity of a proposed pairing against the four signals.|Passes uses 26 local labels.
+SmithOdd.Pairing.Block.read A signed read is the bit exclusive-or its sign.|A false sign leaves the bit unchanged.
+SmithOdd.Fast.left Compute the matching before the selected row.|A fold applies the preceding switches to the initial matching.
+SmithOdd.Short.Geometry.Diagram.W Read the diagram's first wiring.|It is combined with the bridge list in the physical test.
+SmithOdd.Short.Geometry.Diagram.D Read the diagram's bridge list.|Its ends lie among the ends of the first wiring.
+SmithOdd.Short.Geometry.Diagram.cover Certify the boundary of the diagram.|The layout relates both wiring lists to the frame ends.
+SmithOdd.Hub.Board.decode Recover the move coordinates and phase list from a code.|The first component searches positions while the second reads ring information.
+SmithOdd.Short.Geometry.assignment Convert ring bits into a tape setting.|Zero is fixed to false. Other cells invert the bit at the corresponding marker.
+SmithOdd.Short.Geometry.position Convert a slot into the position of the path hole.|Zero stays special and positive slots advance by one.
+SmithOdd.Hub.ChordRing A chorded ring records terminals, cycle size, chord location and internal wires.|The proof fields constrain parity and coverage.
+SmithOdd.Hub.ChordRing.n Read the length of the cycle in a chorded ring.|Terminal labels are counted separately.
+SmithOdd.Hub.Marks Record which ring edges and links are marked.|One Boolean function takes coordinates and the other takes just the ring.
+SmithOdd.Hub.Board.read Read marked edges from the omitted-edge list.|Simple adjacency tests each position and link independently.
+SmithOdd.Hub.ChordRing.physical Build the surviving physical wiring for a local opening.|The three contributions handle cycle edges, the possible chord and the body redirection.
+SmithOdd.Short.Geometry.Frame.chordBit Test whether the child's chord is omitted.|The code lists omitted edges, so true means absent from the tour.
+SmithOdd.Hub.Marks.bit Check a mark at a ring position.|The two arguments are ring and slot.
+SmithOdd.Short.Geometry.junctions Assemble all endpoints needed for bridges.|Contacts, parent markers and ring terminals contribute separately.
+SmithOdd.Short.Geometry.palette Read a palette from a physical coloring.|The terminal labelling translates the two indices.
+SmithOdd.Short.Geometry.agrees Demand agreement with every ring's simulated signals.|Feed supplies pin zero and the rest of the palette.
+SmithOdd.Short.Geometry.Data Compute the data matching for a setting of the rings.|The assignment translates physical phases back into tape convention.
+SmithOdd.Short.Geometry.contact Number a data contact.|The result is three modulo four, distinguishing this label class.
+SmithOdd.Short.Geometry.bankPins List all pins across the marker bank.|FlatMap collects each marker's positive terminals.
+SmithOdd.Hub.Walk.traverse Trace the selected cycle for a bounded number of steps.|Start with two labels and prepend one at each step until reaching the number of distinct vertices.
+SmithOdd.Hub.Wiring.selectedGraph Remove dropped edges from the expanded graph.|Filtering leaves the vertex set intact.
+SmithOdd.Hub.Board.point Convert a coordinate pair to its board vertex.|Projections supply the ring and slot.
+SmithOdd.Hub.Board.positions List every board coordinate.|Each ring contributes a range of its own length.
+SmithOdd.Hub.Shape.slots List all coordinates before numbering a shape.|The order is parent first, then children.
+SmithOdd.Hub.Shape.odd Each child occupies an odd index on its parent.|The remainder expresses parity.
+SmithOdd.Hub.Shape.bound Child labels are within the parent length.|This bounds the attachment coordinates.
+SmithOdd.Hub.Shape.long Every ring has at least six positions.|The list includes the parent and all children.
+SmithOdd.Hub.Shape.even Every ring has even length.|Alternating phases therefore fit around a ring.
+SmithOdd.Short.Geometry.Frame.endSlot Compute the final parent slot.|The length is one more than the last index.
+SmithOdd.Hub.Board.edge Form the edge to the following ring coordinate.|The successor wraps at the end.
+SmithOdd.Hub.Board.link Join a ring's parent site to its slot zero.|The parent function treats ring zero separately.
+SmithOdd.Short.Geometry.Frame.chord Join positions 11 and 17 of a child.|Their difference of six fixes the chord span.
+SmithOdd.Short.Geometry.word Wire the two boundary pairs and the sequence of command steps.|Weave uses the successive states to connect the parent and contacts.
+SmithOdd.Short.Geometry.rowName Translate local pin or cycle labels into physical labels.|A comparison with the terminal count separates the two ranges.
+SmithOdd.Hub.ChordRing.body Read the fixed internal wiring of a chorded ring.|Cycle edges and the chord are handled separately.
+SmithOdd.Hub.Paired.port Offset the paired representation by three.|This helper acts on a position label already supplied by the board.
+SmithOdd.Hub.Marks.link Check the mark on a ring link.|One Boolean per ring suffices.
+SmithOdd.Hub.Move.bits Alternate from the chosen phase or use a pattern forced by the hole.|A zero local index invokes ordinary alternating storage.
+SmithOdd.Hub.Move.atRing Locate the effect of the move in a given ring.|The active ring sees its slot and the parent sees the child index. Other rings get zero.
+SmithOdd.Short.Geometry.tags Extract one tag per row from a script.|Each action expands into a list before concatenation.
+SmithOdd.Tape.Fixed Specify color consistency across successive command positions.|The recursive predicate checks the required pairings with the updated pivot color.
+SmithOdd.OddPath.Rest Enforce the untouched pairs before and after an opening.|The pairing shifts by one across the omitted index.
+SmithOdd.Short.Geometry.Frame.Access Relate a physical coloring to the local data, parent and terminal colorings.|The conjuncts specify the allowed coordinate ranges.
+SmithOdd.ChordCore.target Give the basic chord response for one logical value.|Four fixed pairs accompany the switch signal.
+SmithOdd.Hub.ReadChain.signals Add a six-pin signal for each further read.|The first extra group begins at 14.
+SmithOdd.Hub.ResponseSpec Describe how an intact ring simulates a terminal wiring.|The equivalence also assigns every internal position a terminal color, excluding hidden freedom.
+SmithOdd.Hub.Window.Ready Certify that a window can be used at the given arity.|Pin zero is special. Allowed colorings include constants and depend only on in-range values.
+SmithOdd.Hub.Window.Cuts Every legal exit makes the combined local wiring disconnected.|Negating Joined expresses the existence of a nonconstant consistent coloring.
+SmithOdd.Short.Geometry.occurrences Count a cell's appearances among nonzero reads.|List count distinguishes repetitions.
+SmithOdd.Short.Geometry.dataPin Divert three distinguished data pins to a shared ring.|The remaining labels follow the ordinary contact convention.
+SmithOdd.Short.Geometry.borrow Identify the marker supplying the shared value.|The y cell determines the marker.
+SmithOdd.Short.Geometry.pad Place the spacer for one block.|Its endpoints use the right boundary and last local position.
+SmithOdd.Short.Geometry.keys List all block keys.|Project the first component of each table entry.
+SmithOdd.Pairing.signal Each bit has a matching on six consecutive contacts.|At base one the zero pairs are consecutive. The one pairs are separated by three. Both cover every contact exactly once.
+SmithOdd.Short.Geometry.select Select all reads of a particular cell.|The literal's first component identifies it.
+SmithOdd.Short.Geometry.allReads Collect all reads in table order.|Each key contributes its own group.
+SmithOdd.Short.Geometry.terminal Give each pin of each marker a numeric label.|The quadratic expression incorporates both indices and separates terminals from contacts.
+SmithOdd.Short.Geometry.tie Combine control connections and ordered data connections.|The shared flag determines the source of the control wiring.
+SmithOdd.Short.Geometry.offset Locate the start of the block owning a cell.|First determine the key and then look up its offset.
+SmithOdd.Short.Geometry.fixedBit Set the fixed bit except on the two named special indices.|Decide turns the conjunction of inequalities into a Boolean.
+SmithOdd.Short.Geometry.more Pair successive extra terminals with their data cables.|The terminal range begins at 14 and has six places per read.
+SmithOdd.Short.Geometry.others Gather other reads outward from the owning block.|The earlier portion is reversed before appending the later portion.
+SmithOdd.Pairing.Net.names List all destination addresses in gate order.|Repeated destinations would be visible here. Network specifications require the correct consecutive window.
+SmithOdd.Pairing.Net.encGates Encode the gate list componentwise.|encList lifts the single gate encoding to sequences.
+SmithOdd.Pairing.Net.encLits Encode the output list of literals.|The list order is the output port order.
+SmithOdd.Pairing.Net.Ordered Each gate may read only initial sources and earlier targets.|The quantification considers every split at a gate. Names from the suffix are unavailable.
+SmithOdd.Pairing.Net.Holds A valuation satisfies every gate equation.|Both signed reads occur on the same setting. Equality fixes the destination.
+SmithOdd.Short.fit Pad with zeros and truncate to the required name width.|Already well-formed names survive unchanged.
+SmithOdd.Short.joint Join a pair of words by concatenation.|The order preserves the tail of a dart in the first half.
+SmithOdd.Short.readL Choose the first or second dart using the requested code.|The first comparison suffices once the offer test and public veto are in force.
+SmithOdd.Short.getR Select the indicated right field and split its name.|Skip three header bits. x and y select the second and third fields, with the first as default.
+SmithOdd.Short.validR A valid dart is an ordered adjacent pair.|Both orientations are permitted by the symmetric adjacency predicate.
+SmithOdd.Short.formR The right record contains three indicator bits and three masked fields.|The derived third bit comes after x and y but controls the first name field.
+SmithOdd.Short.actual The actual code is the encoding of the dart color.|The argument is the decoded pair, so its claimed header cannot determine its true color.
+SmithOdd.Short.readR Recover either the tail vertex or the underlying ordered edge.|The false branch duplicates the tail. The true branch orders the endpoints lexicographically.
+SmithOdd.Double.base Strip a side tag by division by two.|Both copies return the original vertex label.
+SmithOdd.Double.keep Keep exactly the vertices of a specified side.|Decide produces the Boolean used in the projection filter.
+SmithReduction.step Evaluate a gate and append its output to the current values.|The pattern match supplies the operation and argument list for this instruction.
+SmithOdd.Short.mask A mask keeps a word if enabled and supplies zeros otherwise.|The disabled field still occupies the full width.
+SmithOdd.Short.Tape.A A is stored immediately after the left gates.|The stamp writes this dedicated copy from port one.
+SmithOdd.Pairing.Script.cold The positive literal at zero is the false constant.|This convention relies on the explicit hypothesis v 0 = false.
+SmithOdd.Pairing.Script.hot Complementing address zero gives true.|The sign is the only difference from cold.
+SmithOdd.Short.Tape.LV Left validity is port zero of the left network.|The result is a literal that can be plugged into a selector.
+SmithOdd.Short.Tape.RV Right validity is port zero of the right network.|The address offset is already included in DR.
+SmithOdd.Short.Tape.D Leaf status comes from the fourth left port.|Index three follows validity and the two offer flags.
+SmithOdd.Short.Slots.mainKey Each writer gets an odd key starting at five.|The five special keys precede this pair of arithmetic progressions.
+SmithOdd.Short.Slots.zeroKey Each blanker gets the even key adjacent to its writer.|Parity keeps the two key families disjoint.
+SmithOdd.Pairing.Schedule.localName Rename the local pivot to the designated boundary.|Already shifted positive labels retain their names.
+SmithOdd.Short.Slots.stored Store the program selected by the mode in the correct interval.|The mode is looked up by key before the local matching is placed.
+SmithOdd.Short.Slots.Cell A cell pairs a node with its current mode.|The nested pair keeps the identifier and selector together.
+SmithOdd.Short.Slots.keys Extract the key of every cell.|The two first projections strip the mode and selector.
+SmithOdd.Short.Slots.X X has persistent key zero.|This key belongs to the physical second block. It is distinct from the target of a public center.
+SmithOdd.Short.Slots.pre The old endpoint is represented by some false.|The presence of a Boolean distinguishes an endpoint from idle.
+SmithOdd.Short.Slots.Y Y has persistent key four.|It appears first in the physical table despite being visited after X.
+SmithOdd.Short.Slots.off Idle means no selected endpoint.|The none constructor makes the three modes disjoint.
+SmithOdd.Short.Slots.V The public veto has key three.|Its logical target is zero even though its storage key is three.
+SmithOdd.Short.Slots.L The left validity check has key one.|It is armed in the initial configuration.
+SmithOdd.Short.Slots.on The new endpoint is some true.|This is a program mode, independent of the data bit stored on a ring.
+SmithOdd.Short.Slots.C The closing choice C has key two.|It controls the color of the reconstructed left object.
+SmithOdd.Short.Slots.cells Construct cells for a list of gates in a common mode.|Parameter b selects the kind of node, and s supplies the initial state.
+SmithOdd.Short.Visits.cost A visit costs the length of its local word plus four.|Two commands frame either end. A center visit therefore uses five commands.
+SmithOdd.Short.Visits.marker Only offset two in a center visit carries a target.|Zero-based counting makes this the middle command. A route has no such marker.
+SmithOdd.Pairing.Block.neg Negating a literal flips just its sign.|The wire address remains unchanged.
+SmithOdd.Short.Tape.thirdGate The third indicator is the product of the complements of x and y.|Its destination follows the first two right bits.
+SmithOdd.Pairing.Record.field A field writes a list of literals masked by the selected polarity.|Destinations run from o+1 through o+n. A missing source defaults to the false constant.
+SmithOdd.Short.Tape.la The first candidate name follows the four left flags.|The slice has exactly one name width on valid network outputs.
+SmithOdd.Short.Tape.lb Skip one further field for the second name.|This is the candidate for color one.
+SmithOdd.Short.Tape.lc The last left field is the candidate for color two.|After skipping both earlier fields, the remaining outputs suffice.
+SmithOdd.Short.Tape.DR Place the right network after address T.|The supplied offset leaves the left tape and both flags undisturbed.
+SmithOdd.Short.Tape.ra Read the tail name following right validity.|This field is used for left color zero.
+SmithOdd.Short.Tape.rb Read the underlying edge name after the tail field.|The second slice supplies left color one.
+SmithOdd.Short.Tape.DL The left network starts at offset zero.|This places its first bit at positive address one.
+SmithOdd.Short.Tape.stamp Copy A and T using idempotent conjunctions.|Each gate repeats the same source twice. These writes give the flags dedicated addresses.
+SmithOdd.Tape.weave Build the fixed path wiring by cutting occurrences of command labels.|Recursion updates the attachment map so that repeated cuts at one label use the correct intervening segments.
+SmithOdd.Short.Slots.addr A physical address is the first position of a key in the table.|The no-duplicate invariant makes this unambiguous for live nodes.
+SmithOdd.Fast.data Data consists of one closing pair and four six-contact signals.|The starts are 1, 7, 13 and 19 in physical order t, x, a, y. There is no fifth control read.
+SmithOdd.Pairing.Schedule.fromLabel Resolve the second endpoint as the mate of x.|This emits the pair starting at x in its current orientation.
+SmithOdd.Pairing.Schedule.toLabel Resolve the first endpoint as the mate of x.|This reverses the orientation of the current pair for the pivot.
+SmithOdd.Pairing.Schedule.plain Use the written pair without mate substitution.|Both resolution flags are false.
+SmithOdd.Pairing.Schedule.route Select the route to the requested endpoint.|True selects the new side, false the old side.
+SmithOdd.Fast.routes Bundle the idle matching, two routes and center command.|The center has endpoints four and five. This tuple is a concrete certificate checked by the route theorems.
+SmithOdd.Pairing.Schedule.retreat Retrace an endpoint route to return to idle.|The inverse operation needs the base matching to reconstruct the successive old mates.
+SmithOdd.Pairing.Schedule.link Cross the center in either direction.|The reverse link uses the command that undoes the forward step from the old side.
+SmithOdd.Short.Slots.pFront The opening jobs turn X, arm Y, retire X and turn Y before the veto.|In particular, X has reached idle at the moment when its first read is borrowed.
+SmithOdd.Short.Slots.gateJob Three addressed jobs implement a write.|The writer and blanker have distinct keys but refer to the same target.
+SmithOdd.Short.Slots.pSwitch The switch installs the reverse constraints before dropping the old ones.|This is the addressed version of the logical change of description.
+SmithOdd.Short.Slots.reverseJobs Reverse the order and direction of all jobs.|Mapping backJob does not change their addresses.
+SmithOdd.Short.Slots.turn An addressed turn pairs the node key with a center action.|The selector comes from the node. Its target and direction are given separately.
+SmithOdd.Undirected.Book.edge An edge name uses adjacent endpoints in increasing order.|This selects one representative of the two orientations.
+SmithOdd.Undirected.Book.alive A live vertex has at least one confirmed neighbor.|Only two proposals need be tested even in an exponentially large graph.
+SmithOdd.Short.tag The local color depends on ordering, the two ranks and the other comparison at the tail.|These four Booleans supply precisely the conflict information needed by the recoloring rule.
+SmithOdd.Short.first Choose the increasing dart at an edge or the first confirmed dart at a vertex.|The tag selects which representation to read.
+SmithOdd.Short.second Choose the reverse dart at an edge or the second neighbor at a vertex.|At a leaf the second color is supplied separately as a dummy.
+SmithOdd.Pairing.splice Contract a single bridge with an empty fallback.|The optional result makes failure explicit before defaulting.
+SmithOdd.Short.Steps.writeCenter Define the center that writes a gate.|The guard adds zero tests for the remaining gates, and the target is the gate's output.
+SmithOdd.SelectorBlock.new Toggle the old selector value when t holds and x is false.|Boolean exclusive or implements the toggle.
+SmithOdd.SelectorBlock.old The old selector holds when a is true and y is false.|Only the outer two arguments are needed.
+SmithOdd.Pairing.Passes Two wirings pass if every coloring respecting both is constant on the first n positions.|The shared comparison to position zero tests connectivity.
+SmithOdd.Fast.start Idle pairs consecutive contacts from zero through 25.|The thirteen indices produce thirteen disjoint pairs.
+SmithOdd.Fast.before The old route appends two commands to the common preparation.|Its total length is eleven before framing.
+SmithOdd.Hub.Report A board report contains coordinates and a bit list.|A nested pair holds the location separately from the phases.
+SmithOdd.ChordParity.Layout Specify a chord's admissible positions and parity.|The record constrains the two tips relative to the ring length.
+SmithOdd.Hub.Board.next Advance one slot with cyclic wraparound.|The last slot points to zero.
+SmithOdd.Hub.Board.parent Use zero as the parent of ring zero and the corresponding parent position for each child.|The conditional makes the formula uniform across all links.
+SmithOdd.Hub.ChordRing.cycle List the cycle edges that survive the matching.|A true mark contributes an empty list. The successor is cyclic.
+SmithOdd.Hub.ChordRing.chord Place the chord six steps from its left tip.|The terminal count offsets both labels.
+SmithOdd.Hub.ChordRing.redirect Redirect the selected local position to zero.|Other labels remain unchanged.
+SmithOdd.Short.Geometry.contacts Enumerate the data contacts.|One label is allocated per position of the span.
+SmithOdd.Short.Geometry.pinsAt List all positive terminals on a given child.|The special terminal zero is excluded.
+SmithOdd.Hub.Walk.step Extend the partially traced walk by a single vertex.|The first two entries determine the next neighbor, which is prepended.
+SmithOdd.Hub.Walk.other Choose a neighbor other than the previous vertex.|The selected cycle makes this choice unique. A default keeps the function total.
+SmithOdd.Hub.Wiring.droppedGraph Record removed edges for the port selection and core matching.|The chosen attachment is dropped along with the missing core edges and other spokes.
+SmithOdd.Ring.alt Alternate a bit and its complement.|Parity of the position selects the phase.
+SmithOdd.Ring.forced Force an alternating pattern on each side of a gap.|The second part resets the index at the gap.
+SmithOdd.Short.Visits.Code Encode a visit by its selector, flags and target index.|The nested product provides a uniform format for both actions.
+SmithOdd.Short.Geometry.rowTags Mark the central row of a write by the target index plus one.|Other rows receive zero, reserving nonzero tags for centers.
+SmithOdd.Short.Visits.code Turn each route or center action into its record.|Pattern matching assigns the flags and fills unused fields.
+SmithOdd.ChordParity.Exit An exit is an active opening away from zero and from either chord endpoint.|The conjunction puts the position inside the ring before checking the pattern.
+SmithOdd.Hub.ChordRing.l Read the left chord position.|The right tip is six slots farther.
+SmithOdd.Hub.Window.Joined The window and local wiring are joined if every compatible coloring is constant on both.|The premise identifies their shared terminals.
+SmithOdd.Hub.CompactChain.start Start the chain with the compact ring and its writer exterior.|The remaining fields supply readiness and disconnection proofs.
+SmithOdd.Hub.SmallChain.push Extend a certified chain by one read.|The enlarged ring comes with updated response and exterior proofs.
+SmithOdd.Short.Slots.right Locate the right boundary of a block.|Each block occupies 26 positions.
+SmithOdd.Short.Geometry.atKey Resolve a block and locate its four reads.|The key fixes both the offset and the literals.
+SmithOdd.Short.Geometry.ctl Supply control using shared plugs or a fixed signal.|The flag selects which wiring to insert.
+SmithOdd.Short.Geometry.focus List the terminals serving the central read.|Sharing changes the choice of the last contact.
+SmithOdd.Short.Geometry.six Order six pins according to direction and polarity.|A local permutation handles negation before placement.
+SmithOdd.Short.Geometry.owner Choose the block key that owns a cell.|Three distinguished cells receive special keys. Other cells use the main table.
+SmithOdd.Short.Geometry.cables List all the cable endpoints for additional reads.|Each entry expands into six ordered labels.
+SmithOdd.Short.Geometry.before Retain reads before the owning block.|The test compares starting offsets.
+SmithOdd.Short.Geometry.after Retain reads beyond the owning block.|The strict inequality excludes its right boundary.
+SmithOdd.Pairing.Net.encGate Encode a gate by a destination and two literal codes.|The product nesting follows the Lean tuple.
+SmithOdd.Pairing.Block.encLit Encode the address and sign of a literal.|The Boolean factor records complementation.
+SmithOdd.Pairing.Net.Inputs A gate is well sourced when both input addresses are available.|The predicate B varies with the prefix used by Ordered.
+SmithOdd.Dart.codes Code k has x indicating one and y indicating two.|Both tests must agree. No element of Fin 3 has code 11.
+SmithOdd.Short.getX Read the first right bit.|The zero index locates x at the beginning of the record.
+SmithOdd.Short.getY Read the second right bit.|The index one locates y immediately after x.
+SmithOdd.Undirected.adj Adjacency means a nonloop pair proposed in both directions.|The instantiated proposal functions are circuit evaluations on the input.
+SmithOdd.Short.third The third indicator selects color zero.|Both x and y must be false.
+SmithOdd.Short.encode Encode a three-valued color by its last two indicators.|The three outputs are 00, 10 and 01 in increasing color order.
+SmithOdd.Double.color Recover a vertex's side tag from parity.|Odd labels belong to the second copy.
+SmithOdd.Undirected.Book.port Read the output literal at index i.|If the description is too short, getD returns the cold literal.
+SmithOdd.Short.Slots.place Place a program matching at the block offset.|shift treats the pivot specially. localName later connects the stored boundary.
+SmithOdd.Short.Slots.localState Choose the idle matching or an endpoint matching.|The option type makes the idle case explicit.
+SmithOdd.Pairing.Net.Uniform.D The description generator accepts an instance and an offset.|This Uniform field emits gates and output literals in the requested coordinate system.
+SmithOdd.Pairing.Schedule.Routes The route certificate contains four components.|In order they are the base matching, old word, center command and new word.
+SmithOdd.Pairing.Schedule.right Project the route to the new side.|Following three second projections selects the final component.
+SmithOdd.Pairing.Schedule.left Project the route to the old side.|The first component of the tail is the second component of the tuple.
+SmithOdd.Fast.after The new route appends six commands to the common preparation.|The resulting endpoint agrees with crossing the center after the old route.
+SmithOdd.Pairing.inverse Invert a word relative to the matching at its start.|Recursively invert its tail after executing the head, then append the head's undo command.
+SmithOdd.Pairing.Schedule.base Project the idle matching.|Both outward routes use this same starting point.
+SmithOdd.Pairing.undo To undo a pivot, use the previous mate of zero and the second endpoint.|The old matching is an argument because the command alone does not contain that mate.
+SmithOdd.Pairing.Schedule.side Compute the matching at an endpoint.|Fold the chosen commands from the common base.
+SmithOdd.Pairing.Schedule.center Project the distinguished command crossing between endpoints.|It is one wire in the certificate rather than a list of actions.
+SmithOdd.Short.Slots.load Load a keyed block at the requested side.|The action is an entry route and the key is preserved.
+SmithOdd.Short.Slots.drop Drop a keyed block from its current side.|The exit route restores idle.
+SmithOdd.Short.Slots.backJob Invert an addressed job in place.|Only the action is inverted. The physical key is unchanged.
+SmithOdd.Dart.color Assign one of three colors by local rank and direction tests.|The nested branches implement the priority rule for the former fourth color. Fin 3 also enforces the result range.
+SmithOdd.Undirected.rank A neighbor has rank one when a different first proposal is already confirmed.|On actual darts this numbers distinct confirmed neighbors in proposal order.
+SmithOdd.Undirected.Book.neighbor Select the first confirmed neighbor or the second proposal.|When the first proposal fails the second supplies the first available choice. The caller establishes validity where required.
+SmithOdd.Pairing.contract Replace two pairs meeting a bridge by a pair of their remaining ends.|The optional result signals when the partner tests prevent contraction.
+SmithOdd.Fast.prep The common preparation contains nine pivot commands.|These are in execution order. The prefix verification checks the intermediate matchings as well as the endpoint.
+SmithOdd.ChordParity.Active Express the constraints imposed by an opening on a chorded ring.|The pattern depends on whether the chord itself is omitted.
+SmithOdd.Hub.Compact.base Start with a ring of length 34, 14 terminals and a chord from 11 to 17.|The explicit fields allow checking the numerical constraints by evaluation.
+SmithOdd.Hub.Compact.response Give the passive response of the base ring.|The input phase is complemented when selecting its target and projection.
+SmithOdd.Fast.writer Model the writer by a 32-position window.|The exterior matching restricts the admissible colorings.
+SmithOdd.Fast.writer_ready The writer window satisfies readiness for 14 terminals.|The theorem is uniform in all three control bits.
+SmithOdd.Hub.Compact.cuts_writer The writer exterior obstructs every exit of the base ring.|This is the base case for preserving the obstruction through additional reads.
+SmithOdd.Hub.ChordRing.eightGrow Add eight ring positions and six terminals.|The chord location stays fixed while the body wiring expands.
+SmithOdd.Hub.ChordRing.eightGrowResponse Extend the old passive response by one signal.|The projection and equivalence certify the behavior of the eight added positions.
+SmithOdd.Hub.SmallChain.response Select the passive response proof of a small chain.|Its type depends on the stored ring.
+SmithOdd.Hub.Window.add Enlarge a window by six places.|Old pins retain their locations. New pins occupy the appended range.
+SmithOdd.Short.Geometry.four Lay out four six-pin reads in physical order.|The literal order is t, x, a, y with offsets 1, 7, 13 and 19.
+SmithOdd.Short.Geometry.plugs Connect three shared terminals to the corresponding data contacts.|The three pairs implement the borrowing connection.
+SmithOdd.Short.Geometry.order6 Orient the six endpoints of one read.|Relative position determines direction, and the literal determines polarity.
+SmithOdd.ChordParity.Gap A gap has both neighboring edges unmarked.|The two indices lie immediately before and at the position.
+SmithOdd.Ring.TwoGaps Require gaps at zero and j with alternating marks elsewhere.|The explicit boundary conditions handle the wraparound.
+SmithOdd.Hub.Compact.wires Specify the compact ring's internal pairs.|The literal edge list fixes the finite base gadget.
+SmithOdd.Hub.Compact.project Specify which terminal supplies each internal color.|The phase selects one of two lookup tables.
+SmithOdd.Fast.port Locate each terminal in the writer window.|The lookup has a default for indices outside the list.
+SmithOdd.Fast.outside Form the exterior matching after opening the writer.|The remaining row connections are joined to the argument signals.
+SmithOdd.Hub.ChordRing.eightAppendBody Combine the old body and the eight-position cell.|The two renamings place the pieces in a common numbering.
+SmithOdd.Hub.ChordRing.eightAppend_cover The enlarged body and chord have the required endpoint multiset.|Permutation expresses exact coverage with multiplicities.
+SmithOdd.Hub.ResponseSpec.target Read the terminal wiring simulated at a given phase.|This field specifies the target of the passive equivalence.
+SmithOdd.Hub.ChordRing.eightReadProjection Extend the terminal projection across the enlarged ring.|Old positions use the original projection. The added cell uses its local table.
+SmithOdd.Hub.ChordRing.eightRead_bound The extended projection lies in the enlarged terminal range.|The hypothesis covers all old and new cycle positions.
+SmithOdd.Hub.ChordRing.eightResponse_iff The enlarged ring simulates its old target plus another read.|The equivalence describes both the boundary response and the colors of internal positions.
+SmithOdd.Hub.Window.close Feed the new input back into position zero.|The updated color function leaves other indices alone.
+SmithOdd.Hub.Window.output Choose the outgoing end of the added six-pin group.|Reversing orientation exchanges the extremes.
+SmithOdd.Hub.Compact.physical Use the physical wiring of the base compact ring.|The abbreviation leaves the opening and marks as arguments.
+SmithOdd.Hub.ChordRing.eightEmbed Make space for six new terminals.|Existing terminal labels stay fixed and internal labels shift by six.
+SmithOdd.Hub.ChordRing.eightCell Place the added cell in the extended ring.|The cases distinguish new positions, extra terminals and the connection back to the ring.
+SmithOdd.Hub.Eight.wires List the seven pairs of the extension cell.|These labels are local before embedding.
+SmithOdd.Hub.ChordRing.pos Number a cycle position after extending the terminal bank.|The old terminal count plus six is the new offset.
+SmithOdd.Hub.ResponseSpec.project Read the map assigning internal positions to terminals.|The first argument selects the phase.
+SmithOdd.Hub.Eight.pick Locate the source of a new cell position's color.|The two extremes depend on the phase and the other choices use a table.
+SmithOdd.Hub.Window.input Choose the incoming end of the added group.|Orientation exchanges the roles of the first and sixth pins.
+Cslib.BitString.wordLt Compare equal-width words by the first differing bit.|The existential search requires agreement at every earlier position. False comes before true.
+Cslib.Complexity.CircuitCode A circuit code consists of operations with input indices and a list of outputs.|The abbreviation specifies a representation. Evaluation handles the details of circuit interpretation.
+Cslib.Complexity.Graph A graph is given by lists of vertex labels and endpoint pairs.|These are raw records. Adjacency and induction impose the simple graph interpretation.
+Cslib.Complexity.Graph.adjBool Test whether two distinct labels are joined in either recorded order.|The test does not itself require membership in the vertex list.
+Cslib.Complexity.Graph.chainBool Check all consecutive steps of a linear path.|The range has one fewer position than the list and omits closure.
+Cslib.Complexity.Graph.cycleChainBool Check consecutive steps cyclically.|The last index returns to the first. A separate length bound excludes short lists.
+Cslib.Complexity.Graph.decodeVertexList Read one block per distinct vertex and use its number of ones as an index.|The row width uses the original list length. Out-of-range indices give label zero.
+Cslib.Complexity.Graph.distinctVertices Obtain the distinct vertex labels.|Selection uses the full vertex list with every position enabled.
+Cslib.Complexity.Graph.edges Read the graph's endpoint records.|A repeated record does not create another simple edge.
+Cslib.Complexity.Graph.enumeratesBool Check that the proposed list covers precisely the given labels without repetition.|Both containment checks compare supports. Each entry must also sit at its own first occurrence.
+Cslib.Complexity.Graph.induced Restrict the simple graph to declared labels.|The vertex type contains a label and its membership proof.
+Cslib.Complexity.Graph.instDecidableRelInducedAdj Supply a decision procedure for induced adjacency.|The Boolean edge test is transported through a proved equivalence.
+Cslib.Complexity.Graph.toSimpleGraph Form a simple graph on all natural labels from the edge records.|The library constructor removes loops and symmetrizes the relation.
+Cslib.Complexity.Graph.vertices Read the list of declared vertex labels.|The data type permits repetitions.
+Cslib.Complexity.Leaf Circuit LEAF uses the first component as width and evaluates two circuit descriptions for neighbors.|Applying leafRel supplies the common answer condition, including the fallback at zero.
+Cslib.Complexity.PPA PPA consists of FNP relations reducible to the indicated implicit leaf relation.|The existential witnesses include a polynomial width, two efficient width-preserving proposal functions and a search reduction.
+Cslib.Complexity.SearchComplete A problem is complete for a class when it belongs to the class and is hard for it.|The conjunction uses the same relation and input encoding twice. Its two parts are proved in opposite reduction directions.
+Cslib.Complexity.SearchHard Hardness means that the entire class reduces to S.|SearchReducible is instantiated by the two encodings. Membership is a separate assertion.
+Cslib.Complexity.SearchReducible A search reduction maps instances forward and solutions back in polynomial time.|The decoder receives the original instance as well as the target answer. The domain implication guarantees solvability where needed, and every valid target answer must work.
+Cslib.Complexity.encGraph Encode a graph by the two encodings of its fields.|The structure encoding records lists of naturals and lists of endpoint pairs.
+Cslib.Complexity.encLeaf The source code uses unary width and a pair of circuit codes.|The encoding makes the width polynomially bounded in the input length.
+Cslib.Complexity.evalCircuitCode Evaluate a proposal circuit and adjust the output width to n.|This ensures proposal names have the prescribed length.
+Cslib.Complexity.hasOddDegree A vertex is odd when exactly one distinct proposal gives a confirmed edge.|The second contribution excludes a duplicate before the Boolean inequality is tested.
+Cslib.Complexity.leafRel A solution has the correct width and odd degree exactly when it is nonzero.|At zero the comparison requires even degree. At every other name it requires odd degree.
+Cslib.Complexity.padBits Truncate to the specified width or append zeros if short.|Truncated subtraction gives no extra padding on long words.
+Cslib.Complexity.unaryBlocks Generate unary blocks up to a total output length.|Quotient identifies a row and remainder identifies a position within the row.
+Cslib.Complexity.undirectedEdge Require distinct endpoints and a reciprocal proposal.|Both directions are checked even if both circuits name the same neighbor.
+Cslib.Complexity.zeroVertex The designated vertex is the all-false word of length n.|The list replication defines the empty word as well when n is zero.
+Turing.MultiTapeTM.ComputableInPolyTime An efficient function has a machine with polynomial time and space bounds.|The structure ties input and output to explicit encodings. Its witness must work on every encoded input.
+Turing.MultiTapeTM.Decoder A decoder has a total reading function, a round-trip guarantee and a computational bound.|The type fixes the encoding. Correct reading is promised on strings actually produced by it.
+Turing.MultiTapeTM.Decoder.decode Extract the total reading function.|An arbitrary string has some decoded value even when malformed.
+Turing.MultiTapeTM.Decoder.list Decode a list by splitting it into frames and decoding each element.|The remaining fields lift correctness and complexity to the whole list.
+Turing.MultiTapeTM.Decoder.nat Decode natural numbers from their bits.|The record includes the round-trip and cost proofs for this binary representation.
+Turing.MultiTapeTM.encUnary A unary encoding uses n true bits.|Injectivity follows by applying list length to an equality of codes.

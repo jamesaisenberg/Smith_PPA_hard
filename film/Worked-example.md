@@ -1,99 +1,109 @@
 # From one edge to a second tour
 
-First we solve a one-bit case directly on eight vertices. Then we follow the same input through the general construction.
+We follow a single LEAF edge through the compiler and read the answer back from a second tour. At 06:14, follow [the ring for bit 68](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/#y).
 
-[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Film source and rendering instructions](README.md)
+[Explore the construction](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/) · [Film source and rendering instructions](README.md)
 
-## 00:00  ·  One edge, two leaves
+## 00:00  ·  One edge on two names
 
-Let's turn a problem about leaves into a problem about tours. We'll use the smallest interesting input. The only names are zero and one.
+Let's build a SMITH instance from a single edge. Start with just one bit. There are two names, zero and one. The first proposal circuit always outputs one. The second always outputs zero.
 
-Ask either name for its neighbors. The first circuit always suggests one. The second always suggests zero. Cross out every suggestion that points back to the name we asked.
+Each name proposes both names. Throw out the self proposals. Zero still proposes one, and one still proposes zero. So there's exactly one undirected edge between them.
 
-Zero proposes one, and one proposes zero. That gives us a single edge. Each end has exactly one neighbor. Both ends are leaves.
+Both names have degree one. That makes them both leaves. We're given zero. The only possible answer is one. Let's see how a second tour of a much bigger graph tells us that.
 
-We're given zero. Of course we can see the other leaf. Our goal is to see how a graph can encode the answer. We'll do it twice, first by hand, then with the full construction.
+We'll follow the edge through the calculation, locate its two leaf tapes, then zoom all the way down to a single ring. Watch the numbers. Vertices of the graph start at zero, and we'll give the positions in the first half.
 
-## 00:45  ·  A shortcut for this input alone
+## 00:56  ·  Two darts and four incidences
 
-Start with four vertices. Join every pair. Each vertex now has three neighbors. For the moment, require the tour to use the gold edge from the hub to the start.
+Imagine drawing an arrow along the edge, first one way, then the other. Those are our two darts. Dart zero one starts at zero. Dart one zero starts at one. Each dart belongs both to its starting vertex and to the edge.
 
-Imagine lifting out that edge. We must walk from the hub to the start and visit both remaining vertices. Let's give leaf zero the route that visits the top vertex first.
+Read the chain from left to right. Vertex zero, dart zero one, the edge, dart one zero, and vertex one. Each link is an incidence. That's four in all. The vertices get left color zero. The edge gets left color one.
 
-For leaf one, visit the bottom vertex first. We still use the middle edge, but the two diagonal edges are new. These are different tours even when we ignore direction.
+What color does each dart get? Dart zero one starts at the smaller end, and it's the only dart leaving that end. Both bits of its color are zero. Dart one zero starts at the larger end. Its high bit is one, so its color is two.
 
-Have we missed a route? There are only two orders for the two middle vertices. Closing each path with the gold edge gives exactly two marked tours. One for each leaf.
+Write the low bit first. Color zero becomes zero zero. Color two becomes zero one. That leaves code one zero unused by either dart. We'll give that code to the fictitious option at each leaf.
 
-## 01:33  ·  An eight-vertex SMITH instance
+## 02:02  ·  Options and the two pairings
 
-SMITH lets the solver use any tour. How can we force the gold edge? Put two identical graphs side by side. Watch the two gold edges.
+Start at vertex zero. Its one real dart has color zero. Add the fictitious option, of color one. So the first flag is on and the second is off. The two codes are zero zero and one zero.
 
-Remove both gold edges. Now join the two hubs, and join the two starts. Each of those vertices lost one edge and gained one edge. All eight degrees are still three.
+Now move to the edge. It sees both darts. Their colors are zero and two, so only the second flag is on. The edge offers zero zero and zero one. Both options are real. Both survive the deletion.
 
-A tour must reach the other side, then come back. There are only two ways across, so it uses both. That leaves a path from hub to start in each half.
+Finally, vertex one has a real dart of color two. Add the fictitious option of color one. Both flags are on. This time we have one zero and zero one. At each leaf, erase the option with code one zero.
 
-Choose the route for zero on both sides. Follow the gold line through all eight vertices and back to the beginning. This is the tour we give the solver.
+Now regroup the survivors by dart. Dart zero one pairs vertex zero with the edge. Dart one zero pairs the edge with vertex one. In either pair, the left color tells the two apart, zero for the vertex and one for the edge.
 
-## 02:18  ·  Read a second tour
+## 03:05  ·  The tape and the flag bits
 
-Suppose the solver switches just the right half. Watch the two new diagonals light up. Starting at the right hub, we now visit the bottom vertex first.
+The original names used one bit. For the new objects, we need two. Repeat a bit to name a vertex. Zero zero names vertex zero. One one names vertex one. Zero one names the edge. With the gates included, our compiler uses a tape of one hundred twenty seven bits.
 
-That route means one. Back in the input graph, one has just one neighbor. It really is a leaf, different from the zero we supplied.
+On the left, the first bit is the color. Then come two fields for the name. For a vertex, the color is zero. The first field holds the name and the second is blank. At the public step, the name fields on the right are still blank too.
 
-What if the solver chooses differently? Here are all four tours. In every alternative to zero zero, at least one half takes the route for one. We can use either changed half.
+Find bits sixty five through sixty eight. The first two are the flags, A and T. Next come the two bits of the code, x and y. These are the four inputs to the color block, in order. Remember the last one, y. We'll find its ring in the graph.
 
-There's a catch. We assigned routes by hand because we could see both leaves. In a large input, finding a second leaf is the whole problem. How can we build the routes before we know the answer?
+Compare the two leaf tapes. The flags for vertex zero read one zero. For vertex one, they read one one. On both tapes the code is one zero. That's the fictitious choice we're about to delete.
 
-## 03:05  ·  Now run the general construction
+## 04:13  ·  The public hole
 
-Let's feed the same two circuits into the general construction. From now on we'll use the actual data from the Python program. We'll zoom in on small regions and label the parts we leave out.
+The public step is command sixty two, counting from one. Each command takes two positions on the path. So double sixty two. Position one hundred twenty four is where the hole has to go.
 
-Insert seven vertices into our edge. Label the positions from zero to eight. The original name one now sits at position eight. The positions in between each have two neighbors.
+Which tapes change the answer at that position? The left record and its gates must be correct, and all the forward targets must be zero. Now the deletion picks out our two leaf tapes. Each gives one marked tour.
 
-From each even position, look at the colors on the neighboring odd positions. The middle three see two distinct colors apiece. The two ends see just one color, zero.
+With leaf zero, we can calculate the tape directly and build the marked tour we already know. The tape for leaf one gives us the other marked tour. That's the one we want to recover.
 
-We want a test that singles out the leaves. Give each endpoint a temporary second choice, color one. Now take those temporary choices away. Only the two endpoints lose a choice.
+Could another position work? All other changes happen at markers, where the wire has been replaced by a link to a ring. And if we try to put the hole inside that ring, we get several circuits. A tour needs just one.
 
-## 03:56  ·  Freeze one candidate
+## 05:10  ·  Counting the marked graph
 
-Follow the right endpoint. Its name is one. Here is the actual record the program builds. Look at the second square. That single bit holds the original name.
+How large is this graph? In this particular run, the compiler makes five hundred eight variable reads. The schedule contains five thousand one hundred ninety commands. Even with one input bit, each of the tests needs its own wiring.
 
-The program fills in the results of its logic gates. That gives us the left tape. On the right tape, set just the first bit. This selects color one, our temporary choice.
+The root path runs from zero through ten thousand three hundred eighty two. The rings come next. Count the path and all the rings together. That's seventeen thousand seven hundred forty nine positions.
 
-Freeze all those bits. Before we remove the temporary choice, is this candidate allowed? Yes. After we remove it, is the very same candidate allowed? No. That's the change we want to detect.
+We have seventeen thousand two hundred forty two free wire ends. Each gets a middle vertex connected to the hub. Add the edge from the hub to the start, and the degree goes up by one, to seventeen thousand two hundred forty three.
 
-Run the same check on the other endpoint. Its second bit is zero, but its temporary choice disappears too. A real choice, like color two at position four, still passes. How does a tour see the difference?
+Add the positions, the wire vertices, and the hub itself. That gives us thirty four thousand nine hundred ninety two vertices in one half. Only the hub has degree greater than three. The marked edge connects it to the start.
 
-## 04:49  ·  A change becomes a route
+## 06:14  ·  Zooming into the y ring
 
-Imagine cutting out two little pieces of a tour. The rest consists of two paths. Leave those gray paths alone. We'll reconnect their four ends in three different ways.
+Here's the full graph, with both halves in view. Find the gold arc on the left half. Let's follow it in. These are the positions for bit sixty eight, the bit we called y. They run from seventeen thousand six hundred thirty five through seventeen thousand seven hundred forty eight. Spread them out into a circle. You're looking at one hundred fourteen positions on a single ring.
 
-On the left, the first connection joins the paths into one loop. On the right, the second closes them separately. One loop means the test passes. Two means it fails.
+Start at the top of the circle. That's local position zero. Its link goes back to the marker at position eighty four on the path. This is the private center of the color block. It's well before the public site at one hundred twenty four.
 
-Now try the third pairing. Follow the bright line. It visits all four ends in one circuit. The crossing in the middle is just a crossing. There's no vertex there.
+How does this ring see the flag for color one? Four terminals reach into the choice block. They split its first signal at contacts two and four. A passive ring repairs both cuts. An active ring sees the flag through those same connections.
 
-This is how the program turns a change into a connected route. Of the three pairings, exactly one repeats the outside pairing. If there's already a separate loop outside, all three fail. Either way, the third detects disagreement.
+Why does the ring need so many positions? We read y eleven times. One read is in the color block itself. That leaves ten extra reads, each costing eight positions. Add eighty to the original thirty four. There's our hundred and fourteen.
 
-## 05:41  ·  Inside the graph the program built
+## 07:30  ·  Reading a leaf back
 
-Let's locate that second bit in the output. The program gives each bit its own ring. Here are the first three vertices of ring number two. The dots stand for the rest of this ring.
+Now imagine someone gives us a marked tour. How do we read the tape? On each ring, look at the edge from zero to one. If the tour uses it, write one. If the edge is missing, write zero. That's one bit per ring.
 
-For name zero, the first edge is absent from the tour. For name one, the first edge is present. This is a real edge we can look up in the returned tour.
+We only need one of those bits to recover the answer. Count from one on the tape. Bit one is the left color. Bit two starts the first name field. For a vertex, that's the bit we're after.
 
-The program puts the comparison we just saw at the highlighted position on a much larger ring. Storage rings block the other changes. The proof film explains why. What does the successful connection look like up close?
+On the tape for vertex zero, the first name field reads zero zero. The highlighted edge is missing. Bit two is zero, so we've recovered the known leaf.
 
-Here are the actual vertex numbers. The tour drops the red link, keeps both ring edges at the highlighted vertex, and turns through the hub instead. The gold edge from hub to start is our mark.
+Switch to the tape for vertex one. The field reads one one, and the highlighted edge is present. Now bit two gives us leaf one. A single edge tells these two marked tours apart.
 
-## 06:32  ·  Cut, join, and decode
+## 08:24  ·  Two halves and a second tour
 
-Zoom back out. Each long arc here represents a path through millions of vertices. For the two leaves, we get exactly two marked tours. We can build the gold one from the given name alone.
+Now splice two copies of the marked graph. Join the two hubs, and join the two starts. The result has sixty nine thousand nine hundred eighty four vertices. Counting the edges gives one hundred twenty two thousand two hundred sixteen. Each hub still has degree seventeen thousand two hundred forty three.
 
-Use the same cut and join as in the eight vertex example. Each half now has over thirty four million vertices. We supply the tour for zero in each half.
+Every tour has to cross between the two halves and come back. It uses both new edges. So it splits into two marked tours. For the supplied tour, use the known leaf twice. That's the pair zero zero.
 
-Suppose the answer is zero one. Zoom into the right half and look up the first edge of ring two. It's there. That tells us the right half encodes one.
+Here's a different tour. Keep the first half fixed. Switch the second half to leaf one. Watch the edges that change. Coral marks the ones we've removed. Mint marks the ones we've added. This tour represents the pair zero one.
 
-The Python checker verified all four tours against the generated graph. Every alternative to zero zero gives the same answer. From an edge in a second tour, we've recovered the other leaf.
+Each half has two choices. So we get four tours — zero zero, zero one, one zero, and one one. Set aside the supplied tour. In every remaining pair, at least one half tells us the answer — leaf one.
+
+## 09:32  ·  The whole path in one view
+
+Let's run the whole example once more. One edge becomes two darts and four incidences. Each leaf gets a fictitious option. The public step deletes those two options, one for each leaf.
+
+The tape has one hundred twenty seven bits, and each bit gets a ring. Every private change is hidden inside the rings. The only working hole on the root path is position one hundred twenty four.
+
+There are exactly two marked tours, one for each leaf. Doubling turns them into four tours. One of them is the supplied tour.
+
+Take any of the other three tours. Look at ring two in the half that changed. Its edge from zero to one is present. So the bit we read is one. We started at leaf zero, and we've found leaf one.
 
 ---
 
-Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/construction.py). The [Lean theorem](../lean/SmithOdd/TwoHubs.lean) quantifies over all answers. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice blend of af_heart and af_kore.
+Proof and references in the [article](../paper/smith.pdf). The concrete sizes refer to the [Python implementation](../python/compact_graph.py). The [Lean guide](../guide/smith-statement.pdf) explains which steps are formalized. Narration synthesized with [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), voice blend of af_heart and af_kore.
