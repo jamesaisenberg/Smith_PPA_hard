@@ -1,5 +1,7 @@
 # Odd-degree SMITH is PPA-complete
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000108.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000108)
+
 **James Aisenberg** · [Paper](paper/smith.pdf) · [Project website](https://jamesaisenberg.github.io/Smith_PPA_hard/) · [Interactive explorer](https://jamesaisenberg.github.io/Smith_PPA_hard/explorer/) · [Lean guide](guide/smith-statement.pdf)
 
 Given a Hamiltonian cycle in a finite simple undirected graph in which every vertex has odd degree, find a second Hamiltonian cycle. Two tours describe the same cycle if they use the same undirected edges. Changing the starting point or reversing the traversal does not count.
@@ -20,7 +22,7 @@ In the [one-edge example](python/one-edge.json), the Python compiler uses 127 ta
 
 ## From the article to Lean
 
-The [standalone Lean project](lean/README.md) proves both directions, including polynomial time. Start with the [statement guide](guide/README.md) for a breadth-first account of the definitions and the CSLib Frontier boundary.
+The [standalone Lean project](lean/README.md) proves both directions, including polynomial time. [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000108&version=1) registered both reductions at [revision `68e6b14`](https://github.com/jamesaisenberg/Smith_PPA_hard/blob/68e6b143a7d6b6529775712e6d8a423e065a26b2/Challenge.lean). Start with the [statement guide](guide/README.md) for a breadth-first account of the definitions and the CSLib Frontier boundary.
 
 | Article | Lean entry point |
 |---|---|
@@ -52,7 +54,7 @@ python3 -B python/compare_records.py
 
 ## Earlier edition
 
-The [first manuscript](https://hexagonmath.org/2612.05090v1), [original source tree](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/fa664bf706d38a58a358e248c2e295a9d13b68fb) and [earlier site](https://jamesaisenberg.github.io/Smith_PPA_hard/earlier/) use a larger construction. That tree also contains the [colored-cube correspondence](https://github.com/jamesaisenberg/Smith_PPA_hard/blob/fa664bf706d38a58a358e248c2e295a9d13b68fb/lean/ColoredCube.md). The [Palomar reference revision](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/3760210dac31da73c08c032327bc171448562a6c) concerns the earlier hardness proof. The [statement check](lean/checks/statement.py) compares the raw definitions and theorem type. It confers no external verification status on this edition.
+The [first manuscript](https://hexagonmath.org/2612.05090v1), [original source tree](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/fa664bf706d38a58a358e248c2e295a9d13b68fb) and [earlier site](https://jamesaisenberg.github.io/Smith_PPA_hard/earlier/) use a larger construction. That tree also contains the [colored-cube correspondence](https://github.com/jamesaisenberg/Smith_PPA_hard/blob/fa664bf706d38a58a358e248c2e295a9d13b68fb/lean/ColoredCube.md). The local [statement check](lean/checks/statement.py) compares the raw definitions and hardness theorem statement with those in the [earlier Palomar submission](https://github.com/jamesaisenberg/Smith_PPA_hard/tree/3760210dac31da73c08c032327bc171448562a6c).
 
 ## License
 
