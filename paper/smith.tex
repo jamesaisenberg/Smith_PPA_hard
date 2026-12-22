@@ -89,19 +89,12 @@ have degree three except two adjacent vertices of equal odd degree, and the
 exceptional degree in such hard instances is unbounded.
 \end{corollary}
 
-Membership is recalled in Section~\ref{sec:membership}. The input need not
-identify the two exceptional vertices. Their common degree is unbounded in
-this construction. The following question remains open.
+The input need not identify the two exceptional vertices. We prove
+membership in PPA for arbitrary odd degrees in Section~\ref{sec:membership}.
 
 \begin{openquestion}
 Is cubic \sm{} PPA-complete?
 \end{openquestion}
-
-The hardness result was first obtained by a larger construction in
-the earlier edition of this article~\cite{Smith}. The present proof is
-self-contained. Section~\ref{sec:related} compares the two constructions,
-and Section~\ref{sec:verify} states exactly which parts of the present
-proof have been checked by machine.
 
 \paragraph{AI disclosure.}
 The proof was generated using OpenAI's GPT~6.3 Astra and Anthropic's
@@ -224,8 +217,7 @@ Section~\ref{sec:bits}. His proof routes pairs of ports by two involutions.
 Here the two records describe incidences between left objects and darts, and
 the only unpaired choices, the fictitious options at leaves, are removed by
 one public test. His definitions and the statement of his colored-cube
-lemma are available in Lean~\cite{ChevalleyLean}, and the earlier
-edition~\cite{Smith} derives that lemma from its own predicate sequence.
+lemma are available in Lean~\cite{ChevalleyLean}.
 
 Our four-end rule for perfect matchings is implicit in Brouwer, Cohen, Hall
 and Wilbrink~\cite[proof of Proposition~5.2, p.~355]{BrouwerEtAl1994} and
@@ -236,27 +228,12 @@ To remove the prescribed edge we use a degree-preserving construction that
 Klocker, Fleischner and Raidl~\cite{KlockerEtAl2020} attribute to
 Leder~\cite{Leder2012}.
 
-The earlier edition~\cite{Smith} proves hardness by a
-different construction. It subdivides every source edge into a path with
-nine positions, uses several block types with a guard repeated for every
-event, places the program on a root ring, stores one bit in a chorded ring
-of $58+24k$ positions and the others in separate ordinary rings, and
-gives a quadratic bound in the tape length. Here darts give the five
-positions of Section~\ref{sec:darts}. A single four-argument block implements
-every operation, and the exchange rule of Section~\ref{sec:calc} avoids
-repeating the guards. We place the program on a path. A bit with $k$
-additional reads occupies a ring of $34+8k$ positions. The resulting graph
-has size linear in the tape length.
-
 \subsection{What has been checked by machine}\label{sec:verify}
 
 We have formalized Theorem~\ref{thm:main} and
 Corollary~\ref{cor:complete} in Lean~4.37.0-rc2. The proof uses
 Schlesinger's completeness theorem for circuit \lf{} in CSLib
-Frontier~\cite{Schlesinger2026}. It reuses general lemmas from the earlier
-edition~\cite{Smith}, including those for the two-copy construction. The
-proof of hardness for the present graphs is independent of the earlier
-hardness theorem. The
+Frontier~\cite{Schlesinger2026}. The
 \href{https://github.com/jamesaisenberg/Smith_PPA_hard}{GitHub repository}
 contains the formalization and the Python implementation. The
 \href{https://jamesaisenberg.github.io/Smith_PPA_hard/}{project website}
@@ -1268,14 +1245,18 @@ iteration up to their numeric values. Thus $p$ is polynomial in the input
 length. Array operations, path tracing, printing binary labels, walking the
 known tour and reading a returned tour all take polynomial time.
 The decoder is defined on every list. Its correctness is required only on
-solutions.
-In the bit encoding of the earlier edition~\cite[pp.~28--29]{Smith},
-let $b$ be the length of the vertex list. Represent each tour vertex by a
-$b$-bit block with as many ones as its zero-based position in that list.
-Pad to $b$ blocks. Conversely, read one block per distinct vertex,
-using its Hamming weight as an index and label zero for out-of-range
-indices. Both conversions run in polynomial time.
-This completes the proof of Theorem~\ref{thm:main}.
+solutions. This completes the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Encoding a tour.}
+The Lean formalization also allows a tour to be given by a string of
+$b^2$ bits, where $b$ is the length of the input vertex list $V$.
+For each vertex of the tour, let $j$ be the first zero-based index of
+its label in $V$. Write $j$ ones followed by $b-j$ zeros. If $V$ repeats
+labels, pad the tour to $b$ entries with the label zero before encoding,
+taking $j=b$ if zero is absent from $V$. To decode, read one block of
+$b$ bits per distinct vertex. Use its Hamming weight as an index into $V$,
+returning the label zero for an out-of-range index. Thus decoding recovers
+the tour and ignores the padding. Both conversions take polynomial time.
 
 \section{Membership}\label{sec:membership}
 
@@ -1299,20 +1280,19 @@ distinct. The leaves are precisely the closing paths with their middle
 indices. Two such paths with the same tour edge set agree throughout,
 since their first oriented edge fixes every subsequent step.
 
+For an input vertex list of length $b$, use names of $1+b^2+b$ bits.
 Reserve the all-zero name for the supplied tour with its middle index.
-If the input vertex list has length $b$, every other valid name begins with a
-one, followed by $b^2$ bits for the path and $b$ bits for the pivot.
-Write each label as a block of $b$ bits, with $j$ initial ones and
-then zeros, where $j$ is the first zero-based position of the label in
-the input list. If the list repeats labels, pad the path to $b$ entries
-with the label zero, using $j=b$ if that label is absent. Only the blocks
-for the distinct vertices are read. Encode the zero-based pivot index
-in unary, padded with zeros. Isolate any record that fails the path or
-pivot test or does not reproduce its name upon re-encoding. The two neighbor functions run in polynomial time. Unrolling
+Every other valid name begins with a one. Encode the spanning path in
+the next $b^2$ bits by the rule for tours in Section~\ref{sec:finish}.
+The final $b$ bits give the zero-based pivot index in unary, padded
+with zeros. Isolate any record that fails the path or pivot test or
+does not reproduce its name upon re-encoding. The two neighbor
+functions run in polynomial time. Unrolling
 their computations gives uniform polynomial-size circuits on names of
 the prescribed width~\cite{Schlesinger2026}. Another leaf gives a different
 tour. This proves membership and Corollary~\ref{cor:complete}.
 
+\newpage
 \section{An example with one input edge}\label{sec:example}
 
 Let $n=1$ and let the proposals be the constants $1$ and $0$, in that order.

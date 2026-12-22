@@ -2,7 +2,7 @@
 
 [Read the paper](smith.pdf) · [LaTeX](smith.tex) · [Bibliography](references.bib) · [Source notes](../checks/citations/README.md)
 
-This is the simplified construction with a formalization of both directions. The [first version on Hexagon](https://hexagonmath.org/2612.05090v1) describes the earlier construction. The historical reference in the bibliography points to that version of the code. Section 1.3 links to the current repository and website.
+The paper proves PPA-completeness of odd-degree SMITH. Section 1.3 describes the Lean formalization of both directions and links to the repository and project website.
 
 From this directory, with pdfLaTeX, BibTeX, Poppler and Python 3.10 or later, run
 
